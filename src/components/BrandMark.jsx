@@ -15,16 +15,18 @@ export default function BrandMark({
           </span>
         </div>
 
-        <h1 className="m-0">
-          <span className="sr-only">Coffee Beans By Millennium</span>
-          <div className="inline-flex items-center justify-center px-6 py-4 sm:px-11 sm:py-5 rounded-3xl bg-gradient-to-br from-[#FDFBF7] via-[#F5EFE6] to-[#EADBC2] border-2 border-[#D4AF37]/75 shadow-[0_24px_75px_rgba(0,0,0,0.75),0_0_45px_rgba(212,175,55,0.22)]">
-            <img
-              src="/images/logo.png"
-              alt="Coffee Beans Millennium Logo"
-              className="w-[260px] sm:w-[370px] md:w-[440px] lg:w-[470px] h-auto object-contain block"
-            />
-          </div>
+        <h1 className="font-serif font-semibold tracking-[-0.02em] leading-[0.94] text-5xl sm:text-7xl md:text-8xl lg:text-[6rem] text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.85)]">
+          <span className="text-gold-gradient">Coffee</span>{' '}
+          <span className="text-white">Beans</span>
         </h1>
+
+        <div className="mt-3 sm:mt-4 flex items-center gap-4">
+          <span className="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-[#D4AF37]/80" />
+          <span className="font-track text-xs sm:text-sm md:text-base font-medium uppercase tracking-[0.48em] text-[#F3E5AB]/95">
+            By Millennium
+          </span>
+          <span className="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-[#D4AF37]/80" />
+        </div>
       </div>
     );
   }
