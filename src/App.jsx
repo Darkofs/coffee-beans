@@ -1,0 +1,184 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import { ShoppingBag } from 'lucide-react';
+import CartDrawer from './components/CartDrawer';
+import CheckoutModal from './components/CheckoutModal';
+import CremaScrollBar from './components/CremaScrollBar';
+import Footer from './components/Footer';
+import HeroSection from './components/HeroSection';
+import Navbar from './components/Navbar';
+import OriginTerroirSection from './components/OriginTerroirSection';
+import ParallaxBeans from './components/ParallaxBeans';
+import VarietiesSection from './components/VarietiesSection';
+import WhyRobustaSection from './components/WhyRobustaSection';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function App() {
+  const lenisRef = useRef(null);
+  const [cartItems, setCartItems] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [toastItem, setToastItem] = useState(null);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const raf = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    const refreshAll = () => ScrollTrigger.refresh();
+    const timer = setTimeout(refreshAll, 250);
+    window.addEventListener('load', refreshAll);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('load', refreshAll);
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  const handleScrollTo = useCallback((selector) => {
+    const target = document.querySelector(selector);
+    if (!target) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -68, duration: 1.25 });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  const handleAddToCart = useCallback((item) => {
+    const key = `${item.productId}__${item.weight}__${item.grind}`;
+    setCartItems((prev) => {
+      const existing = prev.find((i) => i.key === key);
+      if (existing) {
+        return prev.map((i) => (i.key === key ? { ...i, qty: i.qty + 1 } : i));
+      }
+      return [...prev, { ...item, key, qty: 1 }];
+    });
+    setToastItem(item);
+    setTimeout(() => {
+      setToastItem((current) => (current?.name === item.name ? null : current));
+    }, 3200);
+  }, []);
+
+  const handleUpdateQty = useCallback((key, newQty) => {
+    if (newQty <= 0) {
+      setCartItems((prev) => prev.filter((i) => i.key !== key));
+      return;
+    }
+    setCartItems((prev) =>
+      prev.map((i) => (i.key === key ? { ...i, qty: newQty } : i))
+    );
+  }, []);
+
+  const handleRemoveItem = useCallback((key) => {
+    setCartItems((prev) => prev.filter((i) => i.key !== key));
+  }, []);
+
+  const handleCheckout = () => {
+    setIsCartOpen(false);
+    setIsCheckoutOpen(true);
+  };
+
+  const handleOrderComplete = () => {
+    setCartItems([]);
+  };
+
+  const totalCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+
+  return (
+    <div className="min-h-screen bg-[#1A0F0A] text-[#F5EFE6] relative selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
+      {/* Golden Crema Scroll Progress Bar */}
+      <CremaScrollBar />
+
+      {/* Floating Parallax Coffee Beans */}
+      <ParallaxBeans />
+
+      {/* Sticky Glassmorphic Navbar */}
+      <Navbar
+        cartCount={totalCount}
+        onOpenCart={() => setIsCartOpen(true)}
+        onScrollTo={handleScrollTo}
+      />
+
+      {/* Main Content */}
+      <main>
+        <HeroSection onScrollTo={handleScrollTo} />
+        <WhyRobustaSection />
+        <OriginTerroirSection />
+        <VarietiesSection onAddToCart={handleAddToCart} />
+      </main>
+
+      {/* Luxury Espresso Footer */}
+      <Footer onScrollTo={handleScrollTo} />
+
+      {/* Add-to-Bag Floating Golden Toast */}
+      <AnimatePresence>
+        {toastItem && !isCartOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.95 }}
+            className="fixed bottom-6 right-5 sm:right-8 z-[65] max-w-sm rounded-2xl glass-mocha p-4 shadow-[0_20px_50px_rgba(0,0,0,0.8)] flex items-center gap-4"
+          >
+            <div className="w-10 h-10 rounded-full bg-gold-gradient text-[#1A0F0A] flex items-center justify-center shrink-0">
+              <ShoppingBag className="w-4 h-4" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-semibold text-white truncate">
+                {toastItem.name} added
+              </div>
+              <div className="text-[11px] text-[#F3E5AB] truncate">
+                {toastItem.weight} • {toastItem.grind}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setToastItem(null);
+                setIsCartOpen(true);
+              }}
+              className="px-3 py-1.5 rounded-full bg-[#1A0F0A] border border-[#D4AF37]/45 text-[10px] font-track uppercase tracking-[0.18em] text-[#F3E5AB] hover:border-[#D4AF37] cursor-pointer shrink-0"
+            >
+              View Bag
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Interactive Cart Drawer & Checkout Modal */}
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        items={cartItems}
+        onUpdateQty={handleUpdateQty}
+        onRemoveItem={handleRemoveItem}
+        onCheckout={handleCheckout}
+      />
+
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        items={cartItems}
+        onOrderComplete={handleOrderComplete}
+      />
+    </div>
+  );
+}

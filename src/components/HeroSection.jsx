@@ -1,0 +1,163 @@
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowDownRight, ChevronDown, Sparkles } from 'lucide-react';
+import BrandMark from './BrandMark';
+import MagneticButton from './MagneticButton';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function HeroSection({ onScrollTo }) {
+  const sectionRef = useRef(null);
+  const bgRef = useRef(null);
+  const contentRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-stagger', {
+        y: 36,
+        opacity: 0,
+        duration: 1.05,
+        stagger: 0.14,
+        ease: 'power3.out',
+        delay: 0.12,
+      });
+
+      if (bgRef.current) {
+        gsap.to(bgRef.current, {
+          scale: 1.14,
+          yPercent: 12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+
+      if (contentRef.current) {
+        gsap.to(contentRef.current, {
+          yPercent: -14,
+          opacity: 0.25,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="hero"
+      ref={sectionRef}
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#1A0F0A] pt-24 sm:pt-28 pb-10 px-5 sm:px-8"
+    >
+      {/* Moody macro hero photography background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <img
+          ref={bgRef}
+          src="/images/hero-beans.jpg"
+          alt="Freshly roasted dark Indian Robusta coffee beans with golden steam"
+          className="w-full h-full object-cover object-center scale-105 opacity-75 will-change-transform"
+        />
+        {/* Luxury multi-stop espresso vignette */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1A0F0A]/85 via-[#1A0F0A]/55 to-[#1A0F0A]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1A0F0A]/80 via-transparent to-[#1A0F0A]/75" />
+        {/* Warm golden radial glow behind title */}
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[340px] rounded-full bg-[#D4AF37]/12 blur-[120px] pointer-events-none animate-steam" />
+      </div>
+
+      {/* Main Centered Hero Content */}
+      <div
+        ref={contentRef}
+        className="relative z-20 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col items-center text-center"
+      >
+        <div className="hero-stagger">
+          <BrandMark variant="hero" />
+        </div>
+
+        <p className="hero-stagger mt-6 sm:mt-7 max-w-4xl font-sans text-base sm:text-lg md:text-2xl leading-relaxed text-[#F5EFE6]/92 font-light">
+          <span className="text-[#F3E5AB] font-medium">
+            Bold. Earthy. Unapologetically Strong.
+          </span>{' '}
+          Single-origin Indian Robusta harvested from the lush estates of{' '}
+          <span className="text-white font-medium">Kerala &amp; Tamil Nadu</span>.
+        </p>
+
+        {/* CTA Cluster */}
+        <div className="hero-stagger mt-7 sm:mt-9 flex flex-col sm:flex-row items-center gap-4">
+          <MagneticButton
+            variant="gold"
+            onClick={() => onScrollTo?.('#why-robusta')}
+            className="px-9 py-4 text-xs sm:text-sm uppercase tracking-[0.22em]"
+          >
+            <span>Explore Our Robusta</span>
+            <ArrowDownRight className="w-4 h-4" />
+          </MagneticButton>
+
+          <MagneticButton
+            variant="outline"
+            onClick={() => onScrollTo?.('#shop')}
+            className="px-8 py-4 text-xs sm:text-sm uppercase tracking-[0.22em]"
+          >
+            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+            <span>Shop Estate Lots</span>
+          </MagneticButton>
+        </div>
+
+        {/* Estate Quick Specs Strip */}
+        <div className="hero-stagger mt-9 sm:mt-11 grid grid-cols-3 gap-4 sm:gap-10 px-6 sm:px-12 py-5 rounded-2xl glass-mocha max-w-4xl w-full shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+          <div className="text-center">
+            <div className="font-serif text-2xl sm:text-3xl font-semibold text-gold-gradient">
+              2.7%
+            </div>
+            <div className="font-track text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/75 mt-1">
+              Natural Caffeine
+            </div>
+          </div>
+          <div className="text-center border-x border-[#D4AF37]/20 px-2">
+            <div className="font-serif text-2xl sm:text-3xl font-semibold text-white">
+              100%
+            </div>
+            <div className="font-track text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/75 mt-1">
+              Indian Robusta
+            </div>
+          </div>
+          <div className="text-center">
+            <div className="font-serif text-2xl sm:text-3xl font-semibold text-gold-gradient">
+              Dense
+            </div>
+            <div className="font-track text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/75 mt-1">
+              Golden Crema
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Animated Scroll-Down Indicator */}
+      <button
+        type="button"
+        onClick={() => onScrollTo?.('#why-robusta')}
+        className="relative z-20 mt-7 sm:mt-8 flex flex-col items-center gap-1.5 text-[#F3E5AB]/75 hover:text-[#F3E5AB] transition-colors cursor-pointer group"
+        aria-label="Scroll down to Why Robusta"
+      >
+        <span className="font-track text-[9px] uppercase tracking-[0.35em]">
+          Scroll to Savour
+        </span>
+        <span className="w-5 h-8 rounded-full border border-[#D4AF37]/45 flex items-start justify-center p-1">
+          <span className="w-1 h-2 rounded-full bg-[#D4AF37] animate-bounce" />
+        </span>
+        <ChevronDown className="w-3.5 h-3.5 opacity-70 group-hover:translate-y-0.5 transition-transform" />
+      </button>
+    </section>
+  );
+}
