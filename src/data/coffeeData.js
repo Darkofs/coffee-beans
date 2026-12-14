@@ -7,7 +7,7 @@ export const ROBUSTA_PILLARS = [
     subtitle: 'Prized globally right after Arabica for unmatched body and velvety crema.',
     description:
       'Accounting for nearly 40% of global specialty and espresso harvests, Coffea canephora—Indian Robusta—is the architectural backbone of authentic Italian espresso and traditional South Indian filter coffee. Its dense cellular structure yields a thick, hazelnut-gold crema that holds its form from the first pour to the final sip.',
-    image: '/images/crema-pour.jpg',
+    image: '/images/crema-pour.webp',
     metrics: [
       { label: 'Global Coffee Share', value: '~40%' },
       { label: 'Crema Density', value: 'Velvety & Thick' },
@@ -22,7 +22,7 @@ export const ROBUSTA_PILLARS = [
     subtitle: 'Nearly double the natural caffeine of Arabica for unapologetic vitality.',
     description:
       'Grown under dense tropical canopies, our single-origin Indian Robusta naturally synthesizes 2.2% to 2.7% caffeine—delivering an assertive, sustained clarity without artificial additives. Each cup commands attention with a clean, lingering vigor crafted for purists who refuse watered-down mornings.',
-    image: '/images/hero-beans.jpg',
+    image: '/images/hero-beans.webp',
     metrics: [
       { label: 'Caffeine Content', value: '2.2% – 2.7%' },
       { label: 'Chlorogenic Depth', value: 'High Antioxidant' },
@@ -37,7 +37,7 @@ export const ROBUSTA_PILLARS = [
     subtitle: 'Strong bitter notes, dark cocoa undertones, and rich earthy complexity.',
     description:
       'Unlike bright, floral high-altitude beans, washed Indian Robusta delivers deep bittersweet cocoa nibs, warm roasted walnut, and monsoon-kissed forest earth. Blended with Arabica (at 20%–40%), it elevates sweetness into a structured, café-grade espresso with formidable crema and chocolate depth.',
-    image: '/images/kaapi-royale.jpg',
+    image: '/images/kaapi-royale.webp',
     metrics: [
       { label: 'Primary Notes', value: '75% Dark Cocoa' },
       { label: 'Acidity', value: 'Low & Smooth' },
@@ -52,7 +52,7 @@ export const ROBUSTA_PILLARS = [
     subtitle: 'Warm Western Ghats microclimates forge dense, resilient coffee cherries.',
     description:
       'Cultivated between 400m and 900m across sun-dappled hills of Kerala and Tamil Nadu, thriving alongside black pepper and cardamom vines. Warm humidity and monsoon rains encourage slow maturation and natural pest resilience—producing large, uniform parchment beans brimming with aromatic oils.',
-    image: '/images/robusta-parchment.jpg',
+    image: '/images/robusta-parchment.webp',
     metrics: [
       { label: 'Elevation Belt', value: '450m – 900m' },
       { label: 'Canopy Intercrop', value: 'Pepper & Cardamom' },
@@ -139,7 +139,7 @@ export const PRODUCTS = [
     cremaRating: 98,
     bodyRating: 95,
     acidityRating: 18,
-    image: '/images/kaapi-royale.jpg',
+    image: '/images/kaapi-royale.webp',
     profile:
       'Full-bodied, bold, with smooth dark chocolate notes, low acidity, and rich crema.',
     tastingNotes: ['Dark Chocolate', 'Velvet Crema', 'Toasted Almond', 'Low Acidity'],
@@ -162,7 +162,7 @@ export const PRODUCTS = [
     cremaRating: 99,
     bodyRating: 99,
     acidityRating: 12,
-    image: '/images/robusta-parchment.jpg',
+    image: '/images/robusta-parchment.webp',
     profile:
       'Intense caffeine punch, deep earthy aroma, heavy body, ideal black or blended with Arabica.',
     tastingNotes: ['Roasted Cacao', 'Monsoon Earth', 'Warm Clove', 'Heavy Body'],

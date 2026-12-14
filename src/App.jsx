@@ -1,19 +1,20 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { ShoppingBag } from 'lucide-react';
-import CartDrawer from './components/CartDrawer';
-import CheckoutModal from './components/CheckoutModal';
 import CremaScrollBar from './components/CremaScrollBar';
-import Footer from './components/Footer';
 import HeroSection from './components/HeroSection';
 import Navbar from './components/Navbar';
-import OriginTerroirSection from './components/OriginTerroirSection';
 import ParallaxBeans from './components/ParallaxBeans';
-import VarietiesSection from './components/VarietiesSection';
-import WhyRobustaSection from './components/WhyRobustaSection';
+
+const WhyRobustaSection = lazy(() => import('./components/WhyRobustaSection'));
+const OriginTerroirSection = lazy(() => import('./components/OriginTerroirSection'));
+const VarietiesSection = lazy(() => import('./components/VarietiesSection'));
+const Footer = lazy(() => import('./components/Footer'));
+const CartDrawer = lazy(() => import('./components/CartDrawer'));
+const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,8 +22,15 @@ export default function App() {
   const lenisRef = useRef(null);
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [hasOpenedCart, setHasOpenedCart] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [hasOpenedCheckout, setHasOpenedCheckout] = useState(false);
   const [toastItem, setToastItem] = useState(null);
+
+  const openCart = useCallback(() => {
+    setHasOpenedCart(true);
+    setIsCartOpen(true);
+  }, []);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -44,8 +52,17 @@ export default function App() {
     const timer = setTimeout(refreshAll, 250);
     window.addEventListener('load', refreshAll);
 
+    // Warm below-the-fold chunks right after first paint so scrolling/anchor clicks are instant
+    const prefetchTimer = setTimeout(() => {
+      import('./components/WhyRobustaSection');
+      import('./components/OriginTerroirSection');
+      import('./components/VarietiesSection');
+      import('./components/Footer');
+    }, 150);
+
     return () => {
       clearTimeout(timer);
+      clearTimeout(prefetchTimer);
       window.removeEventListener('load', refreshAll);
       gsap.ticker.remove(raf);
       lenis.destroy();
@@ -94,6 +111,7 @@ export default function App() {
 
   const handleCheckout = () => {
     setIsCartOpen(false);
+    setHasOpenedCheckout(true);
     setIsCheckoutOpen(true);
   };
 
@@ -114,20 +132,24 @@ export default function App() {
       {/* Sticky Glassmorphic Navbar */}
       <Navbar
         cartCount={totalCount}
-        onOpenCart={() => setIsCartOpen(true)}
+        onOpenCart={openCart}
         onScrollTo={handleScrollTo}
       />
 
       {/* Main Content */}
       <main>
         <HeroSection onScrollTo={handleScrollTo} />
-        <WhyRobustaSection />
-        <OriginTerroirSection />
-        <VarietiesSection onAddToCart={handleAddToCart} />
+        <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
+          <WhyRobustaSection />
+          <OriginTerroirSection />
+          <VarietiesSection onAddToCart={handleAddToCart} />
+        </Suspense>
       </main>
 
       {/* Luxury Espresso Footer */}
-      <Footer onScrollTo={handleScrollTo} />
+      <Suspense fallback={null}>
+        <Footer onScrollTo={handleScrollTo} />
+      </Suspense>
 
       {/* Add-to-Bag Floating Golden Toast */}
       <AnimatePresence>
@@ -153,7 +175,7 @@ export default function App() {
               type="button"
               onClick={() => {
                 setToastItem(null);
-                setIsCartOpen(true);
+                openCart();
               }}
               className="px-3 py-1.5 rounded-full bg-[#1A0F0A] border border-[#D4AF37]/45 text-[10px] font-track uppercase tracking-[0.18em] text-[#F3E5AB] hover:border-[#D4AF37] cursor-pointer shrink-0"
             >
@@ -164,21 +186,27 @@ export default function App() {
       </AnimatePresence>
 
       {/* Interactive Cart Drawer & Checkout Modal */}
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        items={cartItems}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveItem}
-        onCheckout={handleCheckout}
-      />
+      <Suspense fallback={null}>
+        {hasOpenedCart && (
+          <CartDrawer
+            isOpen={isCartOpen}
+            onClose={() => setIsCartOpen(false)}
+            items={cartItems}
+            onUpdateQty={handleUpdateQty}
+            onRemoveItem={handleRemoveItem}
+            onCheckout={handleCheckout}
+          />
+        )}
 
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        items={cartItems}
-        onOrderComplete={handleOrderComplete}
-      />
+        {hasOpenedCheckout && (
+          <CheckoutModal
+            isOpen={isCheckoutOpen}
+            onClose={() => setIsCheckoutOpen(false)}
+            items={cartItems}
+            onOrderComplete={handleOrderComplete}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

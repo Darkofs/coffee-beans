@@ -151,6 +151,8 @@ export default function WhyRobustaSection() {
                   key={current.image}
                   src={current.image}
                   alt={current.title}
+                  loading="lazy"
+                  decoding="async"
                   initial={{ opacity: 0, scale: 1.05 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}

@@ -65,8 +65,12 @@ export default function HeroSection({ onScrollTo }) {
       <div className="absolute inset-0 overflow-hidden">
         <img
           ref={bgRef}
-          src="/images/hero-beans.jpg"
+          src="/images/hero-beans.webp"
           alt="Freshly roasted dark Indian Robusta coffee beans with golden steam"
+          width={1344}
+          height={756}
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover object-center scale-105 opacity-75 will-change-transform"
         />
         {/* Luxury multi-stop espresso vignette */}

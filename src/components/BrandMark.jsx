@@ -40,8 +40,12 @@ export default function BrandMark({
       >
         <div className="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-gradient-to-br from-[#FDFBF7] via-[#F5EFE6] to-[#EADBC2] border border-[#D4AF37]/70 shadow-[0_12px_36px_rgba(0,0,0,0.55),0_0_24px_rgba(212,175,55,0.18)]">
           <img
-            src="/images/logo.png"
+            src="/images/logo.webp"
             alt="Coffee Beans Millennium Logo"
+            width={630}
+            height={322}
+            loading="lazy"
+            decoding="async"
             className="h-16 sm:h-20 w-auto object-contain block"
           />
         </div>
@@ -55,8 +59,12 @@ export default function BrandMark({
       className={`inline-flex items-center justify-center px-3 py-1.5 sm:px-4 sm:py-1.5 rounded-2xl bg-gradient-to-br from-[#FDFBF7] via-[#F5EFE6] to-[#EADBC2] border border-[#D4AF37]/75 shadow-[0_6px_24px_rgba(0,0,0,0.45),0_0_16px_rgba(212,175,55,0.2)] transition-transform duration-300 group-hover:scale-[1.03] select-none ${className}`}
     >
       <img
-        src="/images/logo.png"
+        src="/images/logo.webp"
         alt="Coffee Beans Millennium"
+        width={630}
+        height={322}
+        fetchPriority="high"
+        decoding="async"
         className="h-11 sm:h-13 lg:h-14 w-auto object-contain block"
       />
     </div>

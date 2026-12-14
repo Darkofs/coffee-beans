@@ -40,6 +40,10 @@ function ProductCard({ product, onAddToCart }) {
         <img
           src={product.image}
           alt={`${product.name} — ${product.subtitle}`}
+          width={800}
+          height={800}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1A0F0A]/90 via-transparent to-[#1A0F0A]/45 lg:bg-gradient-to-r lg:from-transparent lg:to-[#2E1B12]/70" />
