@@ -220,6 +220,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                 <MagneticButton
                   type="submit"
                   variant="gold"
+                  wiggle
                   className="w-full py-4 px-6 text-xs uppercase tracking-[0.24em]"
                 >
                   <Lock className="w-4 h-4" />

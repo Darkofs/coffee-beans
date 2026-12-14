@@ -191,6 +191,7 @@ export default function CartDrawer({
 
                 <MagneticButton
                   variant="gold"
+                  wiggle
                   onClick={onCheckout}
                   className="w-full py-4 px-6 text-xs uppercase tracking-[0.24em]"
                 >

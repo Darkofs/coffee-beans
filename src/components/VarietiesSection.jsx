@@ -213,6 +213,7 @@ function ProductCard({ product, onAddToCart }) {
         <div className="pt-1">
           <MagneticButton
             variant="gold"
+            wiggle
             onClick={handleAdd}
             className="w-full py-3.5 px-5 text-xs sm:text-sm uppercase tracking-[0.2em]"
           >

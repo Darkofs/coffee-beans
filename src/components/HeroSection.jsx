@@ -106,6 +106,7 @@ export default function HeroSection({ onScrollTo }) {
 
           <MagneticButton
             variant="outline"
+            wiggle
             onClick={() => onScrollTo?.('#shop')}
             className="px-8 py-4 text-xs sm:text-sm uppercase tracking-[0.22em]"
           >
