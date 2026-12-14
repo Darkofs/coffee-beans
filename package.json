@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-github.ps1",
+    "watch:sync": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/watch-github.ps1"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

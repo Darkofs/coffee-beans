@@ -1,0 +1,9 @@
+#!/bin/sh
+# Automatically pull --rebase and push after every manual git commit
+if [ "$COFFEE_SYNC_RUNNING" = "1" ]; then
+  exit 0
+fi
+
+export COFFEE_SYNC_RUNNING=1
+echo "Syncing commit with origin/main..."
+git pull --rebase origin main && git push origin main
