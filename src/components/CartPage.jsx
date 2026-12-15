@@ -21,6 +21,7 @@ import {
   Trash2,
   Truck,
   User,
+  UserPlus,
 } from 'lucide-react';
 import BrandMark from './BrandMark';
 import CremaScrollBar from './CremaScrollBar';
@@ -170,14 +171,24 @@ export default function CartPage({
                 </button>
               </div>
             ) : (
-              <button
-                type="button"
-                onClick={onOpenAuth}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full glass-mocha border-[#D4AF37]/45 text-[#FFF3C4] hover:border-[#D4AF37] font-track text-xs font-bold uppercase tracking-[0.16em] cursor-pointer"
-              >
-                <LogIn className="w-4 h-4 text-[#FFD700]" />
-                <span className="hidden sm:inline">Sign In</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth?.('signin')}
+                  className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full glass-mocha border-[#D4AF37]/45 text-[#FFF3C4] hover:border-[#D4AF37] font-track text-xs font-bold uppercase tracking-[0.14em] cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4 text-[#FFD700]" />
+                  <span className="hidden sm:inline">Sign In</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth?.('signup')}
+                  className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#2E1B12]/90 border border-[#D4AF37]/55 text-[#FFD700] hover:border-[#FFD700] font-track text-xs font-bold uppercase tracking-[0.14em] cursor-pointer"
+                >
+                  <UserPlus className="w-4 h-4" />
+                  <span>Create Account</span>
+                </button>
+              </div>
             )}
 
             <button
@@ -316,14 +327,24 @@ export default function CartPage({
                   </button>
                 </div>
               ) : (
-                <button
-                  type="button"
-                  onClick={onOpenAuth}
-                  className="px-4 py-2 rounded-full bg-[#2E1B12] border border-[#D4AF37]/50 text-xs font-track font-bold uppercase tracking-[0.16em] text-[#FFF3C4] hover:border-[#D4AF37] cursor-pointer inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
-                >
-                  <LogIn className="w-3.5 h-3.5 text-[#FFD700]" />
-                  <span>Sign In</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => onOpenAuth?.('signin')}
+                    className="px-4 py-2 rounded-full bg-[#2E1B12] border border-[#D4AF37]/50 text-xs font-track font-bold uppercase tracking-[0.14em] text-[#FFF3C4] hover:border-[#D4AF37] cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <LogIn className="w-3.5 h-3.5 text-[#FFD700]" />
+                    <span>Sign In</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenAuth?.('signup')}
+                    className="px-4 py-2 rounded-full bg-gold-gradient text-[#1A0F0A] text-xs font-track font-bold uppercase tracking-[0.14em] cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <UserPlus className="w-3.5 h-3.5" />
+                    <span>Create Account</span>
+                  </button>
+                </div>
               )}
             </div>
           </div>

@@ -9,6 +9,7 @@ import {
   ShoppingBag,
   Snowflake,
   User,
+  UserPlus,
   X,
 } from 'lucide-react';
 import BrandMark from './BrandMark';
@@ -208,17 +209,30 @@ export default function Navbar({
                 </AnimatePresence>
               </>
             ) : (
-              <button
-                type="button"
-                onClick={onOpenAuth}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full glass-mocha border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#FFF3C4] transition-all cursor-pointer"
-                aria-label="Sign in to customer account"
-              >
-                <LogIn className="w-4 h-4 text-[#D4AF37]" />
-                <span className="font-track text-xs font-bold uppercase tracking-[0.16em]">
-                  Sign In
-                </span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth?.('signin')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full glass-mocha border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#FFF3C4] transition-all cursor-pointer"
+                  aria-label="Sign in to customer account"
+                >
+                  <LogIn className="w-4 h-4 text-[#D4AF37]" />
+                  <span className="font-track text-xs font-bold uppercase tracking-[0.14em]">
+                    Sign In
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth?.('signup')}
+                  className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#2E1B12]/90 border border-[#D4AF37]/55 hover:border-[#FFD700] text-[#FFD700] transition-all cursor-pointer"
+                  aria-label="Create customer account"
+                >
+                  <UserPlus className="w-4 h-4" />
+                  <span className="font-track text-xs font-bold uppercase tracking-[0.14em]">
+                    Create Account
+                  </span>
+                </button>
+              </div>
             )}
           </div>
 
@@ -328,28 +342,41 @@ export default function Navbar({
                   </div>
                 </>
               ) : (
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenAuth?.();
-                    }}
-                    className="py-2.5 px-3 rounded-xl bg-gold-gradient text-[#1A0F0A] text-xs font-track font-bold uppercase tracking-[0.14em] flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <LogIn className="w-4 h-4" />
-                    <span>Sign In</span>
-                  </button>
+                <div className="space-y-2">
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        onOpenAuth?.('signin');
+                      }}
+                      className="py-2.5 px-3 rounded-xl bg-gold-gradient text-[#1A0F0A] text-xs font-track font-bold uppercase tracking-[0.14em] flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <LogIn className="w-4 h-4" />
+                      <span>Sign In</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        onOpenAuth?.('signup');
+                      }}
+                      className="py-2.5 px-3 rounded-xl bg-[#2E1B12] border border-[#D4AF37]/50 text-[#FFD700] text-xs font-track font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <UserPlus className="w-4 h-4" />
+                      <span>Create Account</span>
+                    </button>
+                  </div>
                   <button
                     type="button"
                     onClick={() => {
                       setMobileOpen(false);
                       onOpenOrders?.();
                     }}
-                    className="py-2.5 px-3 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/35 text-xs font-bold text-[#FFF3C4] flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2.5 px-3 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/35 text-xs font-bold text-[#FFF3C4] flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Package className="w-4 h-4 text-[#FFD700]" />
-                    <span>Orders ({ordersCount})</span>
+                    <span>Saved Orders ({ordersCount})</span>
                   </button>
                 </div>
               )}

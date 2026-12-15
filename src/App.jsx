@@ -10,6 +10,8 @@ import Navbar from './components/Navbar';
 import ParallaxBeans from './components/ParallaxBeans';
 import {
   appendOrder,
+  authenticateSavedAccount,
+  createSavedAccount,
   loadCart,
   loadCurrentUser,
   loadOrders,
@@ -56,6 +58,8 @@ export default function App() {
   const [orders, setOrders] = useState(() => loadOrders());
 
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState('signin');
+  const [authSessionId, setAuthSessionId] = useState(0);
   const [hasOpenedAuth, setHasOpenedAuth] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [checkoutSessionId, setCheckoutSessionId] = useState(0);
@@ -76,15 +80,35 @@ export default function App() {
     setSnowEnabled((prev) => !prev);
   }, []);
 
-  const openAuth = useCallback(() => {
+  const openAuth = useCallback((mode = 'signin') => {
+    setAuthMode(mode === 'signup' ? 'signup' : 'signin');
+    setAuthSessionId((prev) => prev + 1);
     setHasOpenedAuth(true);
     setIsAuthOpen(true);
   }, []);
 
-  const handleSignIn = useCallback((profile) => {
-    const { account, accounts } = upsertSavedAccount(profile);
-    saveCurrentUser(account);
-    setCurrentUser(account);
+  const handleSignIn = useCallback((credentials) => {
+    const result = authenticateSavedAccount(credentials);
+    if (!result.ok) return result;
+    saveCurrentUser(result.account);
+    setCurrentUser(result.account);
+    setSavedAccounts(result.accounts);
+    return result;
+  }, []);
+
+  const handleCreateAccount = useCallback((profile) => {
+    const result = createSavedAccount(profile);
+    if (!result.ok) return result;
+    saveCurrentUser(result.account);
+    setCurrentUser(result.account);
+    setSavedAccounts(result.accounts);
+    return result;
+  }, []);
+
+  const handleQuickSignIn = useCallback((account) => {
+    const { account: refreshed, accounts } = upsertSavedAccount(account);
+    saveCurrentUser(refreshed);
+    setCurrentUser(refreshed);
     setSavedAccounts(accounts);
   }, []);
 
@@ -364,13 +388,17 @@ export default function App() {
     <Suspense fallback={null}>
       {hasOpenedAuth && (
         <AuthModal
+          key={`${authMode}-${authSessionId}`}
           isOpen={isAuthOpen}
+          initialMode={authMode}
           onClose={() => setIsAuthOpen(false)}
           currentUser={currentUser}
           savedAccounts={savedAccounts}
           ordersCount={userOrdersForStats.length}
           totalSpent={userTotalSpent}
           onSignIn={handleSignIn}
+          onCreateAccount={handleCreateAccount}
+          onQuickSignIn={handleQuickSignIn}
           onSignOut={handleSignOut}
           onOpenOrders={() => openCartPage('orders')}
           onOpenBag={() => openCartPage('bag')}
