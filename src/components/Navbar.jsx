@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: 'Origin & Terroir', href: '#origin-terroir' },
   { label: 'Varieties', href: '#varieties' },
   { label: 'Shop', href: '#shop' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar({ cartCount, onOpenCart, onScrollTo }) {

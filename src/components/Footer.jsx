@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Award, Check, MapPin } from 'lucide-react';
+import { ArrowRight, Award, Check, Mail, MapPin, Phone } from 'lucide-react';
 import BrandMark from './BrandMark';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -16,14 +16,17 @@ export default function Footer({ onScrollTo }) {
   };
 
   return (
-    <footer className="relative bg-[#130A06] border-t border-[#D4AF37]/30 pt-16 pb-10 px-4 sm:px-6 lg:px-10 overflow-hidden">
+    <footer
+      id="contact"
+      className="relative bg-[#130A06] border-t border-[#D4AF37]/30 pt-16 pb-10 px-4 sm:px-6 lg:px-10 overflow-hidden"
+    >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[180px] rounded-full bg-[#D4AF37]/6 blur-[120px] pointer-events-none" />
       <div className="max-w-[1600px] mx-auto relative z-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-[#D4AF37]/15">
-          {/* Left: BrandMark + Estate Sourcing Badge */}
-          <div className="lg:col-span-5 space-y-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-[#D4AF37]/15">
+          {/* Column 1: BrandMark + Estate Sourcing Badge */}
+          <div className="lg:col-span-4 space-y-5">
             <BrandMark variant="footer" />
-            <p className="text-base sm:text-lg text-[#F5EFE6]/80 max-w-lg leading-relaxed">
+            <p className="text-base text-[#F5EFE6]/80 max-w-md leading-relaxed">
               Celebrating the bold soul of Southern India. Single-origin, shade-grown Robusta
               crafted for lovers of thick golden crema, high natural caffeine, and deep dark
               chocolate richness.
@@ -39,17 +42,17 @@ export default function Footer({ onScrollTo }) {
                   Verified Estate Sourcing
                 </div>
                 <div className="text-sm text-[#F3E5AB] flex items-center gap-1.5 mt-0.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
                   <span>Wayanad &amp; Travancore (Kerala) • Tamil Nadu</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Center: Navigation Links */}
-          <div className="lg:col-span-3 space-y-4">
+          {/* Column 2: Navigation Links */}
+          <div className="lg:col-span-2 space-y-4">
             <h3 className="font-track text-xs sm:text-sm uppercase tracking-[0.28em] text-[#D4AF37]">
-              Explore Millennium
+              Explore
             </h3>
             <ul className="space-y-3 text-base text-[#F5EFE6]/80">
               {[
@@ -75,25 +78,83 @@ export default function Footer({ onScrollTo }) {
             </ul>
           </div>
 
-          {/* Right: Newsletter Signup */}
-          <div className="lg:col-span-4 space-y-4">
+          {/* Column 3: Contact Info */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-track text-xs sm:text-sm uppercase tracking-[0.28em] text-[#D4AF37]">
+              Contact Us
+            </h3>
+            <div className="space-y-3">
+              <a
+                href="mailto:millenniumstore2025@gmail.com"
+                className="flex items-start gap-3 p-3 rounded-2xl glass-mocha gold-glow-hover group"
+              >
+                <span className="w-9 h-9 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <Mail className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-track text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">
+                    Email
+                  </div>
+                  <div className="text-sm text-[#F5EFE6] group-hover:text-[#F3E5AB] transition-colors break-all">
+                    millenniumstore2025@gmail.com
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href="tel:+918089406346"
+                className="flex items-start gap-3 p-3 rounded-2xl glass-mocha gold-glow-hover group"
+              >
+                <span className="w-9 h-9 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <Phone className="w-4 h-4" />
+                </span>
+                <div>
+                  <div className="font-track text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">
+                    Phone
+                  </div>
+                  <div className="text-sm sm:text-base text-[#F5EFE6] group-hover:text-[#F3E5AB] transition-colors">
+                    +91 8089406346
+                  </div>
+                </div>
+              </a>
+
+              <div className="flex items-start gap-3 p-3 rounded-2xl glass-mocha">
+                <span className="w-9 h-9 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </span>
+                <div>
+                  <div className="font-track text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">
+                    Store Address
+                  </div>
+                  <address className="not-italic text-sm text-[#F5EFE6]/90 leading-snug mt-0.5">
+                    Millennium Store, Meencut Po,
+                    <br />
+                    Munnar 685565
+                  </address>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 4: Newsletter Signup */}
+          <div className="lg:col-span-3 space-y-4">
             <h3 className="font-track text-xs sm:text-sm uppercase tracking-[0.28em] text-[#D4AF37]">
               The Roaster’s Dispatch
             </h3>
-            <p className="text-base text-[#F5EFE6]/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#F5EFE6]/80 leading-relaxed">
               Receive harvest alerts from Wayanad, small-lot Parchment AB releases, and brewing
               ratios directly from our head roaster.
             </p>
 
             {subscribed ? (
-              <div className="p-4 rounded-2xl glass-mocha flex items-center gap-3 text-base text-[#F3E5AB]">
-                <span className="w-7 h-7 rounded-full bg-[#D4AF37]/25 flex items-center justify-center text-[#D4AF37]">
+              <div className="p-4 rounded-2xl glass-mocha flex items-center gap-3 text-sm sm:text-base text-[#F3E5AB]">
+                <span className="w-7 h-7 rounded-full bg-[#D4AF37]/25 flex items-center justify-center text-[#D4AF37] shrink-0">
                   <Check className="w-4 h-4" />
                 </span>
                 <span>Welcome to the Millennium Reserve list. Fresh harvest updates await.</span>
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2.5">
+              <form onSubmit={handleSubscribe} className="flex flex-col gap-2.5">
                 <input
                   id="newsletter-email"
                   name="email"
@@ -104,13 +165,13 @@ export default function Footer({ onScrollTo }) {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
                   aria-label="Email address for newsletter"
-                  className="flex-1 px-5 py-3.5 rounded-full bg-[#24150E] border border-[#D4AF37]/30 text-base text-white placeholder-[#F5EFE6]/45 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-5 py-3.5 rounded-full bg-[#24150E] border border-[#D4AF37]/30 text-sm sm:text-base text-white placeholder-[#F5EFE6]/45 focus:outline-none focus:border-[#D4AF37]"
                 />
                 <button
                   type="submit"
-                  className="px-7 py-3.5 rounded-full bg-gold-gradient text-[#1A0F0A] font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 hover:shadow-[0_0_24px_rgba(212,175,55,0.45)] transition-shadow cursor-pointer shrink-0"
+                  className="w-full px-7 py-3.5 rounded-full bg-gold-gradient text-[#1A0F0A] font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 hover:shadow-[0_0_24px_rgba(212,175,55,0.45)] transition-shadow cursor-pointer"
                 >
-                  <span>Join</span>
+                  <span>Join Dispatch</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </form>

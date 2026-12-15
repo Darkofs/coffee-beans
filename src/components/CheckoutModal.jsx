@@ -226,6 +226,20 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   <Lock className="w-4 h-4" />
                   <span>Confirm Roast Order — ₹{total.toLocaleString('en-IN')}</span>
                 </MagneticButton>
+
+                <p className="text-center text-xs text-[#F5EFE6]/65 leading-relaxed">
+                  Millennium Store, Meencut Po, Munnar 685565 •{' '}
+                  <a href="tel:+918089406346" className="text-[#F3E5AB] hover:underline">
+                    +91 8089406346
+                  </a>{' '}
+                  •{' '}
+                  <a
+                    href="mailto:millenniumstore2025@gmail.com"
+                    className="text-[#F3E5AB] hover:underline"
+                  >
+                    millenniumstore2025@gmail.com
+                  </a>
+                </p>
               </form>
             )}
           </motion.div>
