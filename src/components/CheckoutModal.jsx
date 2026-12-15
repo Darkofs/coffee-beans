@@ -72,13 +72,13 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                 <div className="w-16 h-16 mx-auto rounded-full bg-[#2E1B12] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] shadow-[0_0_30px_rgba(212,175,55,0.35)]">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <span className="font-track text-xs uppercase tracking-[0.3em] text-[#D4AF37] block">
+                <span className="font-serif italic text-sm font-bold tracking-wide text-[#FFD700] block">
                   Micro-Batch Reserved
                 </span>
                 <h3 className="font-serif italic font-bold text-3xl sm:text-4xl text-white">
                   Thank You, <span className="text-gold-gradient">{submittedOrder.customerName}</span>
                 </h3>
-                <p className="text-sm sm:text-base font-medium text-[#F5EFE6] max-w-md mx-auto leading-relaxed">
+                <p className="text-base sm:text-lg font-normal text-[#F5EFE6] max-w-md mx-auto leading-relaxed">
                   Your order <strong className="text-white">{submittedOrder.orderId}</strong> for{' '}
                   <strong className="text-[#F3E5AB]">
                     ₹{submittedOrder.total.toLocaleString('en-IN')}
@@ -90,7 +90,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                   <MagneticButton
                     variant="gold"
                     onClick={handleClose}
-                    className="px-8 py-3.5 text-xs uppercase tracking-[0.22em]"
+                    className="px-8 py-3.5 text-sm sm:text-base font-bold tracking-wide"
                   >
                     Return to Storefront
                   </MagneticButton>
@@ -99,7 +99,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <span className="font-track text-xs font-bold uppercase tracking-[0.28em] text-[#FFD700]">
+                  <span className="font-serif italic text-sm font-bold tracking-wide text-[#FFD700]">
                     Express Checkout Preview
                   </span>
                   <h3 className="mt-1 font-serif italic font-bold text-3xl sm:text-4xl text-white">
@@ -110,7 +110,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                 {/* Order Summary Box */}
                 <div className="p-4 rounded-2xl bg-[#2E1B12]/65 border border-[#D4AF37]/30 space-y-2.5">
                   {items.map((item) => (
-                    <div key={item.key} className="flex justify-between text-xs sm:text-sm font-medium">
+                    <div key={item.key} className="flex justify-between text-sm sm:text-base font-normal">
                       <span className="text-white">
                         {item.qty}× {item.name} ({item.weight}, {item.grind})
                       </span>
@@ -119,15 +119,15 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                       </span>
                     </div>
                   ))}
-                  <div className="pt-2 border-t border-[#D4AF37]/20 flex justify-between text-xs sm:text-sm font-medium text-[#F5EFE6]">
+                  <div className="pt-2 border-t border-[#D4AF37]/20 flex justify-between text-sm font-normal text-[#F5EFE6]">
                     <span>Estate Express Delivery</span>
                     <span className="font-bold text-white">{shipping === 0 ? 'FREE' : `₹${shipping}`}</span>
                   </div>
                   <div className="flex justify-between items-baseline pt-1">
-                    <span className="font-track text-xs font-bold uppercase tracking-[0.2em] text-[#FFD700]">
+                    <span className="font-serif italic text-base font-bold tracking-wide text-[#FFD700]">
                       Total Payable
                     </span>
-                    <span className="font-serif italic font-bold text-2xl sm:text-3xl text-gold-gradient">
+                    <span className="font-serif italic font-bold text-3xl text-gold-gradient">
                       ₹{total.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -187,7 +187,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
 
                 {/* Payment Method */}
                 <div>
-                  <div className="font-track text-xs font-bold uppercase tracking-[0.24em] text-[#FFD700] mb-2.5">
+                  <div className="font-serif italic text-sm font-bold tracking-wide text-[#FFD700] mb-2.5">
                     Payment Method
                   </div>
                   <div className="grid grid-cols-3 gap-2.5">
@@ -203,7 +203,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                           key={pm.id}
                           type="button"
                           onClick={() => setPaymentMethod(pm.id)}
-                          className={`p-3 rounded-xl border text-xs sm:text-sm font-bold flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                          className={`p-3 rounded-xl border text-sm font-bold flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                             active
                               ? 'bg-[#D4AF37]/22 border-[#D4AF37] text-[#FFF3C4]'
                               : 'bg-[#24150E] border-[#D4AF37]/25 text-[#F5EFE6]'
@@ -221,13 +221,13 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                   type="submit"
                   variant="gold"
                   wiggle
-                  className="w-full py-4 px-6 text-xs uppercase tracking-[0.24em]"
+                  className="w-full py-4 px-6 text-sm sm:text-base font-bold tracking-wide"
                 >
                   <Lock className="w-4 h-4" />
                   <span>Confirm Roast Order — ₹{total.toLocaleString('en-IN')}</span>
                 </MagneticButton>
 
-                <p className="text-center text-xs sm:text-sm font-medium text-[#F5EFE6] leading-relaxed">
+                <p className="text-center text-sm font-normal text-[#F5EFE6] leading-relaxed">
                   By placing an order, you agree to our{' '}
                   <a
                     href="/?policy=terms-of-service"

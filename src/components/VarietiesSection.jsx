@@ -49,21 +49,21 @@ function ProductCard({ product, onAddToCart }) {
 
         {/* Overlay Badges */}
         <div className="absolute top-3 left-3 right-3 flex flex-wrap lg:flex-col items-start justify-between gap-1.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A0F0A]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[11px] font-track font-bold uppercase tracking-[0.1em] text-[#FFF3C4] max-w-full leading-tight">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A0F0A]/90 backdrop-blur-md border border-[#D4AF37]/50 text-xs font-serif font-bold tracking-wide text-[#FFF3C4] max-w-full leading-tight">
             <Sparkles className="w-3 h-3 text-[#FFD700] shrink-0" />
             <span>{product.tag}</span>
           </span>
-          <span className="px-3 py-1 rounded-full bg-[#1A0F0A]/90 backdrop-blur-md border border-[#D4AF37]/35 text-[11px] font-track font-bold uppercase tracking-[0.1em] text-white whitespace-nowrap">
+          <span className="px-3 py-1 rounded-full bg-[#1A0F0A]/90 backdrop-blur-md border border-[#D4AF37]/35 text-xs font-serif font-bold tracking-wide text-white whitespace-nowrap">
             {product.caffeineRating}
           </span>
         </div>
 
         {/* Bottom Roast Label on Desktop Photo */}
         <div className="hidden lg:block absolute bottom-3.5 left-3.5 right-3.5">
-          <div className="text-[11px] font-track font-bold uppercase tracking-[0.16em] text-[#FFD700]">
+          <div className="text-xs font-serif italic font-bold tracking-wide text-[#FFD700]">
             Roast Profile
           </div>
-          <div className="text-xs sm:text-sm font-bold text-white leading-tight mt-0.5">
+          <div className="text-sm sm:text-base font-bold text-white leading-tight mt-0.5">
             {product.roastLevel}
           </div>
         </div>
@@ -75,28 +75,28 @@ function ProductCard({ product, onAddToCart }) {
           {/* Title & Price */}
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="font-track text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD700] truncate">
+              <div className="font-serif text-xs sm:text-sm font-bold tracking-wide text-[#FFD700] truncate">
                 {product.origin}
               </div>
-              <h3 className="mt-0.5 font-serif italic font-bold text-3xl sm:text-[2.1rem] text-white leading-tight">
+              <h3 className="mt-0.5 font-serif italic font-bold text-3xl sm:text-[2.2rem] text-white leading-tight">
                 {product.name}
               </h3>
-              <p className="font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFF3C4]">
+              <p className="font-serif italic text-sm font-bold tracking-wide text-[#FFF3C4]">
                 {product.subtitle}
               </p>
             </div>
 
             <div className="text-right shrink-0">
-              <div className="font-serif italic font-bold text-3xl sm:text-[2.15rem] text-gold-gradient leading-none">
+              <div className="font-serif italic font-bold text-3xl sm:text-[2.25rem] text-gold-gradient leading-none">
                 ₹{weightObj.price.toLocaleString('en-IN')}
               </div>
-              <div className="text-xs font-semibold text-[#F5EFE6] mt-1">
+              <div className="text-sm font-bold text-[#F5EFE6] mt-1">
                 {weightObj.label} • {weightObj.cups}
               </div>
             </div>
           </div>
 
-          <p className="mt-2.5 text-sm font-medium text-[#F5EFE6] leading-relaxed">
+          <p className="mt-2.5 text-base font-normal text-[#F5EFE6] leading-relaxed">
             {product.profile}
           </p>
 
@@ -105,7 +105,7 @@ function ProductCard({ product, onAddToCart }) {
             {product.tastingNotes.map((note) => (
               <span
                 key={note}
-                className="px-3 py-0.5 rounded-full bg-[#1A0F0A]/85 border border-[#D4AF37]/35 text-xs font-semibold text-[#FFF3C4]"
+                className="px-3.5 py-0.5 rounded-full bg-[#1A0F0A]/85 border border-[#D4AF37]/35 text-sm font-bold text-[#FFF3C4]"
               >
                 {note}
               </span>
@@ -115,7 +115,7 @@ function ProductCard({ product, onAddToCart }) {
           {/* Sensory Bars */}
           <div className="mt-3 grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-[#1A0F0A]/65 border border-[#D4AF37]/20">
             <div>
-              <div className="flex justify-between text-[11px] font-track font-bold uppercase tracking-[0.1em] text-[#F5EFE6]">
+              <div className="flex justify-between text-xs font-serif font-bold tracking-wide text-[#F5EFE6]">
                 <span>Crema</span>
                 <span className="text-[#FFD700]">{product.cremaRating}%</span>
               </div>
@@ -127,7 +127,7 @@ function ProductCard({ product, onAddToCart }) {
               </div>
             </div>
             <div>
-              <div className="flex justify-between text-[11px] font-track font-bold uppercase tracking-[0.1em] text-[#F5EFE6]">
+              <div className="flex justify-between text-xs font-serif font-bold tracking-wide text-[#F5EFE6]">
                 <span>Body</span>
                 <span className="text-[#FFD700]">{product.bodyRating}%</span>
               </div>
@@ -139,7 +139,7 @@ function ProductCard({ product, onAddToCart }) {
               </div>
             </div>
             <div>
-              <div className="flex justify-between text-[11px] font-track font-bold uppercase tracking-[0.1em] text-[#F5EFE6]">
+              <div className="flex justify-between text-xs font-serif font-bold tracking-wide text-[#F5EFE6]">
                 <span>Acidity</span>
                 <span className="text-[#FFF3C4]">{product.acidityRating}%</span>
               </div>
@@ -155,10 +155,10 @@ function ProductCard({ product, onAddToCart }) {
           {/* Interactive Weight Selector */}
           <div className="mt-3">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="font-track text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD700]">
+              <span className="font-serif italic text-xs sm:text-sm font-bold tracking-wide text-[#FFD700]">
                 Weight
               </span>
-              <span className="text-xs font-semibold text-[#F5EFE6] lg:hidden">{product.roastLevel}</span>
+              <span className="text-xs font-bold text-[#F5EFE6] lg:hidden">{product.roastLevel}</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {product.weights.map((w, idx) => {
@@ -174,8 +174,8 @@ function ProductCard({ product, onAddToCart }) {
                         : 'bg-[#1A0F0A]/55 border-[#D4AF37]/25 text-white hover:border-[#D4AF37]/55'
                     }`}
                   >
-                    <div className="text-sm font-bold leading-tight">{w.label}</div>
-                    <div className="text-xs font-semibold text-[#FFF3C4]">₹{w.price}</div>
+                    <div className="text-base font-bold leading-tight">{w.label}</div>
+                    <div className="text-sm font-bold text-[#FFF3C4]">₹{w.price}</div>
                   </button>
                 );
               })}
@@ -185,14 +185,14 @@ function ProductCard({ product, onAddToCart }) {
           {/* Whole Beans Only Format */}
           <div className="mt-3">
             <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="font-track text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD700] shrink-0">
+              <span className="font-serif italic text-xs sm:text-sm font-bold tracking-wide text-[#FFD700] shrink-0">
                 Format
               </span>
-              <span className="text-xs font-semibold text-[#F5EFE6] truncate text-right">{grindObj.desc}</span>
+              <span className="text-xs sm:text-sm font-normal text-[#F5EFE6] truncate text-right">{grindObj.desc}</span>
             </div>
-            <div className="w-full py-2.5 px-3.5 rounded-xl border bg-[#D4AF37]/20 border-[#D4AF37] text-[#FFF3C4] flex items-center justify-between gap-2">
-              <span className="text-sm font-bold">{grindObj.label}</span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FFF3C4]">
+            <div className="w-full py-2.5 px-4 rounded-xl border bg-[#D4AF37]/20 border-[#D4AF37] text-[#FFF3C4] flex items-center justify-between gap-2">
+              <span className="text-base font-bold">{grindObj.label}</span>
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FFF3C4]">
                 <Check className="w-4 h-4 text-[#FFD700]" />
                 <span>Fresh Roasted</span>
               </span>
@@ -206,7 +206,7 @@ function ProductCard({ product, onAddToCart }) {
             variant="gold"
             wiggle
             onClick={handleAdd}
-            className="w-full py-3.5 px-5 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]"
+            className="w-full py-3.5 px-5 text-sm sm:text-base font-bold tracking-wide"
           >
             {justAdded ? (
               <>
@@ -220,7 +220,7 @@ function ProductCard({ product, onAddToCart }) {
               </>
             )}
           </MagneticButton>
-          <p className="mt-2.5 text-center text-xs sm:text-[13px] font-medium text-[#F5EFE6] flex items-start justify-center gap-1.5 leading-snug">
+          <p className="mt-2.5 text-center text-sm font-normal text-[#F5EFE6] flex items-start justify-center gap-1.5 leading-snug">
             <Coffee className="w-4 h-4 text-[#FFD700] shrink-0 mt-0.5" />
             <span>{product.brewTips}</span>
           </p>
@@ -243,7 +243,7 @@ export default function VarietiesSection({ onAddToCart }) {
         {/* Section Intro */}
         <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
           <MaskedReveal>
-            <span className="font-track text-xs sm:text-sm uppercase tracking-[0.35em] text-[#D4AF37]">
+            <span className="font-serif italic text-sm sm:text-base font-bold tracking-wide text-[#FFD700]">
               03 • Flagship Varieties
             </span>
           </MaskedReveal>
@@ -254,7 +254,7 @@ export default function VarietiesSection({ onAddToCart }) {
             </h2>
           </MaskedReveal>
           <MaskedReveal delay={0.12}>
-            <p className="mt-2.5 text-base sm:text-lg font-medium text-[#F5EFE6]">
+            <p className="mt-2.5 text-base sm:text-xl font-normal text-[#F5EFE6]">
               Roasted to order in micro-batches and nitrogen-flushed to lock in volatile cocoa aromatics and rich crema oils.
             </p>
           </MaskedReveal>
@@ -279,22 +279,22 @@ export default function VarietiesSection({ onAddToCart }) {
           <div className="glass-mocha rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
             <Sparkles className="w-5 h-5 text-[#FFD700] shrink-0" />
             <div>
-              <div className="text-sm sm:text-base font-bold text-white">Roasted Within 48 Hours</div>
-              <div className="text-xs sm:text-sm font-medium text-[#F5EFE6]">Peak crema guarantee</div>
+              <div className="text-base sm:text-lg font-bold text-white">Roasted Within 48 Hours</div>
+              <div className="text-sm font-normal text-[#F5EFE6]">Peak crema guarantee</div>
             </div>
           </div>
           <div className="glass-mocha rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
             <Truck className="w-5 h-5 text-[#FFD700] shrink-0" />
             <div>
-              <div className="text-sm sm:text-base font-bold text-white">Complimentary Shipping</div>
-              <div className="text-xs sm:text-sm font-medium text-[#F5EFE6]">Free Pan-India above ₹1,500</div>
+              <div className="text-base sm:text-lg font-bold text-white">Complimentary Shipping</div>
+              <div className="text-sm font-normal text-[#F5EFE6]">Free Pan-India above ₹1,500</div>
             </div>
           </div>
           <div className="glass-mocha rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
             <ShieldCheck className="w-5 h-5 text-[#FFD700] shrink-0" />
             <div>
-              <div className="text-sm sm:text-base font-bold text-white">100% Traceable Lots</div>
-              <div className="text-xs sm:text-sm font-medium text-[#F5EFE6]">Kerala &amp; Tamil Nadu</div>
+              <div className="text-base sm:text-lg font-bold text-white">100% Traceable Lots</div>
+              <div className="text-sm font-normal text-[#F5EFE6]">Kerala &amp; Tamil Nadu</div>
             </div>
           </div>
         </div>

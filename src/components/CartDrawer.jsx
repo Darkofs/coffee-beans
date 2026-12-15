@@ -49,7 +49,7 @@ export default function CartDrawer({
                   <h2 className="font-serif italic font-bold text-2xl sm:text-3xl text-white leading-none">
                     Your Roast Bag
                   </h2>
-                  <p className="font-track text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD700] mt-1">
+                  <p className="font-serif italic text-xs sm:text-sm font-bold tracking-wide text-[#FFD700] mt-1">
                     Coffee Beans • By Millennium
                   </p>
                 </div>
@@ -66,7 +66,7 @@ export default function CartDrawer({
 
             {/* Free Shipping Progress */}
             <div className="px-6 py-3.5 bg-[#2E1B12]/45 border-b border-[#D4AF37]/15">
-              <div className="flex items-center justify-between text-xs sm:text-sm font-medium mb-2">
+              <div className="flex items-center justify-between text-sm font-normal mb-2">
                 {remainingForFreeShipping > 0 ? (
                   <span className="text-white">
                     Add{' '}
@@ -98,7 +98,7 @@ export default function CartDrawer({
                     <ShoppingBag className="w-7 h-7" />
                   </div>
                   <h3 className="font-serif italic font-bold text-2xl sm:text-3xl text-white">Your bag is empty</h3>
-                  <p className="mt-2 text-sm sm:text-base font-medium text-[#F5EFE6] max-w-xs">
+                  <p className="mt-2 text-base font-normal text-[#F5EFE6] max-w-xs">
                     Select Kaapi Royale or Robusta Parchment Estate Reserve to start your roast
                     order.
                   </p>
@@ -121,10 +121,10 @@ export default function CartDrawer({
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <h4 className="font-serif italic font-bold text-xl text-white leading-tight">
+                          <h4 className="font-serif italic font-bold text-2xl text-white leading-tight">
                             {item.name}
                           </h4>
-                          <p className="text-xs font-bold text-[#FFD700] mt-0.5">
+                          <p className="text-sm font-bold text-[#FFD700] mt-0.5">
                             {item.weight} • {item.grind}
                           </p>
                         </div>
@@ -174,13 +174,13 @@ export default function CartDrawer({
             {/* Footer & Subtotal */}
             {items.length > 0 && (
               <div className="p-6 border-t border-[#D4AF37]/25 bg-[#24150E]/90 space-y-4">
-                <div className="space-y-1.5 text-sm">
-                  <div className="flex justify-between font-medium text-[#F5EFE6]">
+                <div className="space-y-1.5 text-base">
+                  <div className="flex justify-between font-normal text-[#F5EFE6]">
                     <span>Estate Shipping</span>
                     <span className="font-bold text-white">{remainingForFreeShipping === 0 ? 'Complimentary' : '₹95'}</span>
                   </div>
                   <div className="flex justify-between items-baseline pt-1">
-                    <span className="font-track text-xs font-bold uppercase tracking-[0.2em] text-[#FFF3C4]">
+                    <span className="font-serif italic text-base font-bold tracking-wide text-[#FFF3C4]">
                       Subtotal (INR)
                     </span>
                     <span className="font-serif italic font-bold text-3xl text-gold-gradient">
@@ -193,7 +193,7 @@ export default function CartDrawer({
                   variant="gold"
                   wiggle
                   onClick={onCheckout}
-                  className="w-full py-4 px-6 text-xs uppercase tracking-[0.24em]"
+                  className="w-full py-4 px-6 text-sm sm:text-base font-bold tracking-wide"
                 >
                   <span>Proceed to Checkout Preview</span>
                   <ArrowRight className="w-4 h-4" />

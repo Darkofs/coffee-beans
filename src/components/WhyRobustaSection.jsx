@@ -35,7 +35,7 @@ export default function WhyRobustaSection() {
         <div className="mb-8 lg:mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#D4AF37]/15">
           <div>
             <MaskedReveal>
-              <span className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.35em] text-[#FFD700]">
+              <span className="font-serif italic text-sm sm:text-base font-bold tracking-wide text-[#FFD700]">
                 01 • The Anatomy of Strength
               </span>
             </MaskedReveal>
@@ -46,7 +46,7 @@ export default function WhyRobustaSection() {
             </MaskedReveal>
           </div>
           <MaskedReveal delay={0.14}>
-            <p className="max-w-2xl text-[#F5EFE6] font-medium text-base sm:text-lg leading-relaxed">
+            <p className="max-w-2xl text-[#F5EFE6] font-normal text-base sm:text-xl leading-relaxed">
               Revered by master roasters across Milan and Bengaluru alike—explore the four
               defining pillars that elevate our single-origin Robusta into an unapologetic daily ritual.
             </p>
@@ -82,10 +82,10 @@ export default function WhyRobustaSection() {
                       <Icon className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
-                      <div className="font-track text-[11px] font-bold tracking-[0.2em] text-[#FFD700]">
+                      <div className="font-serif italic text-xs font-bold tracking-wide text-[#FFD700]">
                         {pillar.index}
                       </div>
-                      <div className="text-sm font-bold text-white truncate">
+                      <div className="text-base font-bold text-white truncate">
                         {pillar.title.split('&')[0].trim()}
                       </div>
                     </div>
@@ -107,10 +107,10 @@ export default function WhyRobustaSection() {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-track text-xs font-bold uppercase tracking-[0.24em] text-[#FFD700]">
+                    <span className="font-serif italic text-sm font-bold tracking-wide text-[#FFD700]">
                       {current.index} — {current.eyebrow}
                     </span>
-                    <span className="font-track text-xs font-bold px-3 py-1 rounded-full bg-[#1A0F0A]/80 border border-[#D4AF37]/35 text-[#FFF3C4] whitespace-nowrap shrink-0">
+                    <span className="font-serif text-xs sm:text-sm font-bold px-3.5 py-0.5 rounded-full bg-[#1A0F0A]/80 border border-[#D4AF37]/35 text-[#FFF3C4] whitespace-nowrap shrink-0">
                       {activePillar + 1} / {ROBUSTA_PILLARS.length}
                     </span>
                   </div>
@@ -118,10 +118,10 @@ export default function WhyRobustaSection() {
                   <h3 className="mt-2.5 font-serif italic font-bold text-3xl sm:text-4xl text-white leading-tight">
                     {current.title}
                   </h3>
-                  <p className="mt-1.5 text-base sm:text-lg font-bold text-[#FFF3C4]">
+                  <p className="mt-1.5 text-lg sm:text-xl font-bold text-[#FFF3C4]">
                     {current.subtitle}
                   </p>
-                  <p className="mt-3 text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed">
+                  <p className="mt-3 text-base sm:text-lg font-normal text-[#F5EFE6] leading-relaxed">
                     {current.description}
                   </p>
 
@@ -132,7 +132,7 @@ export default function WhyRobustaSection() {
                         <div className="font-serif italic font-bold text-xl sm:text-2xl text-gold-gradient">
                           {m.value}
                         </div>
-                        <div className="font-track text-[11px] font-bold uppercase tracking-[0.12em] text-[#F5EFE6] mt-0.5">
+                        <div className="font-serif text-xs sm:text-sm font-bold tracking-wide text-[#F5EFE6] mt-0.5">
                           {m.label}
                         </div>
                       </div>
@@ -166,7 +166,7 @@ export default function WhyRobustaSection() {
               {/* Bottom caption overlay */}
               <div className="absolute bottom-0 inset-x-0 p-6 flex items-end justify-between gap-4">
                 <div>
-                  <div className="font-track text-xs font-bold uppercase tracking-[0.26em] text-[#FFD700]">
+                  <div className="font-serif italic text-sm font-bold tracking-wide text-[#FFD700]">
                     Millennium Roast Standard
                   </div>
                   <div className="font-serif italic font-bold text-2xl sm:text-3xl text-white mt-0.5">
@@ -200,7 +200,7 @@ export default function WhyRobustaSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
             {/* Left: Interactive Flavor Notes Wheel / Cards */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-2 text-[#FFD700] font-track text-xs font-bold uppercase tracking-[0.26em]">
+              <div className="flex items-center gap-2 text-[#FFD700] font-serif italic text-sm sm:text-base font-bold tracking-wide">
                 <Flame className="w-4 h-4" />
                 <span>Interactive Flavor Architecture</span>
               </div>
@@ -223,14 +223,14 @@ export default function WhyRobustaSection() {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFD700]">
+                        <span className="font-serif text-xs sm:text-sm font-bold tracking-wide text-[#FFD700]">
                           Intensity
                         </span>
-                        <span className="font-serif italic font-bold text-lg sm:text-xl text-[#FFF3C4]">
+                        <span className="font-serif italic font-bold text-xl sm:text-2xl text-[#FFF3C4]">
                           {note.intensity}%
                         </span>
                       </div>
-                      <div className="mt-2 font-serif italic font-bold text-lg sm:text-xl text-white leading-snug">
+                      <div className="mt-2 font-serif italic font-bold text-xl sm:text-2xl text-white leading-snug">
                         {note.title}
                       </div>
                       <div className="mt-3 h-1.5 w-full rounded-full bg-[#2E1B12] overflow-hidden">
@@ -251,14 +251,14 @@ export default function WhyRobustaSection() {
                 animate={{ opacity: 1, y: 0 }}
                 className="mt-4 p-4 sm:p-5 rounded-2xl bg-[#1A0F0A]/75 border border-[#D4AF37]/25"
               >
-                <p className="text-sm sm:text-base font-medium text-white leading-relaxed">
+                <p className="text-base sm:text-lg font-normal text-white leading-relaxed">
                   {activeFlavorObj.description}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {activeFlavorObj.notes.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold bg-[#2E1B12] border border-[#D4AF37]/40 text-[#FFF3C4]"
+                      className="px-4 py-1 rounded-full text-sm sm:text-base font-bold bg-[#2E1B12] border border-[#D4AF37]/40 text-[#FFF3C4]"
                     >
                       {tag}
                     </span>
@@ -269,19 +269,19 @@ export default function WhyRobustaSection() {
 
             {/* Right: Arabica Blend Synergy Interactive Dial */}
             <div className="lg:col-span-5 bg-[#1A0F0A]/80 border border-[#D4AF37]/30 rounded-2xl p-6 sm:p-7">
-              <span className="font-track text-xs font-bold uppercase tracking-[0.24em] text-[#FFD700]">
+              <span className="font-serif italic text-sm font-bold tracking-wide text-[#FFD700]">
                 Master Roaster Synergy
               </span>
               <h4 className="mt-2 font-serif italic font-bold text-2xl sm:text-3xl text-white">
                 Pairing with Arabica
               </h4>
-              <p className="mt-2 text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed">
+              <p className="mt-2 text-base font-normal text-[#F5EFE6] leading-relaxed">
                 Slide to explore how adding Indian Robusta transforms an Arabica blend into a
                 velvety, high-crema espresso powerhouse.
               </p>
 
               <div className="mt-5">
-                <div className="flex justify-between text-xs font-track font-bold uppercase tracking-[0.14em] text-[#FFF3C4] mb-2">
+                <div className="flex justify-between text-xs sm:text-sm font-serif font-bold tracking-wide text-[#FFF3C4] mb-2">
                   <span>20% Robusta</span>
                   <span className="text-[#FFD700]">{robustaRatio}% Robusta</span>
                   <span>100% Pure</span>
@@ -299,16 +299,16 @@ export default function WhyRobustaSection() {
               </div>
 
               <div className="mt-5 p-4 rounded-xl bg-[#2E1B12]/80 border border-[#D4AF37]/25">
-                <div className="text-sm font-bold text-[#FFF3C4]">{blendLabel}</div>
-                <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                <div className="text-base font-bold text-[#FFF3C4]">{blendLabel}</div>
+                <div className="mt-3 grid grid-cols-2 gap-3 text-base">
                   <div>
-                    <span className="text-[#F5EFE6] block text-xs font-semibold">Crema Volume</span>
+                    <span className="text-[#F5EFE6] block text-xs sm:text-sm font-bold">Crema Volume</span>
                     <span className="text-white font-bold">
                       {Math.round(55 + robustaRatio * 0.43)}% Richness
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#F5EFE6] block text-xs font-semibold">Caffeine Kick</span>
+                    <span className="text-[#F5EFE6] block text-xs sm:text-sm font-bold">Caffeine Kick</span>
                     <span className="text-gold-gradient font-bold">
                       {(1.35 + (robustaRatio / 100) * 1.35).toFixed(2)}% Natural
                     </span>

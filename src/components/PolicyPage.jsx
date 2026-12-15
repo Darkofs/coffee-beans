@@ -62,7 +62,7 @@ export default function PolicyPage({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-bold text-sm sm:text-base tracking-wide shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Store</span>
@@ -77,11 +77,11 @@ export default function PolicyPage({
           {/* Header & Policy Switcher */}
           <div className="glass-mocha rounded-3xl p-6 sm:p-10 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2.5 text-xs font-track font-bold uppercase tracking-[0.26em] text-[#FFD700]">
+              <div className="inline-flex items-center gap-2.5 text-sm font-serif italic font-bold tracking-wide text-[#FFD700]">
                 <FileText className="w-4 h-4" />
                 <span>Millennium Coffee • Legal &amp; Store Policies</span>
               </div>
-              <span className="px-3.5 py-1 rounded-full bg-[#1A0F0A]/85 border border-[#D4AF37]/40 text-xs font-bold text-[#FFF3C4]">
+              <span className="px-4 py-1 rounded-full bg-[#1A0F0A]/85 border border-[#D4AF37]/40 text-xs sm:text-sm font-bold text-[#FFF3C4]">
                 Last Updated: {current.lastUpdated}
               </span>
             </div>
@@ -90,7 +90,7 @@ export default function PolicyPage({
               {current.title}
             </h1>
 
-            <p className="text-base sm:text-lg font-medium text-[#F5EFE6] leading-relaxed">
+            <p className="text-base sm:text-xl font-normal text-[#F5EFE6] leading-relaxed">
               {current.intro}
             </p>
 
@@ -103,7 +103,7 @@ export default function PolicyPage({
                     key={policy.id}
                     type="button"
                     onClick={() => handleSelectPolicy(policy.id)}
-                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+                    className={`px-4 sm:px-5 py-2 rounded-full text-sm sm:text-base font-bold border transition-all cursor-pointer ${
                       active
                         ? 'bg-gold-gradient text-[#1A0F0A] border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.3)]'
                         : 'bg-[#1A0F0A]/75 border-[#D4AF37]/30 text-white hover:border-[#D4AF37]/65 hover:text-[#FFF3C4]'
@@ -124,7 +124,7 @@ export default function PolicyPage({
                 className="glass-mocha rounded-3xl p-6 sm:p-8 space-y-3"
               >
                 <div className="flex items-baseline gap-3">
-                  <span className="font-track text-xs text-[#D4AF37]">
+                  <span className="font-serif italic text-sm font-bold text-[#FFD700]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <h2 className="font-serif italic font-bold text-2xl sm:text-3xl text-[#FFF3C4]">
@@ -133,18 +133,18 @@ export default function PolicyPage({
                 </div>
 
                 {section.body && (
-                  <p className="text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed">
+                  <p className="text-base sm:text-lg font-normal text-[#F5EFE6] leading-relaxed">
                     {section.body}
                   </p>
                 )}
 
                 {section.bullets && (
-                  <ul className="space-y-2.5 text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed list-disc pl-5 marker:text-[#D4AF37]">
+                  <ul className="space-y-2.5 text-base sm:text-lg font-normal text-[#F5EFE6] leading-relaxed list-disc pl-5 marker:text-[#D4AF37]">
                     {section.bullets.map((item, bIdx) => (
                       <li key={bIdx}>
                         {item.label ? (
                           <>
-                            <strong className="text-white">{item.label}:</strong> {item.text}
+                            <strong className="text-white font-bold">{item.label}:</strong> {item.text}
                           </>
                         ) : (
                           item.text
@@ -159,10 +159,10 @@ export default function PolicyPage({
 
           {/* Contact Information */}
           <div className="glass-mocha rounded-3xl p-6 sm:p-8 space-y-4">
-            <div className="font-track text-xs font-bold uppercase tracking-[0.26em] text-[#FFD700]">
+            <div className="font-serif italic text-base font-bold tracking-wide text-[#FFD700]">
               Contact Information
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm sm:text-base font-semibold">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-base font-bold">
               <a
                 href={`mailto:${POLICY_CONTACT.email}`}
                 className="flex items-center gap-3 p-4 rounded-2xl bg-[#1A0F0A]/75 border border-[#D4AF37]/25 text-[#FFF3C4] hover:border-[#D4AF37] transition-colors break-all"
@@ -189,7 +189,7 @@ export default function PolicyPage({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full glass-mocha gold-glow-hover text-sm font-semibold uppercase tracking-[0.2em] text-[#F3E5AB] cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full glass-mocha gold-glow-hover text-base font-bold tracking-wide text-[#FFF3C4] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4 text-[#D4AF37]" />
               <span>Return to Storefront</span>
