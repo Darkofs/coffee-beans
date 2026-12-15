@@ -166,7 +166,7 @@ export const PRODUCTS = [
     cremaRating: 99,
     bodyRating: 99,
     acidityRating: 12,
-    image: '/images/hero-estate.webp',
+    image: '/images/robusta-parchment.webp',
     formatLabel: 'Coffee Powder Only',
     formatDesc: '100% pure freshly milled powder',
     formatBadge: 'Freshly Milled',
