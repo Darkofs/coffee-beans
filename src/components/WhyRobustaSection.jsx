@@ -8,7 +8,7 @@ const PILLAR_ICONS = [Globe2, Zap, Sparkles, Mountain];
 
 export default function WhyRobustaSection() {
   const [activePillar, setActivePillar] = useState(0);
-  const [selectedFlavor, setSelectedFlavor] = useState('chocolate');
+  const [selectedFlavor, setSelectedFlavor] = useState('roast');
   const [robustaRatio, setRobustaRatio] = useState(100);
 
   const current = ROBUSTA_PILLARS[activePillar];
@@ -20,7 +20,7 @@ export default function WhyRobustaSection() {
       ? 'Pure Single-Origin Robusta — Maximum Crema & Caffeine Punch'
       : robustaRatio >= 60
         ? `${robustaRatio}% Robusta / ${100 - robustaRatio}% Arabica — Bold Espresso & Thick Tiger Striping`
-        : `${robustaRatio}% Robusta / ${100 - robustaRatio}% Arabica — Balanced Café Blend with Cocoa Sweetness`;
+        : `${robustaRatio}% Robusta / ${100 - robustaRatio}% Arabica — Balanced Café Blend with Caramelized Sweetness`;
 
   return (
     <section

@@ -33,13 +33,13 @@ export const ROBUSTA_PILLARS = [
     id: 'flavor-profile',
     index: '03',
     eyebrow: 'SENSORY ARCHITECTURE',
-    title: 'Dark Chocolate, Earth & Arabica Synergy',
-    subtitle: 'Strong bitter notes, dark cocoa undertones, and rich earthy complexity.',
+    title: 'Roasted Walnut, Earth & Arabica Synergy',
+    subtitle: 'Strong bitter notes, toasted nut undertones, and rich earthy complexity.',
     description:
-      'Unlike bright, floral high-altitude beans, washed Indian Robusta delivers deep bittersweet cocoa nibs, warm roasted walnut, and monsoon-kissed forest earth. Blended with Arabica (at 20%–40%), it elevates sweetness into a structured, café-grade espresso with formidable crema and chocolate depth.',
+      'Unlike bright, floral high-altitude beans, washed Indian Robusta delivers deep caramelized molasses, warm roasted walnut, and monsoon-kissed forest earth. Blended with Arabica (at 20%–40%), it elevates sweetness into a structured, café-grade espresso with formidable crema and deep roast character.',
     image: '/images/kaapi-royale.webp',
     metrics: [
-      { label: 'Primary Notes', value: '75% Dark Cocoa' },
+      { label: 'Primary Notes', value: 'Roasted Nut & Earth' },
       { label: 'Acidity', value: 'Low & Smooth' },
       { label: 'Arabica Pairing', value: 'Master Blend Base' },
     ],
@@ -66,15 +66,15 @@ export const FLAVOR_WHEEL_NOTES = [
     id: 'bitter',
     title: 'Strong Bitter Notes',
     intensity: 94,
-    notes: ['Roasted Cacao Nib', 'Espresso Crema', 'Charred Oak'],
+    notes: ['Charred Caramel', 'Espresso Crema', 'Charred Oak'],
     description: 'Clean, structured bitterness that anchors milk beverages and pure black ristretto.',
   },
   {
-    id: 'chocolate',
-    title: 'Dark Chocolate Undertones',
+    id: 'roast',
+    title: 'Deep Roasted Undertones',
     intensity: 90,
-    notes: ['75% Bittersweet Cocoa', 'Molasses', 'Toasted Hazelnut'],
-    description: 'Slow drum-roasting caramelizes natural sugars into rich, lingering dark ganache.',
+    notes: ['Toasted Hazelnut', 'Molasses', 'Warm Caramel'],
+    description: 'Slow drum-roasting caramelizes natural bean sugars into rich, lingering caramelized warmth.',
   },
   {
     id: 'earthy',
@@ -95,7 +95,7 @@ export const TERROIR_REGIONS = [
     altitude: '700m – 900m',
     rainfall: '2,600 mm Monsoon',
     soil: 'Humus-Rich Red Laterite',
-    flavor: 'Deep dark chocolate, velvety crema, subtle Malabar spice finish.',
+    flavor: 'Deep roasted walnut, velvety crema, subtle Malabar spice finish.',
     description:
       'Nestled high in the misty Western Ghats of northern Kerala, Wayanad’s shade-grown Robusta estates are renowned worldwide for producing India’s highest-grade washed Kaapi Royale beans.',
   },
@@ -108,7 +108,7 @@ export const TERROIR_REGIONS = [
     altitude: '450m – 750m',
     rainfall: '2,900 mm Tropical',
     soil: 'Mineral Forest Loam',
-    flavor: 'Heavy syrupy body, intense earthy warmth, robust cocoa bitterness.',
+    flavor: 'Heavy syrupy body, intense earthy warmth, bold roasted bitterness.',
     description:
       'Warm tropical breezes from the Arabian Sea nurture dense, oil-rich cherries in Travancore’s heritage foothills—yielding a bold, unapologetically strong cup with towering crema.',
   },
@@ -141,8 +141,8 @@ export const PRODUCTS = [
     acidityRating: 18,
     image: '/images/kaapi-royale.webp',
     profile:
-      'Full-bodied, bold, with smooth dark chocolate notes, low acidity, and rich crema.',
-    tastingNotes: ['Dark Chocolate', 'Velvet Crema', 'Toasted Almond', 'Low Acidity'],
+      'Full-bodied, bold roasted coffee with toasted almond richness, low acidity, and thick golden crema.',
+    tastingNotes: ['Roasted Walnut', 'Velvet Crema', 'Toasted Almond', 'Low Acidity'],
     brewTips:
       'Excels as a 100% single-origin espresso or traditional South Indian brass-filter decoction.',
     weights: [
@@ -165,7 +165,7 @@ export const PRODUCTS = [
     image: '/images/robusta-parchment.webp',
     profile:
       'Intense caffeine punch, deep earthy aroma, heavy body, ideal black or blended with Arabica.',
-    tastingNotes: ['Roasted Cacao', 'Monsoon Earth', 'Warm Clove', 'Heavy Body'],
+    tastingNotes: ['Charred Caramel', 'Monsoon Earth', 'Warm Clove', 'Heavy Body'],
     brewTips:
       'Built for pure black energy, Moka Pot extraction, or blending 30:70 with Arabica for café crema.',
     weights: [
@@ -177,5 +177,6 @@ export const PRODUCTS = [
 ];
 
 export const GRIND_OPTIONS = [
-  { id: 'whole-bean', label: 'Whole Beans Only', desc: 'Maximum freshness & aroma' },
+  { id: 'whole-beans', label: 'Whole Beans', desc: '100% pure roasted coffee beans' },
+  { id: 'coffee-powder', label: 'Coffee Powder', desc: 'Freshly ground coffee powder' },
 ];
