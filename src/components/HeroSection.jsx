@@ -63,23 +63,23 @@ export default function HeroSection({ onScrollTo }) {
       ref={sectionRef}
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#1A0F0A] pt-24 sm:pt-28 pb-10 px-5 sm:px-8"
     >
-      {/* Moody macro hero photography background */}
+      {/* Misty Western Ghats sunrise coffee estate hero photography */}
       <div className="absolute inset-0 overflow-hidden">
         <img
           ref={bgRef}
-          src="/images/hero-beans.webp"
-          alt="Freshly roasted dark Indian Robusta coffee beans with golden steam"
+          src="/images/hero-estate.webp"
+          alt="Misty Western Ghats coffee estate at sunrise with ripe red coffee cherries in Kerala and Tamil Nadu"
           width={1344}
           height={756}
           fetchPriority="high"
           decoding="async"
-          className="w-full h-full object-cover object-center scale-105 opacity-75 will-change-transform"
+          className="w-full h-full object-cover object-center scale-105 opacity-90 will-change-transform"
         />
-        {/* Luxury multi-stop espresso vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1A0F0A]/85 via-[#1A0F0A]/55 to-[#1A0F0A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1A0F0A]/80 via-transparent to-[#1A0F0A]/75" />
+        {/* Luxury multi-stop espresso vignette tuned for misty sunrise clarity */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1A0F0A]/75 via-[#1A0F0A]/30 to-[#1A0F0A]/92" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1A0F0A]/55 via-transparent to-[#1A0F0A]/55" />
         {/* Warm golden radial glow behind title */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[340px] rounded-full bg-[#D4AF37]/12 blur-[120px] pointer-events-none animate-steam" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[340px] rounded-full bg-[#D4AF37]/14 blur-[120px] pointer-events-none animate-steam" />
       </div>
 
       {/* Main Centered Hero Content */}

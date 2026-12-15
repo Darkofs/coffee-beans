@@ -7,7 +7,7 @@ export const ROBUSTA_PILLARS = [
     subtitle: 'Prized globally right after Arabica for unmatched body and velvety crema.',
     description:
       'Accounting for nearly 40% of global specialty and espresso harvests, Coffea canephora—Indian Robusta—is the architectural backbone of authentic Italian espresso and traditional South Indian filter coffee. Its dense cellular structure yields a thick, hazelnut-gold crema that holds its form from the first pour to the final sip.',
-    image: '/images/crema-pour.webp',
+    image: '/images/brass-davara.webp',
     metrics: [
       { label: 'Global Coffee Share', value: '~40%' },
       { label: 'Crema Density', value: 'Velvety & Thick' },
@@ -22,7 +22,7 @@ export const ROBUSTA_PILLARS = [
     subtitle: 'Nearly double the natural caffeine of Arabica for unapologetic vitality.',
     description:
       'Grown under dense tropical canopies, our single-origin Indian Robusta naturally synthesizes 2.2% to 2.7% caffeine—delivering an assertive, sustained clarity without artificial additives. Each cup commands attention with a clean, lingering vigor crafted for purists who refuse watered-down mornings.',
-    image: '/images/hero-beans.webp',
+    image: '/images/studio-splash.webp',
     metrics: [
       { label: 'Caffeine Content', value: '2.2% – 2.7%' },
       { label: 'Chlorogenic Depth', value: 'High Antioxidant' },
@@ -32,12 +32,12 @@ export const ROBUSTA_PILLARS = [
   {
     id: 'flavor-profile',
     index: '03',
-    eyebrow: 'SENSORY ARCHITECTURE',
-    title: 'Roasted Walnut, Earth & Arabica Synergy',
-    subtitle: 'Strong bitter notes, toasted nut undertones, and rich earthy complexity.',
+    eyebrow: 'CAST-IRON DRUM ROAST CRAFT',
+    title: 'Roasted Walnut, Earth & Drum Macro',
+    subtitle: 'Glossy dark-roasted beans tumbled in glowing cast-iron drums for bold flavor.',
     description:
-      'Unlike bright, floral high-altitude beans, washed Indian Robusta delivers deep caramelized molasses, warm roasted walnut, and monsoon-kissed forest earth. Blended with Arabica (at 20%–40%), it elevates sweetness into a structured, café-grade espresso with formidable crema and deep roast character.',
-    image: '/images/kaapi-royale.webp',
+      'Small-lot drum roasting coaxes glossy aromatic oils to the surface of every Indian Robusta bean—delivering deep caramelized molasses, warm roasted walnut, and monsoon forest depth with zero additives.',
+    image: '/images/drum-roast.webp',
     metrics: [
       { label: 'Primary Notes', value: 'Roasted Nut & Earth' },
       { label: 'Acidity', value: 'Low & Smooth' },
@@ -52,7 +52,7 @@ export const ROBUSTA_PILLARS = [
     subtitle: 'Warm Western Ghats microclimates forge dense, resilient coffee cherries.',
     description:
       'Cultivated between 400m and 900m across sun-dappled hills of Kerala and Tamil Nadu, thriving alongside black pepper and cardamom vines. Warm humidity and monsoon rains encourage slow maturation and natural pest resilience—producing large, uniform parchment beans brimming with aromatic oils.',
-    image: '/images/robusta-parchment.webp',
+    image: '/images/hero-estate.webp',
     metrics: [
       { label: 'Elevation Belt', value: '450m – 900m' },
       { label: 'Canopy Intercrop', value: 'Pepper & Cardamom' },
@@ -166,7 +166,7 @@ export const PRODUCTS = [
     cremaRating: 99,
     bodyRating: 99,
     acidityRating: 12,
-    image: '/images/robusta-parchment.webp',
+    image: '/images/hero-estate.webp',
     formatLabel: 'Coffee Powder Only',
     formatDesc: '100% pure freshly milled powder',
     formatBadge: 'Freshly Milled',

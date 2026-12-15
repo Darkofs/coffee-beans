@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Coffee, ShieldCheck, ShoppingBag, Sparkles, Truck } from 'lucide-react';
+import { ArrowDownRight, Check, Coffee, ShieldCheck, ShoppingBag, Sparkles, Truck } from 'lucide-react';
 import { PRODUCTS } from '../data/coffeeData';
 import MagneticButton from './MagneticButton';
 import MaskedReveal from './MaskedReveal';
@@ -241,24 +241,76 @@ export default function VarietiesSection({ onAddToCart }) {
       <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-[680px] h-[380px] rounded-full bg-[#D4AF37]/5 blur-[150px] pointer-events-none" />
 
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 relative z-20">
-        {/* Section Intro */}
-        <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
-          <MaskedReveal>
-            <span className="font-track text-xs sm:text-sm uppercase tracking-[0.35em] text-[#D4AF37]">
-              03 • Flagship Varieties
-            </span>
-          </MaskedReveal>
-          <MaskedReveal delay={0.06}>
-            <h2 className="mt-2 font-serif italic font-bold text-4xl sm:text-5xl lg:text-6xl text-white">
-              Two Signature{' '}
-              <span className="text-gold-gradient">Estate Roasts</span>
-            </h2>
-          </MaskedReveal>
-          <MaskedReveal delay={0.12}>
-            <p className="mt-2.5 text-base sm:text-lg font-medium text-[#F5EFE6]">
-              Millennium Royal is offered strictly as 100% pure whole coffee beans, and Millennium Parchment as 100% pure freshly milled coffee powder—zero added ingredients.
-            </p>
-          </MaskedReveal>
+        {/* Editorial Split-Screen Product Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10 lg:mb-14 pb-10 border-b border-[#D4AF37]/15">
+          {/* Left: Left-Aligned Typography & Direct CTAs */}
+          <div className="lg:col-span-6 text-left">
+            <MaskedReveal>
+              <span className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.35em] text-[#FFD700]">
+                03 • Flagship Varieties
+              </span>
+            </MaskedReveal>
+            <MaskedReveal delay={0.06}>
+              <h2 className="mt-2 font-serif italic font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05]">
+                Two Signature{' '}
+                <span className="text-gold-gradient">Estate Roasts</span>
+              </h2>
+            </MaskedReveal>
+            <MaskedReveal delay={0.12}>
+              <p className="mt-4 text-base sm:text-lg font-medium text-[#F5EFE6] leading-relaxed max-w-xl">
+                Millennium Royal is offered strictly as 100% pure whole coffee beans, and Millennium
+                Parchment as 100% pure freshly milled coffee powder—sealed in matte-black &amp; gold
+                batches with zero added ingredients.
+              </p>
+            </MaskedReveal>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
+              <MagneticButton
+                variant="gold"
+                onClick={() => {
+                  document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="px-7 py-3.5 text-xs sm:text-sm uppercase tracking-[0.2em]"
+              >
+                <span>Shop Estate Lots</span>
+                <ArrowDownRight className="w-4 h-4" />
+              </MagneticButton>
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D4AF37]/30 bg-[#1A0F0A]/70 text-xs sm:text-sm font-semibold text-[#FFF3C4]">
+                <Sparkles className="w-3.5 h-3.5 text-[#FFD700]" />
+                <span>Pure Beans &amp; Fresh Powder Only</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Matte-Black & Gold Packaging Mockup Showcase */}
+          <div className="lg:col-span-6">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="relative rounded-3xl overflow-hidden border border-[#D4AF37]/35 bg-[#1A0F0A] shadow-[0_24px_70px_rgba(0,0,0,0.7)] aspect-[4/3] lg:aspect-[16/11]"
+            >
+              <img
+                src="/images/editorial-packaging.webp"
+                alt="Coffee Beans By Millennium matte-black and brushed metallic gold canister and coffee pouch on basalt stone"
+                width={1152}
+                height={864}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0F0A]/85 via-transparent to-[#1A0F0A]/20" />
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-2">
+                <span className="px-3.5 py-1.5 rounded-full bg-[#1A0F0A]/90 backdrop-blur-md border border-[#D4AF37]/45 font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFF3C4]">
+                  Matte-Black &amp; Gold Edition
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-[#FFD700] drop-shadow">
+                  250g • 500g • 1kg Lots
+                </span>
+              </div>
+            </motion.div>
+          </div>
         </div>
 
         {/* Horizontal Split Product Cards Grid */}
