@@ -27,7 +27,7 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
           {/* Column 1: BrandMark + Estate Sourcing Badge */}
           <div className="lg:col-span-4 space-y-5">
             <BrandMark variant="footer" />
-            <p className="text-base text-[#F5EFE6]/80 max-w-md leading-relaxed">
+            <p className="text-base font-medium text-[#F5EFE6] max-w-md leading-relaxed">
               Celebrating the bold soul of Southern India. Single-origin, shade-grown Robusta
               crafted for lovers of thick golden crema, high natural caffeine, and deep dark
               chocolate richness.

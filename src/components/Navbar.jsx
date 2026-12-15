@@ -62,10 +62,10 @@ export default function Navbar({
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="relative font-track text-xs lg:text-[13px] uppercase tracking-[0.2em] text-[#F5EFE6]/90 hover:text-[#F3E5AB] transition-colors py-1 group"
+              className="relative font-track text-xs lg:text-[13px] font-bold uppercase tracking-[0.2em] text-white hover:text-[#FFF3C4] transition-colors py-1 group"
             >
               {link.label}
-              <span className="absolute left-0 -bottom-0.5 h-[1px] w-0 bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] transition-all duration-300 group-hover:w-full" />
+              <span className="absolute left-0 -bottom-0.5 h-[1.5px] w-0 bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>

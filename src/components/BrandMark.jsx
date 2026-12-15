@@ -8,24 +8,24 @@ export default function BrandMark({
   if (variant === 'hero') {
     return (
       <div className={`flex flex-col items-center text-center select-none ${className}`}>
-        <div className="inline-flex items-center gap-2.5 mb-4 px-4 py-1.5 rounded-full border border-[#D4AF37]/35 bg-[#2E1B12]/65 backdrop-blur-md">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]" />
-          <span className="font-track text-[10px] sm:text-xs uppercase tracking-[0.34em] text-[#F3E5AB]">
+        <div className="inline-flex items-center gap-2.5 mb-4 px-4 py-1.5 rounded-full border border-[#D4AF37]/45 bg-[#2E1B12]/75 backdrop-blur-md">
+          <span className="h-2 w-2 rounded-full bg-[#FFD700] shadow-[0_0_10px_#FFD700]" />
+          <span className="font-track text-[10px] sm:text-xs font-bold uppercase tracking-[0.34em] text-[#FFF3C4]">
             Single-Origin Indian Robusta
           </span>
         </div>
 
-        <h1 className="font-serif font-semibold tracking-[-0.02em] leading-[0.94] text-5xl sm:text-7xl md:text-8xl lg:text-[6rem] text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.85)]">
+        <h1 className="font-serif font-bold italic tracking-[0.01em] leading-[1.02] text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] text-white drop-shadow-[0_12px_36px_rgba(0,0,0,0.9)]">
           <span className="text-gold-gradient">Coffee</span>{' '}
           <span className="text-white">Beans</span>
         </h1>
 
         <div className="mt-3 sm:mt-4 flex items-center gap-4">
-          <span className="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-[#D4AF37]/80" />
-          <span className="font-track text-xs sm:text-sm md:text-base font-medium uppercase tracking-[0.48em] text-[#F3E5AB]/95">
+          <span className="h-[1.5px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-[#D4AF37]" />
+          <span className="font-track text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.48em] text-[#FFF3C4]">
             By Millennium
           </span>
-          <span className="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-[#D4AF37]/80" />
+          <span className="h-[1.5px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-[#D4AF37]" />
         </div>
       </div>
     );

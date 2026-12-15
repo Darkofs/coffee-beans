@@ -91,12 +91,12 @@ export default function HeroSection({ onScrollTo }) {
           <BrandMark variant="hero" />
         </div>
 
-        <p className="hero-stagger mt-6 sm:mt-7 max-w-4xl font-sans text-base sm:text-lg md:text-2xl leading-relaxed text-[#F5EFE6]/92 font-light">
-          <span className="text-[#F3E5AB] font-medium">
+        <p className="hero-stagger mt-6 sm:mt-7 max-w-4xl font-sans text-base sm:text-xl md:text-2xl leading-relaxed text-white font-semibold drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+          <span className="text-[#FFF3C4] font-bold">
             Bold. Earthy. Unapologetically Strong.
           </span>{' '}
           Single-origin Indian Robusta harvested from the lush estates of{' '}
-          <span className="text-white font-medium">Kerala &amp; Tamil Nadu</span>.
+          <span className="text-white font-bold">Kerala &amp; Tamil Nadu</span>.
         </p>
 
         {/* CTA Cluster */}
@@ -123,26 +123,26 @@ export default function HeroSection({ onScrollTo }) {
         {/* Estate Quick Specs Strip */}
         <div className="hero-stagger mt-9 sm:mt-11 grid grid-cols-3 gap-4 sm:gap-10 px-6 sm:px-12 py-5 rounded-2xl glass-mocha max-w-4xl w-full shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
           <div className="text-center">
-            <div className="font-serif text-2xl sm:text-3xl font-semibold text-gold-gradient">
+            <div className="font-serif italic font-bold text-2xl sm:text-3xl text-gold-gradient">
               2.7%
             </div>
-            <div className="font-track text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/75 mt-1">
+            <div className="font-track text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#F5EFE6] mt-1">
               Natural Caffeine
             </div>
           </div>
-          <div className="text-center border-x border-[#D4AF37]/20 px-2">
-            <div className="font-serif text-2xl sm:text-3xl font-semibold text-white">
+          <div className="text-center border-x border-[#D4AF37]/25 px-2">
+            <div className="font-serif italic font-bold text-2xl sm:text-3xl text-white">
               100%
             </div>
-            <div className="font-track text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/75 mt-1">
+            <div className="font-track text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#F5EFE6] mt-1">
               Indian Robusta
             </div>
           </div>
           <div className="text-center">
-            <div className="font-serif text-2xl sm:text-3xl font-semibold text-gold-gradient">
+            <div className="font-serif italic font-bold text-2xl sm:text-3xl text-gold-gradient">
               Dense
             </div>
-            <div className="font-track text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/75 mt-1">
+            <div className="font-track text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#F5EFE6] mt-1">
               Golden Crema
             </div>
           </div>

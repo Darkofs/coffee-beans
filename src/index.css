@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Lobster Two", Georgia, serif;
+  --font-display: "Lobster Two", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Montserrat", system-ui, sans-serif;
   --font-track: "Montserrat", "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -26,7 +26,8 @@
   body {
     margin: 0;
     background-color: #1A0F0A;
-    color: #F5EFE6;
+    color: #FFFFFF;
+    font-weight: 500;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -47,7 +48,7 @@
 
 /* Luxury utility classes */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 45%, #F3E5AB 80%, #B88A24 100%);
+  background: linear-gradient(135deg, #FFF5C8 0%, #FFD700 45%, #F8E8A6 82%, #D4AF37 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

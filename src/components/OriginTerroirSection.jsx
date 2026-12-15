@@ -64,14 +64,14 @@ export default function OriginTerroirSection() {
               </span>
             </MaskedReveal>
             <MaskedReveal delay={0.08}>
-              <h2 className="mt-2 font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white">
+              <h2 className="mt-2 font-serif italic font-bold text-4xl sm:text-5xl lg:text-6xl text-white">
                 Western Ghats:{' '}
-                <span className="text-gold-gradient italic font-normal">Kerala &amp; Tamil Nadu</span>
+                <span className="text-gold-gradient">Kerala &amp; Tamil Nadu</span>
               </h2>
             </MaskedReveal>
           </div>
           <MaskedReveal delay={0.14}>
-            <p className="max-w-xl text-base sm:text-lg text-[#F5EFE6]/85 leading-relaxed">
+            <p className="max-w-xl text-base sm:text-lg font-medium text-[#F5EFE6] leading-relaxed">
               Click any heritage growing belt on our golden topographic map to inspect elevation,
               monsoon rainfall, soil richness, and roast terroir.
             </p>
@@ -370,14 +370,14 @@ export default function OriginTerroirSection() {
                   {selectedRegion.badge}
                 </div>
 
-                <h3 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-white">
+                <h3 className="mt-3 font-serif italic font-bold text-3xl sm:text-4xl text-white">
                   {selectedRegion.name},{' '}
-                  <span className="text-gold-gradient font-normal italic">
+                  <span className="text-gold-gradient">
                     {selectedRegion.state}
                   </span>
                 </h3>
 
-                <p className="mt-3 text-sm sm:text-base text-[#F5EFE6]/85 leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed">
                   {selectedRegion.description}
                 </p>
               </div>

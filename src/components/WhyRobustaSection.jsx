@@ -40,13 +40,13 @@ export default function WhyRobustaSection() {
               </span>
             </MaskedReveal>
             <MaskedReveal delay={0.08}>
-              <h2 className="mt-2 font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white">
-                Why <span className="text-gold-gradient italic font-normal">Indian Robusta?</span>
+              <h2 className="mt-2 font-serif italic font-bold text-4xl sm:text-5xl lg:text-6xl text-white">
+                Why <span className="text-gold-gradient">Indian Robusta?</span>
               </h2>
             </MaskedReveal>
           </div>
           <MaskedReveal delay={0.14}>
-            <p className="max-w-2xl text-[#F5EFE6]/85 text-base sm:text-lg leading-relaxed">
+            <p className="max-w-2xl text-[#F5EFE6] font-medium text-base sm:text-lg leading-relaxed">
               Revered by master roasters across Milan and Bengaluru alike—explore the four
               defining pillars that elevate our single-origin Robusta into an unapologetic daily ritual.
             </p>
@@ -115,13 +115,13 @@ export default function WhyRobustaSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-2.5 font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+                  <h3 className="mt-2.5 font-serif italic font-bold text-3xl sm:text-4xl text-white leading-tight">
                     {current.title}
                   </h3>
-                  <p className="mt-1.5 text-base sm:text-lg font-medium text-[#F3E5AB]">
+                  <p className="mt-1.5 text-base sm:text-lg font-bold text-[#FFF3C4]">
                     {current.subtitle}
                   </p>
-                  <p className="mt-3 text-sm sm:text-base text-[#F5EFE6]/85 leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed">
                     {current.description}
                   </p>
 
@@ -204,7 +204,7 @@ export default function WhyRobustaSection() {
                 <Flame className="w-4 h-4" />
                 <span>Interactive Flavor Architecture</span>
               </div>
-              <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-white">
+              <h3 className="mt-2 font-serif italic font-bold text-3xl sm:text-4xl text-white">
                 Taste the <span className="text-gold-gradient">Robusta Signature</span>
               </h3>
 
@@ -272,10 +272,10 @@ export default function WhyRobustaSection() {
               <span className="font-track text-[11px] uppercase tracking-[0.26em] text-[#D4AF37]">
                 Master Roaster Synergy
               </span>
-              <h4 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-white">
+              <h4 className="mt-2 font-serif italic font-bold text-2xl sm:text-3xl text-white">
                 Pairing with Arabica
               </h4>
-              <p className="mt-2 text-sm sm:text-base text-[#F5EFE6]/80 leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed">
                 Slide to explore how adding Indian Robusta transforms an Arabica blend into a
                 velvety, high-crema espresso powerhouse.
               </p>

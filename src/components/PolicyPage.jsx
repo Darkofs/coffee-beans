@@ -86,11 +86,11 @@ export default function PolicyPage({
               </span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white">
+            <h1 className="font-serif italic font-bold text-4xl sm:text-5xl lg:text-6xl text-white">
               {current.title}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#F5EFE6]/85 leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-[#F5EFE6] leading-relaxed">
               {current.intro}
             </p>
 
@@ -127,19 +127,19 @@ export default function PolicyPage({
                   <span className="font-track text-xs text-[#D4AF37]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#F3E5AB]">
+                  <h2 className="font-serif italic font-bold text-2xl sm:text-3xl text-[#FFF3C4]">
                     {section.heading}
                   </h2>
                 </div>
 
                 {section.body && (
-                  <p className="text-sm sm:text-base text-[#F5EFE6]/85 leading-relaxed">
+                  <p className="text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed">
                     {section.body}
                   </p>
                 )}
 
                 {section.bullets && (
-                  <ul className="space-y-2.5 text-sm sm:text-base text-[#F5EFE6]/85 leading-relaxed list-disc pl-5 marker:text-[#D4AF37]">
+                  <ul className="space-y-2.5 text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed list-disc pl-5 marker:text-[#D4AF37]">
                     {section.bullets.map((item, bIdx) => (
                       <li key={bIdx}>
                         {item.label ? (

@@ -78,25 +78,25 @@ function ProductCard({ product, onAddToCart }) {
               <div className="font-track text-[10px] uppercase tracking-[0.22em] text-[#D4AF37] truncate">
                 {product.origin}
               </div>
-              <h3 className="mt-0.5 font-serif text-3xl sm:text-[2rem] font-semibold text-white leading-tight">
+              <h3 className="mt-0.5 font-serif italic font-bold text-3xl sm:text-[2.1rem] text-white leading-tight">
                 {product.name}
               </h3>
-              <p className="font-track text-[11px] uppercase tracking-[0.18em] text-[#F3E5AB]/85">
+              <p className="font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFF3C4]">
                 {product.subtitle}
               </p>
             </div>
 
             <div className="text-right shrink-0">
-              <div className="font-serif text-3xl sm:text-[2rem] font-semibold text-gold-gradient leading-none">
+              <div className="font-serif italic font-bold text-3xl sm:text-[2.15rem] text-gold-gradient leading-none">
                 ₹{weightObj.price.toLocaleString('en-IN')}
               </div>
-              <div className="text-xs text-[#F5EFE6]/65 mt-1">
+              <div className="text-xs font-semibold text-[#F5EFE6] mt-1">
                 {weightObj.label} • {weightObj.cups}
               </div>
             </div>
           </div>
 
-          <p className="mt-2.5 text-sm text-[#F5EFE6]/85 leading-relaxed">
+          <p className="mt-2.5 text-sm font-medium text-[#F5EFE6] leading-relaxed">
             {product.profile}
           </p>
 
@@ -248,13 +248,13 @@ export default function VarietiesSection({ onAddToCart }) {
             </span>
           </MaskedReveal>
           <MaskedReveal delay={0.06}>
-            <h2 className="mt-2 font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white">
+            <h2 className="mt-2 font-serif italic font-bold text-4xl sm:text-5xl lg:text-6xl text-white">
               Two Signature{' '}
-              <span className="text-gold-gradient italic font-normal">Estate Roasts</span>
+              <span className="text-gold-gradient">Estate Roasts</span>
             </h2>
           </MaskedReveal>
           <MaskedReveal delay={0.12}>
-            <p className="mt-2.5 text-base sm:text-lg text-[#F5EFE6]/85">
+            <p className="mt-2.5 text-base sm:text-lg font-medium text-[#F5EFE6]">
               Roasted to order in micro-batches and nitrogen-flushed to lock in volatile cocoa aromatics and rich crema oils.
             </p>
           </MaskedReveal>
