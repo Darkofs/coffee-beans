@@ -1,19 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { ArrowLeft, FileText, Mail, MapPin, Phone } from 'lucide-react';
 import { POLICIES, POLICY_CONTACT } from '../data/policiesData';
 import BrandMark from './BrandMark';
 import CremaScrollBar from './CremaScrollBar';
 
-export default function PolicyPage({ initialPolicyId, onBack, onScrollToTop }) {
-  const matched = POLICIES.find((p) => p.id === initialPolicyId) || POLICIES[0];
-  const [activeId, setActiveId] = useState(matched.id);
-
-  useEffect(() => {
-    const next = POLICIES.find((p) => p.id === initialPolicyId);
-    if (next) setActiveId(next.id);
-  }, [initialPolicyId]);
-
-  const current = POLICIES.find((p) => p.id === activeId) || POLICIES[0];
+export default function PolicyPage({ initialPolicyId, onSelectPolicy, onBack, onScrollToTop }) {
+  const current = POLICIES.find((p) => p.id === initialPolicyId) || POLICIES[0];
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -24,10 +16,7 @@ export default function PolicyPage({ initialPolicyId, onBack, onScrollToTop }) {
   }, [current.title]);
 
   const handleSelectPolicy = (policyId) => {
-    setActiveId(policyId);
-    const url = new URL(window.location.href);
-    url.searchParams.set('policy', policyId);
-    window.history.replaceState({ policy: policyId }, '', url.toString());
+    onSelectPolicy?.(policyId);
     onScrollToTop?.();
   };
 

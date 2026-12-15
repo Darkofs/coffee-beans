@@ -203,6 +203,7 @@ export default function App() {
       <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
         <PolicyPage
           initialPolicyId={policySlug}
+          onSelectPolicy={openPolicy}
           onBack={closePolicy}
           onScrollToTop={handleScrollToTop}
         />
