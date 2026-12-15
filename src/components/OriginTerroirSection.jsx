@@ -127,12 +127,12 @@ export default function OriginTerroirSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Stylized Golden Topographic Map of Southern India */}
           <div className="lg:col-span-6 glass-mocha rounded-3xl p-5 sm:p-7 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-track font-bold uppercase tracking-[0.22em] text-[#FFF3C4]">
-                <Compass className="w-4 h-4 text-[#FFD700]" />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-track font-bold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#FFF3C4]">
+                <Compass className="w-4 h-4 text-[#FFD700] shrink-0" />
                 <span>South Indian Coffee Belt</span>
               </div>
-              <span className="text-xs font-track font-bold uppercase tracking-[0.18em] text-[#FFD700]">
+              <span className="text-[11px] sm:text-xs font-track font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#FFD700]">
                 11.6° N • 76.1° E
               </span>
             </div>

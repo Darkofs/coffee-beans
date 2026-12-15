@@ -28,29 +28,29 @@ export default function PolicyPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#1A0F0A] text-[#F5EFE6] flex flex-col">
+    <div className="min-h-[100dvh] bg-[#1A0F0A] text-[#F5EFE6] flex flex-col">
       <CremaScrollBar />
 
       {/* Top Sticky Bar with Prominent Back Button */}
-      <header className="sticky top-[3px] z-50 glass-espresso py-3 px-4 sm:px-6 lg:px-10">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <header className="sticky top-[3px] z-50 glass-espresso py-2.5 sm:py-3 px-3 sm:px-6 lg:px-10">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2.5">
           <button
             type="button"
             onClick={onBack}
             aria-label="Back to Coffee Beans By Millennium"
-            className="group cursor-pointer text-left"
+            className="group cursor-pointer text-left shrink-0"
           >
             <BrandMark variant="navbar" />
           </button>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={onToggleSnow}
               title={snowEnabled ? 'Turn Christmas Snow Off' : 'Turn Christmas Snow On'}
               aria-label={snowEnabled ? 'Turn Christmas snow effect off' : 'Turn Christmas snow effect on'}
               aria-pressed={snowEnabled}
-              className={`inline-flex items-center justify-center w-10 h-10 rounded-full border transition-all duration-300 cursor-pointer ${
+              className={`inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border transition-all duration-300 cursor-pointer ${
                 snowEnabled
                   ? 'glass-mocha border-[#D4AF37]/60 text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.28)]'
                   : 'bg-[#1A0F0A]/70 border-[#D4AF37]/20 text-[#F5EFE6]/50 hover:text-[#F3E5AB] hover:border-[#D4AF37]/45'
@@ -62,9 +62,9 @@ export default function PolicyPage({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-semibold text-xs sm:text-sm uppercase tracking-[0.12em] sm:tracking-[0.16em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Back to Store</span>
             </button>
           </div>

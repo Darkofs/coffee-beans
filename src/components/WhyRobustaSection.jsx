@@ -57,7 +57,7 @@ export default function WhyRobustaSection() {
           {/* Left Column: Interactive Stepper + Active Specification Copy */}
           <div className="lg:col-span-6 space-y-5">
             {/* Stepper Pills */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               {ROBUSTA_PILLARS.map((pillar, idx) => {
                 const Icon = PILLAR_ICONS[idx];
                 const isActive = activePillar === idx;
@@ -126,7 +126,7 @@ export default function WhyRobustaSection() {
                   </p>
 
                   {/* Metrics Grid */}
-                  <div className="mt-5 pt-4 border-t border-[#D4AF37]/20 grid grid-cols-3 gap-4">
+                  <div className="mt-5 pt-4 border-t border-[#D4AF37]/20 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                     {current.metrics.map((m) => (
                       <div key={m.label}>
                         <div className="font-serif italic font-bold text-xl sm:text-2xl text-gold-gradient">

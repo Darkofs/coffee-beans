@@ -61,7 +61,7 @@ export default function HeroSection({ onScrollTo }) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#1A0F0A] pt-24 sm:pt-28 pb-10 px-5 sm:px-8"
+      className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#1A0F0A] pt-22 sm:pt-28 pb-10 px-4 sm:px-8"
     >
       {/* Misty Western Ghats sunrise coffee estate hero photography */}
       <div className="absolute inset-0 overflow-hidden">
@@ -100,11 +100,11 @@ export default function HeroSection({ onScrollTo }) {
         </p>
 
         {/* CTA Cluster */}
-        <div className="hero-stagger mt-7 sm:mt-9 flex flex-col sm:flex-row items-center gap-4">
+        <div className="hero-stagger mt-7 sm:mt-9 flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
           <MagneticButton
             variant="gold"
             onClick={() => onScrollTo?.('#why-robusta')}
-            className="px-9 py-4 text-xs sm:text-sm uppercase tracking-[0.22em]"
+            className="w-full sm:w-auto px-7 sm:px-9 py-4 text-xs sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.22em]"
           >
             <span>Explore Our Robusta</span>
             <ArrowDownRight className="w-4 h-4" />
@@ -113,7 +113,7 @@ export default function HeroSection({ onScrollTo }) {
           <MagneticButton
             variant="outline"
             onClick={() => onScrollTo?.('#shop')}
-            className="px-8 py-4 text-xs sm:text-sm uppercase tracking-[0.22em]"
+            className="w-full sm:w-auto px-7 sm:px-8 py-4 text-xs sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.22em]"
           >
             <Sparkles className="w-4 h-4 text-[#D4AF37]" />
             <span>Shop Estate Lots</span>
@@ -121,28 +121,28 @@ export default function HeroSection({ onScrollTo }) {
         </div>
 
         {/* Estate Quick Specs Strip */}
-        <div className="hero-stagger mt-9 sm:mt-11 grid grid-cols-3 gap-4 sm:gap-10 px-6 sm:px-12 py-5 rounded-2xl glass-mocha max-w-4xl w-full shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
-          <div className="text-center">
-            <div className="font-serif italic font-bold text-2xl sm:text-3xl text-gold-gradient">
+        <div className="hero-stagger mt-8 sm:mt-11 grid grid-cols-3 gap-2 sm:gap-10 px-3 sm:px-12 py-4 sm:py-5 rounded-2xl glass-mocha max-w-4xl w-full shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+          <div className="text-center min-w-0">
+            <div className="font-serif italic font-bold text-xl sm:text-3xl text-gold-gradient">
               2.7%
             </div>
-            <div className="font-track text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#F5EFE6] mt-1">
+            <div className="font-track text-[9px] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.2em] text-[#F5EFE6] mt-1 leading-tight">
               Natural Caffeine
             </div>
           </div>
-          <div className="text-center border-x border-[#D4AF37]/25 px-2">
-            <div className="font-serif italic font-bold text-2xl sm:text-3xl text-white">
+          <div className="text-center border-x border-[#D4AF37]/25 px-1.5 sm:px-2 min-w-0">
+            <div className="font-serif italic font-bold text-xl sm:text-3xl text-white">
               100%
             </div>
-            <div className="font-track text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#F5EFE6] mt-1">
+            <div className="font-track text-[9px] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.2em] text-[#F5EFE6] mt-1 leading-tight">
               Indian Robusta
             </div>
           </div>
-          <div className="text-center">
-            <div className="font-serif italic font-bold text-2xl sm:text-3xl text-gold-gradient">
+          <div className="text-center min-w-0">
+            <div className="font-serif italic font-bold text-xl sm:text-3xl text-gold-gradient">
               Dense
             </div>
-            <div className="font-track text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#F5EFE6] mt-1">
+            <div className="font-track text-[9px] sm:text-xs font-bold uppercase tracking-[0.08em] sm:tracking-[0.2em] text-[#F5EFE6] mt-1 leading-tight">
               Golden Crema
             </div>
           </div>

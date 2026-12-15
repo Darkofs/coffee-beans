@@ -94,12 +94,12 @@ export default function CartPage({
   const totalPurchasedAmount = orders.reduce((sum, o) => sum + (o.total || 0), 0);
 
   return (
-    <div className="min-h-screen bg-[#1A0F0A] text-[#F5EFE6] flex flex-col">
+    <div className="min-h-[100dvh] bg-[#1A0F0A] text-[#F5EFE6] flex flex-col">
       <CremaScrollBar />
 
       {/* Top Sticky Bar with Prominent Back to Store Button */}
-      <header className="sticky top-[3px] z-50 glass-espresso py-3 px-4 sm:px-6 lg:px-10">
-        <div className="max-w-[1520px] mx-auto flex items-center justify-between gap-3">
+      <header className="sticky top-[3px] z-50 glass-espresso py-2.5 sm:py-3 px-3 sm:px-6 lg:px-10">
+        <div className="max-w-[1520px] mx-auto flex items-center justify-between gap-2.5">
           <button
             type="button"
             onClick={onBack}
@@ -109,14 +109,14 @@ export default function CartPage({
             <BrandMark variant="navbar" />
           </button>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={onToggleSnow}
               title={snowEnabled ? 'Turn Christmas Snow Off' : 'Turn Christmas Snow On'}
               aria-label={snowEnabled ? 'Turn Christmas snow effect off' : 'Turn Christmas snow effect on'}
               aria-pressed={snowEnabled}
-              className={`inline-flex items-center justify-center w-10 h-10 rounded-full border transition-all duration-300 cursor-pointer ${
+              className={`inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border transition-all duration-300 cursor-pointer ${
                 snowEnabled
                   ? 'glass-mocha border-[#D4AF37]/60 text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.28)]'
                   : 'bg-[#1A0F0A]/70 border-[#D4AF37]/20 text-[#F5EFE6]/50 hover:text-[#F3E5AB] hover:border-[#D4AF37]/45'
@@ -128,9 +128,9 @@ export default function CartPage({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-bold text-xs sm:text-sm uppercase tracking-[0.14em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-bold text-xs sm:text-sm uppercase tracking-[0.12em] sm:tracking-[0.14em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Back to Store</span>
             </button>
           </div>
@@ -138,7 +138,7 @@ export default function CartPage({
       </header>
 
       {/* Main Full-Page Cart & Purchases Workspace */}
-      <main className="flex-1 py-8 sm:py-12 px-4 sm:px-6 lg:px-10">
+      <main className="flex-1 py-6 sm:py-12 px-3 sm:px-6 lg:px-10 pb-16">
         <div className="max-w-[1520px] mx-auto space-y-7">
           {/* Editorial Header + Local Device Memory Banner + Big Tabs */}
           <div className="glass-mocha rounded-3xl p-6 sm:p-9 space-y-6 relative overflow-hidden">
@@ -164,20 +164,20 @@ export default function CartPage({
               </div>
 
               {/* Big Tab Switcher */}
-              <div className="inline-flex flex-wrap gap-2.5 p-1.5 rounded-2xl bg-[#1A0F0A]/75 border border-[#D4AF37]/30 self-start lg:self-auto">
+              <div className="grid grid-cols-2 sm:inline-flex gap-2 p-1.5 rounded-2xl bg-[#1A0F0A]/75 border border-[#D4AF37]/30 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => switchTab('bag')}
-                  className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-track font-bold uppercase tracking-[0.16em] flex items-center gap-2 transition-all cursor-pointer ${
+                  className={`px-3 sm:px-5 py-3 rounded-xl text-[11px] sm:text-sm font-track font-bold uppercase tracking-[0.1em] sm:tracking-[0.16em] flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
                     activeTab === 'bag'
                       ? 'bg-gold-gradient text-[#1A0F0A] shadow-[0_6px_20px_rgba(212,175,55,0.35)]'
                       : 'text-[#F5EFE6] hover:text-[#FFF3C4]'
                   }`}
                 >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>Shopping Bag</span>
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Bag</span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-xs font-sans font-bold ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-sans font-bold shrink-0 ${
                       activeTab === 'bag'
                         ? 'bg-[#1A0F0A] text-[#FFD700]'
                         : 'bg-[#2E1B12] text-[#FFF3C4]'
@@ -190,16 +190,16 @@ export default function CartPage({
                 <button
                   type="button"
                   onClick={() => switchTab('orders')}
-                  className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-track font-bold uppercase tracking-[0.16em] flex items-center gap-2 transition-all cursor-pointer ${
+                  className={`px-3 sm:px-5 py-3 rounded-xl text-[11px] sm:text-sm font-track font-bold uppercase tracking-[0.1em] sm:tracking-[0.16em] flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
                     activeTab === 'orders'
                       ? 'bg-gold-gradient text-[#1A0F0A] shadow-[0_6px_20px_rgba(212,175,55,0.35)]'
                       : 'text-[#F5EFE6] hover:text-[#FFF3C4]'
                   }`}
                 >
-                  <Package className="w-4 h-4" />
-                  <span>My Purchases</span>
+                  <Package className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Purchases</span>
                   <span
-                    className={`px-2 py-0.5 rounded-full text-xs font-sans font-bold ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-sans font-bold shrink-0 ${
                       activeTab === 'orders'
                         ? 'bg-[#1A0F0A] text-[#FFD700]'
                         : 'bg-[#2E1B12] text-[#FFF3C4]'
@@ -441,7 +441,7 @@ export default function CartPage({
                         onClick={onCheckout}
                         className="w-full py-4 px-6 text-xs sm:text-sm uppercase tracking-[0.2em]"
                       >
-                        <span>Pay with Razorpay / Checkout</span>
+                        <span>Pay with Razorpay</span>
                         <ArrowRight className="w-4 h-4" />
                       </MagneticButton>
 
@@ -457,7 +457,7 @@ export default function CartPage({
                     <div className="pt-2 space-y-2.5 text-xs text-[#F5EFE6]/90">
                       <div className="flex items-center gap-2.5">
                         <CreditCard className="w-4 h-4 text-[#FFD700] shrink-0" />
-                        <span>Razorpay UPI, GPay, PhonePe, Cards, NetBanking &amp; COD</span>
+                        <span>Razorpay UPI, GPay, PhonePe, Cards &amp; NetBanking</span>
                       </div>
                       <div className="flex items-center gap-2.5">
                         <Truck className="w-4 h-4 text-[#FFD700] shrink-0" />
