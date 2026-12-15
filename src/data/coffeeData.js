@@ -97,7 +97,7 @@ export const TERROIR_REGIONS = [
     soil: 'Humus-Rich Red Laterite',
     flavor: 'Deep roasted walnut, velvety crema, subtle Malabar spice finish.',
     description:
-      'Nestled high in the misty Western Ghats of northern Kerala, Wayanad’s shade-grown Robusta estates are renowned worldwide for producing India’s highest-grade washed Kaapi Royale beans.',
+      'Nestled high in the misty Western Ghats of northern Kerala, Wayanad’s shade-grown Robusta estates are renowned worldwide for producing India’s highest-grade washed Millennium Royal coffee beans.',
   },
   {
     id: 'travancore',
@@ -130,8 +130,8 @@ export const TERROIR_REGIONS = [
 export const PRODUCTS = [
   {
     id: 'kaapi-royale',
-    name: 'Kaapi Royale',
-    subtitle: 'Robusta Parchment AB • Coffee Beans',
+    name: 'Millennium Royal',
+    subtitle: 'Grade AB • Coffee Beans',
     tag: "India's Finest Washed Robusta",
     origin: 'Wayanad, Kerala • Screen 17+ Bold',
     roastLevel: 'Medium-Dark Velvet Roast',
@@ -157,7 +157,7 @@ export const PRODUCTS = [
   },
   {
     id: 'robusta-parchment',
-    name: 'Robusta Parchment',
+    name: 'Millennium Parchment',
     subtitle: 'Estate Reserve • Coffee Powder',
     tag: 'Classic Bold & Strong Roast',
     origin: 'Travancore & Tamil Nadu • Hand-Picked Lot',

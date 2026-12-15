@@ -256,7 +256,7 @@ export default function VarietiesSection({ onAddToCart }) {
           </MaskedReveal>
           <MaskedReveal delay={0.12}>
             <p className="mt-2.5 text-base sm:text-lg font-medium text-[#F5EFE6]">
-              Kaapi Royale is offered strictly as 100% pure whole coffee beans, and Robusta Parchment as 100% pure freshly milled coffee powder—zero added ingredients.
+              Millennium Royal is offered strictly as 100% pure whole coffee beans, and Millennium Parchment as 100% pure freshly milled coffee powder—zero added ingredients.
             </p>
           </MaskedReveal>
         </div>

@@ -99,7 +99,7 @@ export default function CartDrawer({
                   </div>
                   <h3 className="font-serif italic font-bold text-2xl sm:text-3xl text-white">Your bag is empty</h3>
                   <p className="mt-2 text-sm sm:text-base font-medium text-[#F5EFE6] max-w-xs">
-                    Select Kaapi Royale or Robusta Parchment Estate Reserve to start your roast
+                    Select Millennium Royal Coffee Beans or Millennium Parchment Coffee Powder to start your roast
                     order.
                   </p>
                 </div>
