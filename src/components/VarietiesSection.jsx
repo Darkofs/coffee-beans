@@ -7,11 +7,10 @@ import MaskedReveal from './MaskedReveal';
 
 function ProductCard({ product, onAddToCart }) {
   const [selectedWeightIdx, setSelectedWeightIdx] = useState(0);
-  const [selectedGrind, setSelectedGrind] = useState(GRIND_OPTIONS[0].id);
   const [justAdded, setJustAdded] = useState(false);
 
   const weightObj = product.weights[selectedWeightIdx];
-  const grindObj = GRIND_OPTIONS.find((g) => g.id === selectedGrind) || GRIND_OPTIONS[0];
+  const grindObj = GRIND_OPTIONS[0];
 
   const handleAdd = () => {
     onAddToCart({
@@ -183,32 +182,20 @@ function ProductCard({ product, onAddToCart }) {
             </div>
           </div>
 
-          {/* Interactive Grind Selector */}
+          {/* Whole Beans Only Format */}
           <div className="mt-3">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="font-track text-[10px] uppercase tracking-[0.22em] text-[#D4AF37] shrink-0">
-                Grind
+                Format
               </span>
               <span className="text-xs text-[#F5EFE6]/65 truncate text-right">{grindObj.desc}</span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              {GRIND_OPTIONS.map((g) => {
-                const active = selectedGrind === g.id;
-                return (
-                  <button
-                    key={g.id}
-                    type="button"
-                    onClick={() => setSelectedGrind(g.id)}
-                    className={`py-2 px-3 rounded-xl border text-left text-xs font-medium transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#D4AF37]/18 border-[#D4AF37] text-[#F3E5AB]'
-                        : 'bg-[#1A0F0A]/45 border-[#D4AF37]/18 text-[#F5EFE6]/80 hover:border-[#D4AF37]/45'
-                    }`}
-                  >
-                    {g.label}
-                  </button>
-                );
-              })}
+            <div className="w-full py-2.5 px-3.5 rounded-xl border bg-[#D4AF37]/18 border-[#D4AF37] text-[#F3E5AB] flex items-center justify-between gap-2">
+              <span className="text-xs sm:text-sm font-semibold">{grindObj.label}</span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#F3E5AB]/90">
+                <Check className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>Fresh Roasted</span>
+              </span>
             </div>
           </div>
         </div>

@@ -177,8 +177,5 @@ export const PRODUCTS = [
 ];
 
 export const GRIND_OPTIONS = [
-  { id: 'whole-bean', label: 'Whole Bean', desc: 'Maximum freshness & aroma' },
-  { id: 'espresso', label: 'Espresso', desc: 'Fine grind for 9-bar machines' },
-  { id: 'south-indian-filter', label: 'South Indian Filter', desc: 'Traditional brass decoction' },
-  { id: 'french-press', label: 'French Press', desc: 'Coarse grind for full immersion' },
+  { id: 'whole-bean', label: 'Whole Beans Only', desc: 'Maximum freshness & aroma' },
 ];
