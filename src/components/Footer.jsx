@@ -39,11 +39,11 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <div className="font-track text-[11px] uppercase tracking-[0.22em] text-[#D4AF37]">
+                <div className="font-track text-xs font-bold uppercase tracking-[0.2em] text-[#FFD700]">
                   Verified Estate Sourcing
                 </div>
-                <div className="text-sm text-[#F3E5AB] flex items-center gap-1.5 mt-0.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                <div className="text-sm font-semibold text-[#FFF3C4] flex items-center gap-1.5 mt-0.5">
+                  <MapPin className="w-4 h-4 text-[#FFD700] shrink-0" />
                   <span>Wayanad &amp; Travancore (Kerala) • Tamil Nadu</span>
                 </div>
               </div>
@@ -53,10 +53,10 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
           {/* Column 2: Navigation & Policies */}
           <div className="lg:col-span-2 space-y-6">
             <div className="space-y-4">
-              <h3 className="font-track text-xs sm:text-sm uppercase tracking-[0.28em] text-[#D4AF37]">
+              <h3 className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#FFD700]">
                 Explore
               </h3>
-              <ul className="space-y-2.5 text-base text-[#F5EFE6]/80">
+              <ul className="space-y-2.5 text-base font-semibold text-white">
                 {[
                   { label: 'Our Robusta', href: '#why-robusta' },
                   { label: 'Origin & Terroir', href: '#origin-terroir' },
@@ -70,9 +70,9 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
                         e.preventDefault();
                         onScrollTo?.(item.href);
                       }}
-                      className="hover:text-[#F3E5AB] transition-colors inline-flex items-center gap-2 group"
+                      className="hover:text-[#FFF3C4] transition-colors inline-flex items-center gap-2 group"
                     >
-                      <span className="w-1 h-1 rounded-full bg-[#D4AF37]/50 group-hover:bg-[#D4AF37]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] group-hover:bg-[#FFF3C4]" />
                       <span>{item.label}</span>
                     </a>
                   </li>
@@ -80,11 +80,11 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
               </ul>
             </div>
 
-            <div className="space-y-3 pt-2 border-t border-[#D4AF37]/15">
-              <h3 className="font-track text-xs uppercase tracking-[0.26em] text-[#D4AF37]">
+            <div className="space-y-3 pt-3 border-t border-[#D4AF37]/20">
+              <h3 className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#FFD700]">
                 Policies
               </h3>
-              <ul className="space-y-2 text-sm text-[#F5EFE6]/80">
+              <ul className="space-y-2.5 text-sm sm:text-base font-semibold text-white">
                 {POLICIES.map((policy) => (
                   <li key={policy.id}>
                     <a
@@ -93,9 +93,9 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
                         e.preventDefault();
                         onOpenPolicy?.(policy.id);
                       }}
-                      className="hover:text-[#F3E5AB] transition-colors inline-flex items-center gap-2 group"
+                      className="hover:text-[#FFF3C4] transition-colors inline-flex items-center gap-2 group"
                     >
-                      <span className="w-1 h-1 rounded-full bg-[#D4AF37]/50 group-hover:bg-[#D4AF37]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] group-hover:bg-[#FFF3C4]" />
                       <span>{policy.title}</span>
                     </a>
                   </li>
@@ -106,22 +106,22 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
 
           {/* Column 3: Contact Info */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-track text-xs sm:text-sm uppercase tracking-[0.28em] text-[#D4AF37]">
+            <h3 className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#FFD700]">
               Contact Us
             </h3>
             <div className="space-y-3">
               <a
                 href="mailto:millenniumstore2025@gmail.com"
-                className="flex items-start gap-3 p-3 rounded-2xl glass-mocha gold-glow-hover group"
+                className="flex items-start gap-3 p-3.5 rounded-2xl glass-mocha gold-glow-hover group"
               >
-                <span className="w-9 h-9 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+                <span className="w-9 h-9 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/35 flex items-center justify-center text-[#FFD700] shrink-0">
                   <Mail className="w-4 h-4" />
                 </span>
                 <div className="min-w-0">
-                  <div className="font-track text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">
+                  <div className="font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                     Email
                   </div>
-                  <div className="text-sm text-[#F5EFE6] group-hover:text-[#F3E5AB] transition-colors break-all">
+                  <div className="text-sm sm:text-[15px] font-semibold text-white group-hover:text-[#FFF3C4] transition-colors break-all">
                     millenniumstore2025@gmail.com
                   </div>
                 </div>
@@ -129,30 +129,30 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
 
               <a
                 href="tel:+918089406346"
-                className="flex items-start gap-3 p-3 rounded-2xl glass-mocha gold-glow-hover group"
+                className="flex items-start gap-3 p-3.5 rounded-2xl glass-mocha gold-glow-hover group"
               >
-                <span className="w-9 h-9 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+                <span className="w-9 h-9 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/35 flex items-center justify-center text-[#FFD700] shrink-0">
                   <Phone className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="font-track text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">
+                  <div className="font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                     Phone
                   </div>
-                  <div className="text-sm sm:text-base text-[#F5EFE6] group-hover:text-[#F3E5AB] transition-colors">
+                  <div className="text-sm sm:text-base font-bold text-white group-hover:text-[#FFF3C4] transition-colors">
                     +91 8089406346
                   </div>
                 </div>
               </a>
 
-              <div className="flex items-start gap-3 p-3 rounded-2xl glass-mocha">
-                <span className="w-9 h-9 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+              <div className="flex items-start gap-3 p-3.5 rounded-2xl glass-mocha">
+                <span className="w-9 h-9 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/35 flex items-center justify-center text-[#FFD700] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="font-track text-[10px] uppercase tracking-[0.2em] text-[#D4AF37]">
+                  <div className="font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                     Store Address
                   </div>
-                  <address className="not-italic text-sm text-[#F5EFE6]/90 leading-snug mt-0.5">
+                  <address className="not-italic text-sm sm:text-[15px] font-semibold text-white leading-snug mt-0.5">
                     Millennium Store, Meencut Po,
                     <br />
                     Munnar 685565
@@ -164,10 +164,10 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
 
           {/* Column 4: Newsletter Signup */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-track text-xs sm:text-sm uppercase tracking-[0.28em] text-[#D4AF37]">
+            <h3 className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#FFD700]">
               The Roaster’s Dispatch
             </h3>
-            <p className="text-sm sm:text-base text-[#F5EFE6]/80 leading-relaxed">
+            <p className="text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed">
               Receive harvest alerts from Wayanad, small-lot Parchment AB releases, and brewing
               ratios directly from our head roaster.
             </p>
@@ -206,12 +206,12 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
         </div>
 
         {/* Bottom Copyright & Legal Links */}
-        <div className="pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-sm text-[#F5EFE6]/60">
+        <div className="pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-sm font-semibold text-[#F5EFE6]">
           <div>
-            © {CURRENT_YEAR} <strong className="text-[#F3E5AB]">Coffee Beans</strong> By
+            © {CURRENT_YEAR} <strong className="text-[#FFF3C4] font-bold">Coffee Beans</strong> By
             Millennium. All rights reserved.
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#F5EFE6]/75">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-[#F5EFE6]">
             {POLICIES.map((policy) => (
               <a
                 key={policy.id}
@@ -220,13 +220,13 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
                   e.preventDefault();
                   onOpenPolicy?.(policy.id);
                 }}
-                className="hover:text-[#F3E5AB] transition-colors"
+                className="hover:text-[#FFF3C4] transition-colors"
               >
                 {policy.title}
               </a>
             ))}
           </div>
-          <div className="font-track text-[10px] uppercase tracking-[0.24em] text-[#D4AF37]/80">
+          <div className="font-track text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD700]">
             Single-Origin Indian Robusta • Roasted in Small Batches
           </div>
         </div>

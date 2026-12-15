@@ -153,10 +153,10 @@ export default function HeroSection({ onScrollTo }) {
       <button
         type="button"
         onClick={() => onScrollTo?.('#why-robusta')}
-        className="relative z-20 mt-7 sm:mt-8 flex flex-col items-center gap-1.5 text-[#F3E5AB]/75 hover:text-[#F3E5AB] transition-colors cursor-pointer group"
+        className="relative z-20 mt-7 sm:mt-8 flex flex-col items-center gap-1.5 text-[#FFF3C4] hover:text-white transition-colors cursor-pointer group"
         aria-label="Scroll down to Why Robusta"
       >
-        <span className="font-track text-[9px] uppercase tracking-[0.35em]">
+        <span className="font-track text-[11px] font-bold uppercase tracking-[0.32em]">
           Scroll to Savour
         </span>
         <span className="w-5 h-8 rounded-full border border-[#D4AF37]/45 flex items-start justify-center p-1">

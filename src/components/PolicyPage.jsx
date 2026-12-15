@@ -77,11 +77,11 @@ export default function PolicyPage({
           {/* Header & Policy Switcher */}
           <div className="glass-mocha rounded-3xl p-6 sm:p-10 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2.5 text-xs font-track uppercase tracking-[0.28em] text-[#D4AF37]">
+              <div className="inline-flex items-center gap-2.5 text-xs font-track font-bold uppercase tracking-[0.26em] text-[#FFD700]">
                 <FileText className="w-4 h-4" />
                 <span>Millennium Coffee • Legal &amp; Store Policies</span>
               </div>
-              <span className="px-3.5 py-1 rounded-full bg-[#1A0F0A]/80 border border-[#D4AF37]/30 text-xs text-[#F3E5AB]">
+              <span className="px-3.5 py-1 rounded-full bg-[#1A0F0A]/85 border border-[#D4AF37]/40 text-xs font-bold text-[#FFF3C4]">
                 Last Updated: {current.lastUpdated}
               </span>
             </div>
@@ -103,10 +103,10 @@ export default function PolicyPage({
                     key={policy.id}
                     type="button"
                     onClick={() => handleSelectPolicy(policy.id)}
-                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
+                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
                       active
-                        ? 'bg-gold-gradient text-[#1A0F0A] border-[#D4AF37] font-semibold shadow-[0_0_20px_rgba(212,175,55,0.3)]'
-                        : 'bg-[#1A0F0A]/70 border-[#D4AF37]/25 text-[#F5EFE6]/85 hover:border-[#D4AF37]/60 hover:text-[#F3E5AB]'
+                        ? 'bg-gold-gradient text-[#1A0F0A] border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.3)]'
+                        : 'bg-[#1A0F0A]/75 border-[#D4AF37]/30 text-white hover:border-[#D4AF37]/65 hover:text-[#FFF3C4]'
                     }`}
                   >
                     {policy.title}
@@ -159,26 +159,26 @@ export default function PolicyPage({
 
           {/* Contact Information */}
           <div className="glass-mocha rounded-3xl p-6 sm:p-8 space-y-4">
-            <div className="font-track text-xs uppercase tracking-[0.28em] text-[#D4AF37]">
+            <div className="font-track text-xs font-bold uppercase tracking-[0.26em] text-[#FFD700]">
               Contact Information
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm sm:text-base">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm sm:text-base font-semibold">
               <a
                 href={`mailto:${POLICY_CONTACT.email}`}
-                className="flex items-center gap-3 p-4 rounded-2xl bg-[#1A0F0A]/70 border border-[#D4AF37]/20 text-[#F3E5AB] hover:border-[#D4AF37] transition-colors break-all"
+                className="flex items-center gap-3 p-4 rounded-2xl bg-[#1A0F0A]/75 border border-[#D4AF37]/25 text-[#FFF3C4] hover:border-[#D4AF37] transition-colors break-all"
               >
-                <Mail className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                <Mail className="w-4 h-4 text-[#FFD700] shrink-0" />
                 <span>{POLICY_CONTACT.email}</span>
               </a>
               <a
                 href="tel:+918089406346"
-                className="flex items-center gap-3 p-4 rounded-2xl bg-[#1A0F0A]/70 border border-[#D4AF37]/20 text-[#F3E5AB] hover:border-[#D4AF37] transition-colors"
+                className="flex items-center gap-3 p-4 rounded-2xl bg-[#1A0F0A]/75 border border-[#D4AF37]/25 text-[#FFF3C4] hover:border-[#D4AF37] transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                <Phone className="w-4 h-4 text-[#FFD700] shrink-0" />
                 <span>{POLICY_CONTACT.phone}</span>
               </a>
-              <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#1A0F0A]/70 border border-[#D4AF37]/20 text-[#F5EFE6]/90">
-                <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-1" />
+              <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#1A0F0A]/75 border border-[#D4AF37]/25 text-white">
+                <MapPin className="w-4 h-4 text-[#FFD700] shrink-0 mt-1" />
                 <span>{POLICY_CONTACT.address}</span>
               </div>
             </div>

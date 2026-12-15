@@ -280,10 +280,10 @@ export default function App() {
               <ShoppingBag className="w-4 h-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold text-white truncate">
+              <div className="text-sm font-bold text-white truncate">
                 {toastItem.name} added
               </div>
-              <div className="text-[11px] text-[#F3E5AB] truncate">
+              <div className="text-xs font-semibold text-[#FFF3C4] truncate">
                 {toastItem.weight} • {toastItem.grind}
               </div>
             </div>
@@ -293,7 +293,7 @@ export default function App() {
                 setToastItem(null);
                 openCart();
               }}
-              className="px-3 py-1.5 rounded-full bg-[#1A0F0A] border border-[#D4AF37]/45 text-[10px] font-track uppercase tracking-[0.18em] text-[#F3E5AB] hover:border-[#D4AF37] cursor-pointer shrink-0"
+              className="px-3.5 py-2 rounded-full bg-[#1A0F0A] border border-[#D4AF37]/55 text-xs font-bold font-track uppercase tracking-[0.16em] text-[#FFF3C4] hover:border-[#D4AF37] cursor-pointer shrink-0"
             >
               View Bag
             </button>

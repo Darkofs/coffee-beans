@@ -46,10 +46,10 @@ export default function CartDrawer({
                   <ShoppingBag className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="font-serif text-2xl font-semibold text-white leading-none">
+                  <h2 className="font-serif italic font-bold text-2xl sm:text-3xl text-white leading-none">
                     Your Roast Bag
                   </h2>
-                  <p className="font-track text-[10px] uppercase tracking-[0.22em] text-[#D4AF37] mt-1">
+                  <p className="font-track text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD700] mt-1">
                     Coffee Beans • By Millennium
                   </p>
                 </div>
@@ -66,18 +66,18 @@ export default function CartDrawer({
 
             {/* Free Shipping Progress */}
             <div className="px-6 py-3.5 bg-[#2E1B12]/45 border-b border-[#D4AF37]/15">
-              <div className="flex items-center justify-between text-xs mb-2">
+              <div className="flex items-center justify-between text-xs sm:text-sm font-medium mb-2">
                 {remainingForFreeShipping > 0 ? (
-                  <span className="text-[#F5EFE6]/85">
+                  <span className="text-white">
                     Add{' '}
-                    <strong className="text-[#F3E5AB]">
+                    <strong className="text-[#FFF3C4] font-bold">
                       ₹{remainingForFreeShipping.toLocaleString('en-IN')}
                     </strong>{' '}
                     more for complimentary express delivery
                   </span>
                 ) : (
-                  <span className="text-[#F3E5AB] font-medium flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <span className="text-[#FFF3C4] font-bold flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-[#FFD700]" />
                     Complimentary Estate Express Shipping unlocked
                   </span>
                 )}
@@ -97,8 +97,8 @@ export default function CartDrawer({
                   <div className="w-16 h-16 rounded-full bg-[#2E1B12] border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] mb-4">
                     <ShoppingBag className="w-7 h-7" />
                   </div>
-                  <h3 className="font-serif text-2xl text-white">Your bag is empty</h3>
-                  <p className="mt-2 text-sm text-[#F5EFE6]/65 max-w-xs">
+                  <h3 className="font-serif italic font-bold text-2xl sm:text-3xl text-white">Your bag is empty</h3>
+                  <p className="mt-2 text-sm sm:text-base font-medium text-[#F5EFE6] max-w-xs">
                     Select Kaapi Royale or Robusta Parchment Estate Reserve to start your roast
                     order.
                   </p>
@@ -121,17 +121,17 @@ export default function CartDrawer({
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <h4 className="font-serif text-lg font-semibold text-white leading-tight">
+                          <h4 className="font-serif italic font-bold text-xl text-white leading-tight">
                             {item.name}
                           </h4>
-                          <p className="text-[11px] text-[#D4AF37] mt-0.5">
+                          <p className="text-xs font-bold text-[#FFD700] mt-0.5">
                             {item.weight} • {item.grind}
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => onRemoveItem(item.key)}
-                          className="text-[#F5EFE6]/45 hover:text-red-400 transition-colors cursor-pointer"
+                          className="text-[#F5EFE6]/75 hover:text-red-400 transition-colors cursor-pointer"
                           aria-label={`Remove ${item.name}`}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -161,7 +161,7 @@ export default function CartDrawer({
                           </button>
                         </div>
 
-                        <div className="font-serif text-lg font-semibold text-[#F3E5AB]">
+                        <div className="font-serif italic font-bold text-xl text-[#FFF3C4]">
                           ₹{(item.price * item.qty).toLocaleString('en-IN')}
                         </div>
                       </div>
@@ -175,15 +175,15 @@ export default function CartDrawer({
             {items.length > 0 && (
               <div className="p-6 border-t border-[#D4AF37]/25 bg-[#24150E]/90 space-y-4">
                 <div className="space-y-1.5 text-sm">
-                  <div className="flex justify-between text-[#F5EFE6]/75">
+                  <div className="flex justify-between font-medium text-[#F5EFE6]">
                     <span>Estate Shipping</span>
-                    <span>{remainingForFreeShipping === 0 ? 'Complimentary' : '₹95'}</span>
+                    <span className="font-bold text-white">{remainingForFreeShipping === 0 ? 'Complimentary' : '₹95'}</span>
                   </div>
                   <div className="flex justify-between items-baseline pt-1">
-                    <span className="font-track text-xs uppercase tracking-[0.2em] text-[#F3E5AB]">
+                    <span className="font-track text-xs font-bold uppercase tracking-[0.2em] text-[#FFF3C4]">
                       Subtotal (INR)
                     </span>
-                    <span className="font-serif text-3xl font-semibold text-gold-gradient">
+                    <span className="font-serif italic font-bold text-3xl text-gold-gradient">
                       ₹{subtotal.toLocaleString('en-IN')}
                     </span>
                   </div>

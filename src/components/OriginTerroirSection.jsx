@@ -59,7 +59,7 @@ export default function OriginTerroirSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 lg:mb-10 pb-6 border-b border-[#D4AF37]/15">
           <div>
             <MaskedReveal>
-              <span className="font-track text-xs sm:text-sm uppercase tracking-[0.35em] text-[#D4AF37]">
+              <span className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.35em] text-[#FFD700]">
                 02 • Origin &amp; Terroir
               </span>
             </MaskedReveal>
@@ -85,10 +85,10 @@ export default function OriginTerroirSection() {
               <Mountain className="w-6 h-6" />
             </div>
             <div>
-              <div className="font-serif text-3xl sm:text-4xl font-semibold text-gold-gradient">
+              <div className="font-serif italic font-bold text-3xl sm:text-4xl text-gold-gradient">
                 450–{counters.altitude}m
               </div>
-              <div className="font-track text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/75 mt-0.5">
+              <div className="font-track text-xs font-bold uppercase tracking-[0.18em] text-[#F5EFE6] mt-0.5">
                 Estate Elevation (ASL)
               </div>
             </div>
@@ -99,10 +99,10 @@ export default function OriginTerroirSection() {
               <Flame className="w-6 h-6" />
             </div>
             <div>
-              <div className="font-serif text-3xl sm:text-4xl font-semibold text-white">
+              <div className="font-serif italic font-bold text-3xl sm:text-4xl text-white">
                 {counters.roastTemp}°C
               </div>
-              <div className="font-track text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/75 mt-0.5">
+              <div className="font-track text-xs font-bold uppercase tracking-[0.18em] text-[#F5EFE6] mt-0.5">
                 Roast Level • Dark City+
               </div>
             </div>
@@ -113,10 +113,10 @@ export default function OriginTerroirSection() {
               <Zap className="w-6 h-6" />
             </div>
             <div>
-              <div className="font-serif text-3xl sm:text-4xl font-semibold text-gold-gradient">
+              <div className="font-serif italic font-bold text-3xl sm:text-4xl text-gold-gradient">
                 {counters.caffeineMg} mg
               </div>
-              <div className="font-track text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#F5EFE6]/75 mt-0.5">
+              <div className="font-track text-xs font-bold uppercase tracking-[0.18em] text-[#F5EFE6] mt-0.5">
                 Caffeine Intensity / Double Shot
               </div>
             </div>
@@ -128,11 +128,11 @@ export default function OriginTerroirSection() {
           {/* Stylized Golden Topographic Map of Southern India */}
           <div className="lg:col-span-6 glass-mocha rounded-3xl p-5 sm:p-7 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-track uppercase tracking-[0.24em] text-[#F3E5AB]">
-                <Compass className="w-4 h-4 text-[#D4AF37]" />
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-track font-bold uppercase tracking-[0.22em] text-[#FFF3C4]">
+                <Compass className="w-4 h-4 text-[#FFD700]" />
                 <span>South Indian Coffee Belt</span>
               </div>
-              <span className="text-xs font-track uppercase tracking-[0.18em] text-[#D4AF37]/80">
+              <span className="text-xs font-track font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                 11.6° N • 76.1° E
               </span>
             </div>
@@ -322,9 +322,9 @@ export default function OriginTerroirSection() {
               </svg>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#D4AF37]/15 text-xs sm:text-sm text-[#F5EFE6]/70">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#D4AF37]/20 text-xs sm:text-sm font-semibold text-[#F5EFE6]">
               <span>Arabian Sea Coast • Monsoon Belt</span>
-              <span className="text-[#D4AF37]">Select a Golden Pin to Explore</span>
+              <span className="text-[#FFD700] font-bold">Select a Golden Pin to Explore</span>
             </div>
           </div>
 
@@ -345,11 +345,11 @@ export default function OriginTerroirSection() {
                         : 'bg-[#2E1B12]/35 border-[#D4AF37]/15 hover:border-[#D4AF37]/45'
                     }`}
                   >
-                    <div className="flex items-center gap-1.5 text-[10px] font-track uppercase tracking-[0.18em] text-[#D4AF37]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-track font-bold uppercase tracking-[0.16em] text-[#FFD700]">
                       <MapPin className="w-3.5 h-3.5" />
                       <span>{region.state.split(' ')[0]}</span>
                     </div>
-                    <div className="mt-1 font-serif text-lg sm:text-xl font-medium text-white truncate">
+                    <div className="mt-1 font-serif italic font-bold text-lg sm:text-xl text-white truncate">
                       {region.name}
                     </div>
                   </button>
@@ -366,7 +366,7 @@ export default function OriginTerroirSection() {
               className="glass-mocha rounded-3xl p-6 sm:p-8 flex-1 flex flex-col justify-between"
             >
               <div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1A0F0A]/75 border border-[#D4AF37]/30 text-[10px] font-track uppercase tracking-[0.24em] text-[#F3E5AB]">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1A0F0A]/80 border border-[#D4AF37]/40 text-[11px] font-track font-bold uppercase tracking-[0.22em] text-[#FFF3C4]">
                   {selectedRegion.badge}
                 </div>
 
@@ -384,38 +384,38 @@ export default function OriginTerroirSection() {
 
               <div className="mt-5 space-y-3.5">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-2xl bg-[#1A0F0A]/65 border border-[#D4AF37]/20">
-                    <div className="text-[10px] font-track uppercase tracking-[0.2em] text-[#D4AF37]">
+                  <div className="p-4 rounded-2xl bg-[#1A0F0A]/70 border border-[#D4AF37]/25">
+                    <div className="text-[11px] font-track font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                       Altitude
                     </div>
-                    <div className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-white">
+                    <div className="mt-1 font-serif italic font-bold text-xl sm:text-2xl text-white">
                       {selectedRegion.altitude}
                     </div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#1A0F0A]/65 border border-[#D4AF37]/20">
-                    <div className="flex items-center gap-1.5 text-[10px] font-track uppercase tracking-[0.2em] text-[#D4AF37]">
+                  <div className="p-4 rounded-2xl bg-[#1A0F0A]/70 border border-[#D4AF37]/25">
+                    <div className="flex items-center gap-1.5 text-[11px] font-track font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                       <Droplets className="w-3.5 h-3.5" />
                       <span>Rainfall</span>
                     </div>
-                    <div className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-white">
+                    <div className="mt-1 font-serif italic font-bold text-xl sm:text-2xl text-white">
                       {selectedRegion.rainfall}
                     </div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#1A0F0A]/65 border border-[#D4AF37]/20">
-                    <div className="text-[10px] font-track uppercase tracking-[0.2em] text-[#D4AF37]">
+                  <div className="p-4 rounded-2xl bg-[#1A0F0A]/70 border border-[#D4AF37]/25">
+                    <div className="text-[11px] font-track font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                       Soil Profile
                     </div>
-                    <div className="mt-1 text-sm sm:text-base font-medium text-[#F3E5AB]">
+                    <div className="mt-1 text-sm sm:text-base font-bold text-[#FFF3C4]">
                       {selectedRegion.soil}
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-[#2E1B12] to-[#1A0F0A] border border-[#D4AF37]/25">
-                  <span className="font-track text-[10px] uppercase tracking-[0.24em] text-[#D4AF37] block">
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-[#2E1B12] to-[#1A0F0A] border border-[#D4AF37]/30">
+                  <span className="font-track text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFD700] block">
                     Cup Signature
                   </span>
-                  <span className="text-sm sm:text-base text-[#F5EFE6] mt-1 block">
+                  <span className="text-sm sm:text-base font-semibold text-white mt-1 block">
                     {selectedRegion.flavor}
                   </span>
                 </div>

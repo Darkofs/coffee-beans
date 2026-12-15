@@ -75,10 +75,10 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                 <span className="font-track text-xs uppercase tracking-[0.3em] text-[#D4AF37] block">
                   Micro-Batch Reserved
                 </span>
-                <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-white">
+                <h3 className="font-serif italic font-bold text-3xl sm:text-4xl text-white">
                   Thank You, <span className="text-gold-gradient">{submittedOrder.customerName}</span>
                 </h3>
-                <p className="text-sm sm:text-base text-[#F5EFE6]/80 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm sm:text-base font-medium text-[#F5EFE6] max-w-md mx-auto leading-relaxed">
                   Your order <strong className="text-white">{submittedOrder.orderId}</strong> for{' '}
                   <strong className="text-[#F3E5AB]">
                     ₹{submittedOrder.total.toLocaleString('en-IN')}
@@ -99,35 +99,35 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <span className="font-track text-[10px] uppercase tracking-[0.3em] text-[#D4AF37]">
+                  <span className="font-track text-xs font-bold uppercase tracking-[0.28em] text-[#FFD700]">
                     Express Checkout Preview
                   </span>
-                  <h3 className="mt-1 font-serif text-3xl font-semibold text-white">
+                  <h3 className="mt-1 font-serif italic font-bold text-3xl sm:text-4xl text-white">
                     Complete Your <span className="text-gold-gradient">Estate Order</span>
                   </h3>
                 </div>
 
                 {/* Order Summary Box */}
-                <div className="p-4 rounded-2xl bg-[#2E1B12]/55 border border-[#D4AF37]/25 space-y-2.5">
+                <div className="p-4 rounded-2xl bg-[#2E1B12]/65 border border-[#D4AF37]/30 space-y-2.5">
                   {items.map((item) => (
-                    <div key={item.key} className="flex justify-between text-xs sm:text-sm">
-                      <span className="text-[#F5EFE6]/90">
+                    <div key={item.key} className="flex justify-between text-xs sm:text-sm font-medium">
+                      <span className="text-white">
                         {item.qty}× {item.name} ({item.weight}, {item.grind})
                       </span>
-                      <span className="text-[#F3E5AB] font-medium">
+                      <span className="text-[#FFF3C4] font-bold">
                         ₹{(item.price * item.qty).toLocaleString('en-IN')}
                       </span>
                     </div>
                   ))}
-                  <div className="pt-2 border-t border-[#D4AF37]/20 flex justify-between text-xs text-[#F5EFE6]/70">
+                  <div className="pt-2 border-t border-[#D4AF37]/20 flex justify-between text-xs sm:text-sm font-medium text-[#F5EFE6]">
                     <span>Estate Express Delivery</span>
-                    <span>{shipping === 0 ? 'FREE' : `₹${shipping}`}</span>
+                    <span className="font-bold text-white">{shipping === 0 ? 'FREE' : `₹${shipping}`}</span>
                   </div>
                   <div className="flex justify-between items-baseline pt-1">
-                    <span className="font-track text-xs uppercase tracking-[0.2em] text-[#D4AF37]">
+                    <span className="font-track text-xs font-bold uppercase tracking-[0.2em] text-[#FFD700]">
                       Total Payable
                     </span>
-                    <span className="font-serif text-2xl font-semibold text-gold-gradient">
+                    <span className="font-serif italic font-bold text-2xl sm:text-3xl text-gold-gradient">
                       ₹{total.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -187,7 +187,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
 
                 {/* Payment Method */}
                 <div>
-                  <div className="font-track text-[10px] uppercase tracking-[0.24em] text-[#D4AF37] mb-2.5">
+                  <div className="font-track text-xs font-bold uppercase tracking-[0.24em] text-[#FFD700] mb-2.5">
                     Payment Method
                   </div>
                   <div className="grid grid-cols-3 gap-2.5">
@@ -203,10 +203,10 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                           key={pm.id}
                           type="button"
                           onClick={() => setPaymentMethod(pm.id)}
-                          className={`p-3 rounded-xl border text-xs font-medium flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                          className={`p-3 rounded-xl border text-xs sm:text-sm font-bold flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                             active
-                              ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#F3E5AB]'
-                              : 'bg-[#24150E] border-[#D4AF37]/20 text-[#F5EFE6]/70'
+                              ? 'bg-[#D4AF37]/22 border-[#D4AF37] text-[#FFF3C4]'
+                              : 'bg-[#24150E] border-[#D4AF37]/25 text-[#F5EFE6]'
                           }`}
                         >
                           <Icon className="w-4 h-4 text-[#D4AF37]" />
@@ -227,7 +227,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                   <span>Confirm Roast Order — ₹{total.toLocaleString('en-IN')}</span>
                 </MagneticButton>
 
-                <p className="text-center text-xs text-[#F5EFE6]/65 leading-relaxed">
+                <p className="text-center text-xs sm:text-sm font-medium text-[#F5EFE6] leading-relaxed">
                   By placing an order, you agree to our{' '}
                   <a
                     href="/?policy=terms-of-service"
@@ -235,7 +235,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                       e.preventDefault();
                       onOpenPolicy?.('terms-of-service');
                     }}
-                    className="text-[#F3E5AB] hover:underline"
+                    className="text-[#FFF3C4] font-bold hover:underline"
                   >
                     Terms of Service
                   </a>
@@ -246,7 +246,7 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                       e.preventDefault();
                       onOpenPolicy?.('privacy-policy');
                     }}
-                    className="text-[#F3E5AB] hover:underline"
+                    className="text-[#FFF3C4] font-bold hover:underline"
                   >
                     Privacy Policy
                   </a>
@@ -257,22 +257,22 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                       e.preventDefault();
                       onOpenPolicy?.('refund-policy');
                     }}
-                    className="text-[#F3E5AB] hover:underline"
+                    className="text-[#FFF3C4] font-bold hover:underline"
                   >
                     Refund Policy
                   </a>
                   .
                 </p>
 
-                <p className="text-center text-xs text-[#F5EFE6]/65 leading-relaxed">
+                <p className="text-center text-xs sm:text-sm font-medium text-[#F5EFE6] leading-relaxed">
                   Millennium Store, Meencut Po, Munnar 685565 •{' '}
-                  <a href="tel:+918089406346" className="text-[#F3E5AB] hover:underline">
+                  <a href="tel:+918089406346" className="text-[#FFF3C4] font-bold hover:underline">
                     +91 8089406346
                   </a>{' '}
                   •{' '}
                   <a
                     href="mailto:millenniumstore2025@gmail.com"
-                    className="text-[#F3E5AB] hover:underline"
+                    className="text-[#FFF3C4] font-bold hover:underline"
                   >
                     millenniumstore2025@gmail.com
                   </a>
