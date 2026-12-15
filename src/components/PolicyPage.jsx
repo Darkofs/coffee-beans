@@ -1,10 +1,17 @@
 import React, { useEffect } from 'react';
-import { ArrowLeft, FileText, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowLeft, FileText, Mail, MapPin, Phone, Snowflake } from 'lucide-react';
 import { POLICIES, POLICY_CONTACT } from '../data/policiesData';
 import BrandMark from './BrandMark';
 import CremaScrollBar from './CremaScrollBar';
 
-export default function PolicyPage({ initialPolicyId, onSelectPolicy, onBack, onScrollToTop }) {
+export default function PolicyPage({
+  initialPolicyId,
+  onSelectPolicy,
+  onBack,
+  onScrollToTop,
+  snowEnabled,
+  onToggleSnow,
+}) {
   const current = POLICIES.find((p) => p.id === initialPolicyId) || POLICIES[0];
 
   useEffect(() => {
@@ -36,14 +43,31 @@ export default function PolicyPage({ initialPolicyId, onSelectPolicy, onBack, on
             <BrandMark variant="navbar" />
           </button>
 
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Store</span>
-          </button>
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={onToggleSnow}
+              title={snowEnabled ? 'Turn Christmas Snow Off' : 'Turn Christmas Snow On'}
+              aria-label={snowEnabled ? 'Turn Christmas snow effect off' : 'Turn Christmas snow effect on'}
+              aria-pressed={snowEnabled}
+              className={`inline-flex items-center justify-center w-10 h-10 rounded-full border transition-all duration-300 cursor-pointer ${
+                snowEnabled
+                  ? 'glass-mocha border-[#D4AF37]/60 text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.28)]'
+                  : 'bg-[#1A0F0A]/70 border-[#D4AF37]/20 text-[#F5EFE6]/50 hover:text-[#F3E5AB] hover:border-[#D4AF37]/45'
+              }`}
+            >
+              <Snowflake className={`w-4 h-4 ${snowEnabled ? 'text-[#D4AF37]' : ''}`} />
+            </button>
+
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Store</span>
+            </button>
+          </div>
         </div>
       </header>
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { Menu, ShoppingBag, Snowflake, X } from 'lucide-react';
 import BrandMark from './BrandMark';
 
 const NAV_LINKS = [
@@ -11,7 +11,13 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({ cartCount, onOpenCart, onScrollTo }) {
+export default function Navbar({
+  cartCount,
+  onOpenCart,
+  onScrollTo,
+  snowEnabled,
+  onToggleSnow,
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -64,8 +70,23 @@ export default function Navbar({ cartCount, onOpenCart, onScrollTo }) {
           ))}
         </nav>
 
-        {/* Right: Cart Drawer trigger & mobile menu */}
-        <div className="flex items-center gap-3">
+        {/* Right: Snow Toggle, Cart Drawer trigger & mobile menu */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            onClick={onToggleSnow}
+            title={snowEnabled ? 'Turn Christmas Snow Off' : 'Turn Christmas Snow On'}
+            aria-label={snowEnabled ? 'Turn Christmas snow effect off' : 'Turn Christmas snow effect on'}
+            aria-pressed={snowEnabled}
+            className={`relative inline-flex items-center justify-center w-10 h-10 rounded-full border transition-all duration-300 cursor-pointer ${
+              snowEnabled
+                ? 'glass-mocha border-[#D4AF37]/60 text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.28)]'
+                : 'bg-[#1A0F0A]/70 border-[#D4AF37]/20 text-[#F5EFE6]/50 hover:text-[#F3E5AB] hover:border-[#D4AF37]/45'
+            }`}
+          >
+            <Snowflake className={`w-4 h-4 ${snowEnabled ? 'text-[#D4AF37]' : ''}`} />
+          </button>
+
           <button
             type="button"
             onClick={onOpenCart}

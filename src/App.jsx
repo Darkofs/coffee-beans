@@ -16,6 +16,7 @@ const Footer = lazy(() => import('./components/Footer'));
 const CartDrawer = lazy(() => import('./components/CartDrawer'));
 const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
 const PolicyPage = lazy(() => import('./components/PolicyPage'));
+const ChristmasSnowOverlay = lazy(() => import('./components/ChristmasSnowOverlay'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,6 +33,15 @@ export default function App() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [hasOpenedCheckout, setHasOpenedCheckout] = useState(false);
   const [toastItem, setToastItem] = useState(null);
+
+  const [snowEnabled, setSnowEnabled] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  const toggleSnow = useCallback(() => {
+    setSnowEnabled((prev) => !prev);
+  }, []);
 
   const openCart = useCallback(() => {
     setHasOpenedCart(true);
@@ -200,14 +210,21 @@ export default function App() {
 
   if (policySlug) {
     return (
-      <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
-        <PolicyPage
-          initialPolicyId={policySlug}
-          onSelectPolicy={openPolicy}
-          onBack={closePolicy}
-          onScrollToTop={handleScrollToTop}
-        />
-      </Suspense>
+      <>
+        <Suspense fallback={null}>
+          <ChristmasSnowOverlay enabled={snowEnabled} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
+          <PolicyPage
+            initialPolicyId={policySlug}
+            onSelectPolicy={openPolicy}
+            onBack={closePolicy}
+            onScrollToTop={handleScrollToTop}
+            snowEnabled={snowEnabled}
+            onToggleSnow={toggleSnow}
+          />
+        </Suspense>
+      </>
     );
   }
 
@@ -215,6 +232,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#1A0F0A] text-[#F5EFE6] relative selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
+      {/* Christmas Special Edition Glossy Falling Snow Overlay */}
+      <Suspense fallback={null}>
+        <ChristmasSnowOverlay enabled={snowEnabled} />
+      </Suspense>
+
       {/* Golden Crema Scroll Progress Bar */}
       <CremaScrollBar />
 
@@ -226,6 +248,8 @@ export default function App() {
         cartCount={totalCount}
         onOpenCart={openCart}
         onScrollTo={handleScrollTo}
+        snowEnabled={snowEnabled}
+        onToggleSnow={toggleSnow}
       />
 
       {/* Main Content */}
