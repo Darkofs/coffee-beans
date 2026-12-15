@@ -8,28 +8,55 @@ import CremaScrollBar from './components/CremaScrollBar';
 import HeroSection from './components/HeroSection';
 import Navbar from './components/Navbar';
 import ParallaxBeans from './components/ParallaxBeans';
+import {
+  appendOrder,
+  loadCart,
+  loadCurrentUser,
+  loadOrders,
+  loadSavedAccounts,
+  saveCart,
+  saveCurrentUser,
+  upsertSavedAccount,
+} from './utils/localStore';
 
 const WhyRobustaSection = lazy(() => import('./components/WhyRobustaSection'));
 const OriginTerroirSection = lazy(() => import('./components/OriginTerroirSection'));
 const VarietiesSection = lazy(() => import('./components/VarietiesSection'));
 const Footer = lazy(() => import('./components/Footer'));
-const CartDrawer = lazy(() => import('./components/CartDrawer'));
+const CartPage = lazy(() => import('./components/CartPage'));
+const AuthModal = lazy(() => import('./components/AuthModal'));
 const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
 const PolicyPage = lazy(() => import('./components/PolicyPage'));
 const ChristmasSnowOverlay = lazy(() => import('./components/ChristmasSnowOverlay'));
 
 gsap.registerPlugin(ScrollTrigger);
 
+function getInitialRoute() {
+  if (typeof window === 'undefined') return { policy: null, cartTab: null };
+  const params = new URLSearchParams(window.location.search);
+  const policy = params.get('policy');
+  const view = params.get('view');
+  if (policy) return { policy, cartTab: null };
+  if (view === 'cart') return { policy: null, cartTab: 'bag' };
+  if (view === 'orders') return { policy: null, cartTab: 'orders' };
+  return { policy: null, cartTab: null };
+}
+
 export default function App() {
   const lenisRef = useRef(null);
-  const [policySlug, setPolicySlug] = useState(() => {
-    if (typeof window === 'undefined') return null;
-    return new URLSearchParams(window.location.search).get('policy');
-  });
+  const initialRoute = getInitialRoute();
 
-  const [cartItems, setCartItems] = useState([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [hasOpenedCart, setHasOpenedCart] = useState(false);
+  const [policySlug, setPolicySlug] = useState(initialRoute.policy);
+  const [cartTab, setCartTab] = useState(initialRoute.cartTab); // null | 'bag' | 'orders'
+
+  // Persisted Local Device Memory: Cart, Account, Saved Accounts & All Purchases
+  const [cartItems, setCartItems] = useState(() => loadCart());
+  const [currentUser, setCurrentUser] = useState(() => loadCurrentUser());
+  const [savedAccounts, setSavedAccounts] = useState(() => loadSavedAccounts());
+  const [orders, setOrders] = useState(() => loadOrders());
+
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [hasOpenedAuth, setHasOpenedAuth] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [hasOpenedCheckout, setHasOpenedCheckout] = useState(false);
   const [toastItem, setToastItem] = useState(null);
@@ -39,14 +66,102 @@ export default function App() {
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
+  // Automatically persist shopping bag to local device memory
+  useEffect(() => {
+    saveCart(cartItems);
+  }, [cartItems]);
+
   const toggleSnow = useCallback(() => {
     setSnowEnabled((prev) => !prev);
   }, []);
 
-  const openCart = useCallback(() => {
-    setHasOpenedCart(true);
-    setIsCartOpen(true);
+  const openAuth = useCallback(() => {
+    setHasOpenedAuth(true);
+    setIsAuthOpen(true);
   }, []);
+
+  const handleSignIn = useCallback((profile) => {
+    const { account, accounts } = upsertSavedAccount(profile);
+    saveCurrentUser(account);
+    setCurrentUser(account);
+    setSavedAccounts(accounts);
+  }, []);
+
+  const handleSignOut = useCallback(() => {
+    saveCurrentUser(null);
+    setCurrentUser(null);
+  }, []);
+
+  const resetScrollTop = useCallback(() => {
+    if (lenisRef.current) {
+      lenisRef.current.start();
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, []);
+
+  const openCartPage = useCallback(
+    (tab = 'bag') => {
+      setPolicySlug(null);
+      setIsCheckoutOpen(false);
+      setCartTab(tab);
+      const url = new URL(window.location.href);
+      url.searchParams.delete('policy');
+      url.searchParams.set('view', tab === 'orders' ? 'orders' : 'cart');
+      window.history.pushState({ view: tab }, '', url.toString());
+      resetScrollTop();
+    },
+    [resetScrollTop]
+  );
+
+  const closeFullPage = useCallback(
+    (scrollTargetSelector = null) => {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('policy');
+      url.searchParams.delete('view');
+      window.history.pushState({}, '', url.pathname + url.hash);
+      setPolicySlug(null);
+      setCartTab(null);
+      resetScrollTop();
+
+      if (scrollTargetSelector) {
+        setTimeout(() => {
+          const target = document.querySelector(scrollTargetSelector);
+          if (!target) return;
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(target, { offset: -68, duration: 1.0 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 140);
+      }
+    },
+    [resetScrollTop]
+  );
+
+  const openPolicy = useCallback(
+    (id) => {
+      setCartTab(null);
+      setIsCheckoutOpen(false);
+      const url = new URL(window.location.href);
+      url.searchParams.delete('view');
+      url.searchParams.set('policy', id);
+      window.history.pushState({ policy: id }, '', url.toString());
+      setPolicySlug(id);
+      resetScrollTop();
+    },
+    [resetScrollTop]
+  );
+
+  const handleCartTabChange = useCallback((nextTab) => {
+    setCartTab(nextTab);
+    const url = new URL(window.location.href);
+    url.searchParams.set('view', nextTab === 'orders' ? 'orders' : 'cart');
+    window.history.replaceState({ view: nextTab }, '', url.toString());
+  }, []);
+
+  const isStorefront = !policySlug && !cartTab;
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -70,7 +185,7 @@ export default function App() {
     window.addEventListener('load', refreshAll);
 
     // Warm below-the-fold chunks right after first paint so scrolling/anchor clicks are instant
-    const prefetchTimer = !policySlug
+    const prefetchTimer = isStorefront
       ? setTimeout(() => {
           import('./components/WhyRobustaSection');
           import('./components/OriginTerroirSection');
@@ -87,13 +202,14 @@ export default function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [policySlug]);
+  }, [isStorefront]);
 
-  // Support browser Back/Forward buttons cleanly between Storefront and PolicyPage
+  // Support browser Back/Forward buttons cleanly between Storefront, Full-Page Cart, and PolicyPage
   useEffect(() => {
     const onPopState = () => {
-      const next = new URLSearchParams(window.location.search).get('policy');
-      setPolicySlug(next);
+      const route = getInitialRoute();
+      setPolicySlug(route.policy);
+      setCartTab(route.cartTab);
       window.scrollTo(0, 0);
     };
     window.addEventListener('popstate', onPopState);
@@ -112,44 +228,18 @@ export default function App() {
       ScrollTrigger.refresh();
     }, 120);
     return () => clearTimeout(t);
-  }, [policySlug]);
+  }, [policySlug, cartTab]);
 
-  const openPolicy = useCallback((id) => {
-    setIsCartOpen(false);
-    setIsCheckoutOpen(false);
-    const url = new URL(window.location.href);
-    url.searchParams.set('policy', id);
-    window.history.pushState({ policy: id }, '', url.toString());
-    setPolicySlug(id);
-    if (lenisRef.current) {
-      lenisRef.current.start();
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, []);
-
-  const closePolicy = useCallback(() => {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('policy');
-    window.history.pushState({}, '', url.pathname + url.hash);
-    setPolicySlug(null);
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, []);
-  // Pause background smooth scroll only while CartDrawer or CheckoutModal is open (never during PolicyPage)
+  // Pause background smooth scroll only while CheckoutModal or AuthModal is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (!policySlug && (isCartOpen || isCheckoutOpen)) {
+    if (isCheckoutOpen || isAuthOpen) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [policySlug, isCartOpen, isCheckoutOpen]);
+  }, [isCheckoutOpen, isAuthOpen]);
 
   const handleScrollTo = useCallback((selector) => {
     const target = document.querySelector(selector);
@@ -198,15 +288,106 @@ export default function App() {
     setCartItems((prev) => prev.filter((i) => i.key !== key));
   }, []);
 
-  const handleCheckout = () => {
-    setIsCartOpen(false);
+  const handleClearCart = useCallback(() => {
+    setCartItems([]);
+  }, []);
+
+  const handleReorder = useCallback((orderItems) => {
+    if (!Array.isArray(orderItems) || orderItems.length === 0) return;
+    setCartItems((prev) => {
+      const next = [...prev];
+      for (const item of orderItems) {
+        const key = item.key || `${item.productId}__${item.weight}__${item.grind}`;
+        const qtyToAdd = item.qty || 1;
+        const idx = next.findIndex((x) => x.key === key);
+        if (idx >= 0) {
+          next[idx] = { ...next[idx], qty: next[idx].qty + qtyToAdd };
+        } else {
+          next.push({ ...item, key, qty: qtyToAdd });
+        }
+      }
+      return next;
+    });
+  }, []);
+
+  const handleCheckout = useCallback(() => {
     setHasOpenedCheckout(true);
     setIsCheckoutOpen(true);
-  };
+  }, []);
 
-  const handleOrderComplete = () => {
-    setCartItems([]);
-  };
+  const handleOrderComplete = useCallback(
+    (orderRecord) => {
+      if (orderRecord) {
+        const updatedOrders = appendOrder(orderRecord);
+        setOrders(updatedOrders);
+
+        // Remember customer shipping info in local device memory
+        if (orderRecord.email || orderRecord.phone) {
+          const { account, accounts } = upsertSavedAccount({
+            name: orderRecord.customerName,
+            email: orderRecord.email,
+            phone: orderRecord.phone,
+            address: orderRecord.address,
+            city: orderRecord.city,
+            pincode: orderRecord.pincode,
+          });
+          setSavedAccounts(accounts);
+          if (currentUser) {
+            saveCurrentUser(account);
+            setCurrentUser(account);
+          }
+        }
+      }
+      setCartItems([]);
+    },
+    [currentUser]
+  );
+
+  const totalCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+
+  // Account metrics for AuthModal
+  const userOrdersForStats = currentUser
+    ? orders.filter((o) => {
+        const matchKey = o.userKey && currentUser.key && o.userKey === currentUser.key;
+        const matchEmail =
+          o.email &&
+          currentUser.email &&
+          o.email.trim().toLowerCase() === currentUser.email.trim().toLowerCase();
+        return matchKey || matchEmail;
+      })
+    : orders;
+  const userTotalSpent = userOrdersForStats.reduce((sum, o) => sum + (o.total || 0), 0);
+
+  const sharedModals = (
+    <Suspense fallback={null}>
+      {hasOpenedAuth && (
+        <AuthModal
+          isOpen={isAuthOpen}
+          onClose={() => setIsAuthOpen(false)}
+          currentUser={currentUser}
+          savedAccounts={savedAccounts}
+          ordersCount={userOrdersForStats.length}
+          totalSpent={userTotalSpent}
+          onSignIn={handleSignIn}
+          onSignOut={handleSignOut}
+          onOpenOrders={() => openCartPage('orders')}
+          onOpenBag={() => openCartPage('bag')}
+        />
+      )}
+
+      {hasOpenedCheckout && (
+        <CheckoutModal
+          isOpen={isCheckoutOpen}
+          onClose={() => setIsCheckoutOpen(false)}
+          items={cartItems}
+          currentUser={currentUser}
+          onOrderComplete={handleOrderComplete}
+          onViewOrders={() => openCartPage('orders')}
+          onOpenPolicy={openPolicy}
+        />
+      )}
+    </Suspense>
+  );
 
   if (policySlug) {
     return (
@@ -218,17 +399,47 @@ export default function App() {
           <PolicyPage
             initialPolicyId={policySlug}
             onSelectPolicy={openPolicy}
-            onBack={closePolicy}
+            onBack={() => closeFullPage()}
             onScrollToTop={handleScrollToTop}
             snowEnabled={snowEnabled}
             onToggleSnow={toggleSnow}
           />
         </Suspense>
+        {sharedModals}
       </>
     );
   }
 
-  const totalCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+  if (cartTab) {
+    return (
+      <>
+        <Suspense fallback={null}>
+          <ChristmasSnowOverlay enabled={snowEnabled} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
+          <CartPage
+            initialTab={cartTab}
+            onTabChange={handleCartTabChange}
+            items={cartItems}
+            orders={orders}
+            currentUser={currentUser}
+            onBack={() => closeFullPage()}
+            onShopNow={() => closeFullPage('#shop')}
+            onUpdateQty={handleUpdateQty}
+            onRemoveItem={handleRemoveItem}
+            onClearCart={handleClearCart}
+            onReorder={handleReorder}
+            onCheckout={handleCheckout}
+            onOpenAuth={openAuth}
+            onSignOut={handleSignOut}
+            snowEnabled={snowEnabled}
+            onToggleSnow={toggleSnow}
+          />
+        </Suspense>
+        {sharedModals}
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#1A0F0A] text-[#F5EFE6] relative selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
@@ -246,7 +457,12 @@ export default function App() {
       {/* Sticky Glassmorphic Navbar */}
       <Navbar
         cartCount={totalCount}
-        onOpenCart={openCart}
+        ordersCount={orders.length}
+        currentUser={currentUser}
+        onOpenCart={() => openCartPage('bag')}
+        onOpenOrders={() => openCartPage('orders')}
+        onOpenAuth={openAuth}
+        onSignOut={handleSignOut}
         onScrollTo={handleScrollTo}
         snowEnabled={snowEnabled}
         onToggleSnow={toggleSnow}
@@ -269,7 +485,7 @@ export default function App() {
 
       {/* Add-to-Bag Floating Golden Toast */}
       <AnimatePresence>
-        {toastItem && !isCartOpen && (
+        {toastItem && (
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -291,7 +507,7 @@ export default function App() {
               type="button"
               onClick={() => {
                 setToastItem(null);
-                openCart();
+                openCartPage('bag');
               }}
               className="px-3.5 py-2 rounded-full bg-[#1A0F0A] border border-[#D4AF37]/55 text-xs font-bold font-track uppercase tracking-[0.16em] text-[#FFF3C4] hover:border-[#D4AF37] cursor-pointer shrink-0"
             >
@@ -301,29 +517,8 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Interactive Cart Drawer & Checkout Modal */}
-      <Suspense fallback={null}>
-        {hasOpenedCart && (
-          <CartDrawer
-            isOpen={isCartOpen}
-            onClose={() => setIsCartOpen(false)}
-            items={cartItems}
-            onUpdateQty={handleUpdateQty}
-            onRemoveItem={handleRemoveItem}
-            onCheckout={handleCheckout}
-          />
-        )}
-
-        {hasOpenedCheckout && (
-          <CheckoutModal
-            isOpen={isCheckoutOpen}
-            onClose={() => setIsCheckoutOpen(false)}
-            items={cartItems}
-            onOrderComplete={handleOrderComplete}
-            onOpenPolicy={openPolicy}
-          />
-        )}
-      </Suspense>
+      {/* Shared Modals: Auth & Checkout */}
+      {sharedModals}
     </div>
   );
 }

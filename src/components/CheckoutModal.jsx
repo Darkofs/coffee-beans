@@ -1,9 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, CreditCard, Lock, Smartphone, Truck, X } from 'lucide-react';
+import { CheckCircle2, CreditCard, Lock, Package, Smartphone, Truck, X } from 'lucide-react';
+import { normalizeUserKey } from '../utils/localStore';
 import MagneticButton from './MagneticButton';
 
-export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete, onOpenPolicy }) {
+export default function CheckoutModal({
+  isOpen,
+  onClose,
+  items,
+  currentUser,
+  onOrderComplete,
+  onViewOrders,
+  onOpenPolicy,
+}) {
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [formData, setFormData] = useState({
     fullName: '',
@@ -15,6 +24,29 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
   });
   const [submittedOrder, setSubmittedOrder] = useState(null);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    if (currentUser) {
+      setFormData({
+        fullName: currentUser.name || '',
+        email: currentUser.email || '',
+        phone: currentUser.phone || '',
+        address: currentUser.address || '',
+        city: currentUser.city || '',
+        pincode: currentUser.pincode || '',
+      });
+    } else {
+      setFormData({
+        fullName: '',
+        email: '',
+        phone: '',
+        address: '',
+        city: '',
+        pincode: '',
+      });
+    }
+  }, [isOpen, currentUser]);
+
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
   const shipping = subtotal >= 1500 ? 0 : 95;
   const total = subtotal + shipping;
@@ -22,13 +54,25 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
   const handleSubmit = (e) => {
     e.preventDefault();
     const orderId = `CBM-${Math.floor(100000 + Math.random() * 900000)}`;
-    setSubmittedOrder({
+    const orderRecord = {
       orderId,
+      createdAt: new Date().toISOString(),
+      userKey: currentUser?.key || normalizeUserKey(formData.email, formData.phone),
+      customerName: formData.fullName.trim() || currentUser?.name || 'Connoisseur',
+      email: formData.email.trim() || currentUser?.email || '',
+      phone: formData.phone.trim() || currentUser?.phone || '',
+      address: formData.address.trim(),
+      city: formData.city.trim() || 'India',
+      pincode: formData.pincode.trim(),
+      paymentMethod,
+      items: items.map((item) => ({ ...item })),
+      subtotal,
+      shipping,
       total,
-      customerName: formData.fullName || 'Connoisseur',
-      city: formData.city || 'India',
-    });
-    onOrderComplete?.();
+      status: 'Confirmed • Micro-Batch Queued',
+    };
+    setSubmittedOrder(orderRecord);
+    onOrderComplete?.(orderRecord);
   };
 
   const handleClose = () => {
@@ -86,14 +130,29 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
                   has been queued for fresh drum-roasting &amp; dispatch to{' '}
                   <strong className="text-white">{submittedOrder.city}</strong>.
                 </p>
-                <div className="pt-3">
+                <p className="text-xs sm:text-sm text-[#FFF3C4]/90">
+                  Saved permanently to your local device purchase history for easy tracking &amp;
+                  reordering.
+                </p>
+                <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
                   <MagneticButton
                     variant="gold"
+                    onClick={() => {
+                      handleClose();
+                      onViewOrders?.();
+                    }}
+                    className="px-7 py-3.5 text-xs uppercase tracking-[0.2em]"
+                  >
+                    <Package className="w-4 h-4" />
+                    <span>View My Purchases</span>
+                  </MagneticButton>
+                  <button
+                    type="button"
                     onClick={handleClose}
-                    className="px-8 py-3.5 text-xs uppercase tracking-[0.22em]"
+                    className="px-7 py-3.5 rounded-full bg-[#2E1B12] border border-[#D4AF37]/40 text-xs font-track font-bold uppercase tracking-[0.2em] text-[#FFF3C4] hover:border-[#D4AF37] cursor-pointer"
                   >
                     Return to Storefront
-                  </MagneticButton>
+                  </button>
                 </div>
               </div>
             ) : (
