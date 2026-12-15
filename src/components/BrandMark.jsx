@@ -15,7 +15,7 @@ export default function BrandMark({
           </span>
         </div>
 
-        <h1 className="font-serif font-bold italic tracking-[0.01em] leading-[1.02] text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] text-white drop-shadow-[0_12px_36px_rgba(0,0,0,0.9)]">
+        <h1 className="font-serif font-normal italic tracking-[0.01em] leading-[1.02] text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] text-white drop-shadow-[0_12px_36px_rgba(0,0,0,0.9)]">
           <span className="text-gold-gradient">Coffee</span>{' '}
           <span className="text-white">Beans</span>
         </h1>
