@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, CreditCard, Lock, Package, Smartphone, Truck, X } from 'lucide-react';
 import { normalizeUserKey } from '../utils/localStore';
@@ -14,38 +14,15 @@ export default function CheckoutModal({
   onOpenPolicy,
 }) {
   const [paymentMethod, setPaymentMethod] = useState('upi');
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    address: '',
-    city: '',
-    pincode: '',
-  });
+  const [formData, setFormData] = useState(() => ({
+    fullName: currentUser?.name || '',
+    email: currentUser?.email || '',
+    phone: currentUser?.phone || '',
+    address: currentUser?.address || '',
+    city: currentUser?.city || '',
+    pincode: currentUser?.pincode || '',
+  }));
   const [submittedOrder, setSubmittedOrder] = useState(null);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    if (currentUser) {
-      setFormData({
-        fullName: currentUser.name || '',
-        email: currentUser.email || '',
-        phone: currentUser.phone || '',
-        address: currentUser.address || '',
-        city: currentUser.city || '',
-        pincode: currentUser.pincode || '',
-      });
-    } else {
-      setFormData({
-        fullName: '',
-        email: '',
-        phone: '',
-        address: '',
-        city: '',
-        pincode: '',
-      });
-    }
-  }, [isOpen, currentUser]);
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
   const shipping = subtotal >= 1500 ? 0 : 95;

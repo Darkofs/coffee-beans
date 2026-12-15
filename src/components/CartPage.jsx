@@ -66,12 +66,8 @@ export default function CartPage({
   snowEnabled,
   onToggleSnow,
 }) {
-  const [activeTab, setActiveTab] = useState(initialTab);
   const [showAllDeviceOrders, setShowAllDeviceOrders] = useState(false);
-
-  useEffect(() => {
-    setActiveTab(initialTab);
-  }, [initialTab]);
+  const activeTab = initialTab;
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -85,7 +81,6 @@ export default function CartPage({
   }, [activeTab]);
 
   const switchTab = (tab) => {
-    setActiveTab(tab);
     onTabChange?.(tab);
   };
 

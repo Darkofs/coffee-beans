@@ -58,6 +58,7 @@ export default function App() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [hasOpenedAuth, setHasOpenedAuth] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [checkoutSessionId, setCheckoutSessionId] = useState(0);
   const [hasOpenedCheckout, setHasOpenedCheckout] = useState(false);
   const [toastItem, setToastItem] = useState(null);
 
@@ -311,6 +312,7 @@ export default function App() {
   }, []);
 
   const handleCheckout = useCallback(() => {
+    setCheckoutSessionId((prev) => prev + 1);
     setHasOpenedCheckout(true);
     setIsCheckoutOpen(true);
   }, []);
@@ -377,6 +379,7 @@ export default function App() {
 
       {hasOpenedCheckout && (
         <CheckoutModal
+          key={`${currentUser?.key || 'guest'}-${checkoutSessionId}`}
           isOpen={isCheckoutOpen}
           onClose={() => setIsCheckoutOpen(false)}
           items={cartItems}
