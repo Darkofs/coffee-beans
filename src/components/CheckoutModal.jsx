@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, CreditCard, Lock, Smartphone, Truck, X } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 
-export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete }) {
+export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete, onOpenPolicy }) {
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [formData, setFormData] = useState({
     fullName: '',
@@ -231,8 +231,10 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   By placing an order, you agree to our{' '}
                   <a
                     href="/?policy=terms-of-service"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenPolicy?.('terms-of-service');
+                    }}
                     className="text-[#F3E5AB] hover:underline"
                   >
                     Terms of Service
@@ -240,8 +242,10 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   ,{' '}
                   <a
                     href="/?policy=privacy-policy"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenPolicy?.('privacy-policy');
+                    }}
                     className="text-[#F3E5AB] hover:underline"
                   >
                     Privacy Policy
@@ -249,8 +253,10 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   , &amp;{' '}
                   <a
                     href="/?policy=refund-policy"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenPolicy?.('refund-policy');
+                    }}
                     className="text-[#F3E5AB] hover:underline"
                   >
                     Refund Policy

@@ -21,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const lenisRef = useRef(null);
-  const [policySlug] = useState(() => {
+  const [policySlug, setPolicySlug] = useState(() => {
     if (typeof window === 'undefined') return null;
     return new URLSearchParams(window.location.search).get('policy');
   });
@@ -79,16 +79,67 @@ export default function App() {
     };
   }, [policySlug]);
 
-  // Pause background smooth scroll when CartDrawer or CheckoutModal is open
+  // Support browser Back/Forward buttons cleanly between Storefront and PolicyPage
+  useEffect(() => {
+    const onPopState = () => {
+      const next = new URLSearchParams(window.location.search).get('policy');
+      setPolicySlug(next);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Recalculate Lenis bounds and ScrollTrigger positions when switching views
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (lenis) {
+      lenis.start();
+      lenis.resize();
+    }
+    const t = setTimeout(() => {
+      lenisRef.current?.resize();
+      ScrollTrigger.refresh();
+    }, 120);
+    return () => clearTimeout(t);
+  }, [policySlug]);
+
+  const openPolicy = useCallback((id) => {
+    setIsCartOpen(false);
+    setIsCheckoutOpen(false);
+    const url = new URL(window.location.href);
+    url.searchParams.set('policy', id);
+    window.history.pushState({ policy: id }, '', url.toString());
+    setPolicySlug(id);
+    if (lenisRef.current) {
+      lenisRef.current.start();
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, []);
+
+  const closePolicy = useCallback(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('policy');
+    window.history.pushState({}, '', url.pathname + url.hash);
+    setPolicySlug(null);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, []);
+  // Pause background smooth scroll only while CartDrawer or CheckoutModal is open (never during PolicyPage)
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (isCartOpen || isCheckoutOpen) {
+    if (!policySlug && (isCartOpen || isCheckoutOpen)) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [isCartOpen, isCheckoutOpen]);
+  }, [policySlug, isCartOpen, isCheckoutOpen]);
 
   const handleScrollTo = useCallback((selector) => {
     const target = document.querySelector(selector);
@@ -150,7 +201,11 @@ export default function App() {
   if (policySlug) {
     return (
       <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
-        <PolicyPage initialPolicyId={policySlug} onScrollToTop={handleScrollToTop} />
+        <PolicyPage
+          initialPolicyId={policySlug}
+          onBack={closePolicy}
+          onScrollToTop={handleScrollToTop}
+        />
       </Suspense>
     );
   }
@@ -184,7 +239,7 @@ export default function App() {
 
       {/* Luxury Espresso Footer */}
       <Suspense fallback={null}>
-        <Footer onScrollTo={handleScrollTo} />
+        <Footer onScrollTo={handleScrollTo} onOpenPolicy={openPolicy} />
       </Suspense>
 
       {/* Add-to-Bag Floating Golden Toast */}
@@ -240,6 +295,7 @@ export default function App() {
             onClose={() => setIsCheckoutOpen(false)}
             items={cartItems}
             onOrderComplete={handleOrderComplete}
+            onOpenPolicy={openPolicy}
           />
         )}
       </Suspense>

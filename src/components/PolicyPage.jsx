@@ -4,21 +4,30 @@ import { POLICIES, POLICY_CONTACT } from '../data/policiesData';
 import BrandMark from './BrandMark';
 import CremaScrollBar from './CremaScrollBar';
 
-export default function PolicyPage({ initialPolicyId, onScrollToTop }) {
+export default function PolicyPage({ initialPolicyId, onBack, onScrollToTop }) {
   const matched = POLICIES.find((p) => p.id === initialPolicyId) || POLICIES[0];
   const [activeId, setActiveId] = useState(matched.id);
+
+  useEffect(() => {
+    const next = POLICIES.find((p) => p.id === initialPolicyId);
+    if (next) setActiveId(next.id);
+  }, [initialPolicyId]);
 
   const current = POLICIES.find((p) => p.id === activeId) || POLICIES[0];
 
   useEffect(() => {
+    const prevTitle = document.title;
     document.title = `${current.title} — Coffee Beans By Millennium`;
+    return () => {
+      document.title = prevTitle;
+    };
   }, [current.title]);
 
   const handleSelectPolicy = (policyId) => {
     setActiveId(policyId);
     const url = new URL(window.location.href);
     url.searchParams.set('policy', policyId);
-    window.history.replaceState({}, '', url.toString());
+    window.history.replaceState({ policy: policyId }, '', url.toString());
     onScrollToTop?.();
   };
 
@@ -26,27 +35,33 @@ export default function PolicyPage({ initialPolicyId, onScrollToTop }) {
     <div className="min-h-screen bg-[#1A0F0A] text-[#F5EFE6] flex flex-col">
       <CremaScrollBar />
 
-      {/* Top Sticky Bar */}
+      {/* Top Sticky Bar with Prominent Back Button */}
       <header className="sticky top-[3px] z-50 glass-espresso py-3 px-4 sm:px-6 lg:px-10">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
-          <a href="/" aria-label="Back to Coffee Beans By Millennium" className="group">
-            <BrandMark variant="navbar" />
-          </a>
-
-          <a
-            href="/"
-            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full glass-mocha gold-glow-hover text-xs sm:text-sm font-medium text-[#F3E5AB]"
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Back to Coffee Beans By Millennium"
+            className="group cursor-pointer text-left"
           >
-            <ArrowLeft className="w-4 h-4 text-[#D4AF37]" />
+            <BrandMark variant="navbar" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
             <span>Back to Store</span>
-          </a>
+          </button>
         </div>
       </header>
 
-      {/* Main Policy Reading Layout */}
-      <main className="flex-1 py-10 sm:py-16 px-4 sm:px-6 lg:px-10">
-        <div className="max-w-5xl mx-auto space-y-8">
-          {/* Header & Switcher */}
+      {/* Main Full-Screen Policy Reading Layout */}
+      <main className="flex-1 py-8 sm:py-14 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-5xl mx-auto space-y-7">
+          {/* Header & Policy Switcher */}
           <div className="glass-mocha rounded-3xl p-6 sm:p-10 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2.5 text-xs font-track uppercase tracking-[0.28em] text-[#D4AF37]">
@@ -154,6 +169,18 @@ export default function PolicyPage({ initialPolicyId, onScrollToTop }) {
                 <span>{POLICY_CONTACT.address}</span>
               </div>
             </div>
+          </div>
+
+          {/* Bottom Back Button for convenient return after reading */}
+          <div className="pt-2 pb-6 flex justify-center">
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full glass-mocha gold-glow-hover text-sm font-semibold uppercase tracking-[0.2em] text-[#F3E5AB] cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4 text-[#D4AF37]" />
+              <span>Return to Storefront</span>
+            </button>
           </div>
         </div>
       </main>

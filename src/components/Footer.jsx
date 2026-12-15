@@ -5,7 +5,7 @@ import BrandMark from './BrandMark';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Footer({ onScrollTo }) {
+export default function Footer({ onScrollTo, onOpenPolicy }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -89,8 +89,10 @@ export default function Footer({ onScrollTo }) {
                   <li key={policy.id}>
                     <a
                       href={`/?policy=${policy.id}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onOpenPolicy?.(policy.id);
+                      }}
                       className="hover:text-[#F3E5AB] transition-colors inline-flex items-center gap-2 group"
                     >
                       <span className="w-1 h-1 rounded-full bg-[#D4AF37]/50 group-hover:bg-[#D4AF37]" />
@@ -214,8 +216,10 @@ export default function Footer({ onScrollTo }) {
               <a
                 key={policy.id}
                 href={`/?policy=${policy.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenPolicy?.(policy.id);
+                }}
                 className="hover:text-[#F3E5AB] transition-colors"
               >
                 {policy.title}
