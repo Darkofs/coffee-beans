@@ -27,7 +27,7 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
           {/* Column 1: BrandMark + Estate Sourcing Badge */}
           <div className="lg:col-span-4 space-y-5">
             <BrandMark variant="footer" />
-            <p className="text-base sm:text-lg font-normal text-[#F5EFE6] max-w-md leading-relaxed">
+            <p className="text-base font-medium text-[#F5EFE6] max-w-md leading-relaxed">
               Celebrating the bold soul of Southern India. Single-origin, shade-grown Robusta
               crafted for lovers of thick golden crema, high natural caffeine, and deep dark
               chocolate richness.
@@ -39,10 +39,10 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <div className="font-serif italic text-sm font-bold tracking-wide text-[#FFD700]">
+                <div className="font-track text-xs font-bold uppercase tracking-[0.2em] text-[#FFD700]">
                   Verified Estate Sourcing
                 </div>
-                <div className="text-sm sm:text-base font-bold text-[#FFF3C4] flex items-center gap-1.5 mt-0.5">
+                <div className="text-sm font-semibold text-[#FFF3C4] flex items-center gap-1.5 mt-0.5">
                   <MapPin className="w-4 h-4 text-[#FFD700] shrink-0" />
                   <span>Wayanad &amp; Travancore (Kerala) • Tamil Nadu</span>
                 </div>
@@ -53,10 +53,10 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
           {/* Column 2: Navigation & Policies */}
           <div className="lg:col-span-2 space-y-6">
             <div className="space-y-4">
-              <h3 className="font-serif italic text-lg sm:text-xl font-bold tracking-wide text-[#FFD700]">
+              <h3 className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#FFD700]">
                 Explore
               </h3>
-              <ul className="space-y-2.5 text-base sm:text-lg font-bold text-white">
+              <ul className="space-y-2.5 text-base font-semibold text-white">
                 {[
                   { label: 'Our Robusta', href: '#why-robusta' },
                   { label: 'Origin & Terroir', href: '#origin-terroir' },
@@ -81,10 +81,10 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
             </div>
 
             <div className="space-y-3 pt-3 border-t border-[#D4AF37]/20">
-              <h3 className="font-serif italic text-lg sm:text-xl font-bold tracking-wide text-[#FFD700]">
+              <h3 className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#FFD700]">
                 Policies
               </h3>
-              <ul className="space-y-2.5 text-base font-bold text-white">
+              <ul className="space-y-2.5 text-sm sm:text-base font-semibold text-white">
                 {POLICIES.map((policy) => (
                   <li key={policy.id}>
                     <a
@@ -106,7 +106,7 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
 
           {/* Column 3: Contact Info */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-serif italic text-lg sm:text-xl font-bold tracking-wide text-[#FFD700]">
+            <h3 className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#FFD700]">
               Contact Us
             </h3>
             <div className="space-y-3">
@@ -118,10 +118,10 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
                   <Mail className="w-4 h-4" />
                 </span>
                 <div className="min-w-0">
-                  <div className="font-serif italic text-xs sm:text-sm font-bold tracking-wide text-[#FFD700]">
+                  <div className="font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                     Email
                   </div>
-                  <div className="text-base font-bold text-white group-hover:text-[#FFF3C4] transition-colors break-all">
+                  <div className="text-sm sm:text-[15px] font-semibold text-white group-hover:text-[#FFF3C4] transition-colors break-all">
                     millenniumstore2025@gmail.com
                   </div>
                 </div>
@@ -135,10 +135,10 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
                   <Phone className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="font-serif italic text-xs sm:text-sm font-bold tracking-wide text-[#FFD700]">
+                  <div className="font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                     Phone
                   </div>
-                  <div className="text-base sm:text-lg font-bold text-white group-hover:text-[#FFF3C4] transition-colors">
+                  <div className="text-sm sm:text-base font-bold text-white group-hover:text-[#FFF3C4] transition-colors">
                     +91 8089406346
                   </div>
                 </div>
@@ -149,10 +149,10 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
                   <MapPin className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="font-serif italic text-xs sm:text-sm font-bold tracking-wide text-[#FFD700]">
+                  <div className="font-track text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                     Store Address
                   </div>
-                  <address className="not-italic text-base font-bold text-white leading-snug mt-0.5">
+                  <address className="not-italic text-sm sm:text-[15px] font-semibold text-white leading-snug mt-0.5">
                     Millennium Store, Meencut Po,
                     <br />
                     Munnar 685565
@@ -164,16 +164,16 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
 
           {/* Column 4: Newsletter Signup */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-serif italic text-lg sm:text-xl font-bold tracking-wide text-[#FFD700]">
+            <h3 className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#FFD700]">
               The Roaster’s Dispatch
             </h3>
-            <p className="text-base sm:text-lg font-normal text-[#F5EFE6] leading-relaxed">
+            <p className="text-sm sm:text-base font-medium text-[#F5EFE6] leading-relaxed">
               Receive harvest alerts from Wayanad, small-lot Parchment AB releases, and brewing
               ratios directly from our head roaster.
             </p>
 
             {subscribed ? (
-              <div className="p-4 rounded-2xl glass-mocha flex items-center gap-3 text-base font-bold text-[#FFF3C4]">
+              <div className="p-4 rounded-2xl glass-mocha flex items-center gap-3 text-sm sm:text-base text-[#F3E5AB]">
                 <span className="w-7 h-7 rounded-full bg-[#D4AF37]/25 flex items-center justify-center text-[#D4AF37] shrink-0">
                   <Check className="w-4 h-4" />
                 </span>
@@ -191,11 +191,11 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
                   aria-label="Email address for newsletter"
-                  className="w-full px-5 py-3.5 rounded-full bg-[#24150E] border border-[#D4AF37]/30 text-base text-white placeholder-[#F5EFE6]/65 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-5 py-3.5 rounded-full bg-[#24150E] border border-[#D4AF37]/30 text-sm sm:text-base text-white placeholder-[#F5EFE6]/45 focus:outline-none focus:border-[#D4AF37]"
                 />
                 <button
                   type="submit"
-                  className="w-full px-7 py-3.5 rounded-full bg-gold-gradient text-[#1A0F0A] font-bold text-sm sm:text-base tracking-wide inline-flex items-center justify-center gap-2 hover:shadow-[0_0_24px_rgba(212,175,55,0.45)] transition-shadow cursor-pointer"
+                  className="w-full px-7 py-3.5 rounded-full bg-gold-gradient text-[#1A0F0A] font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 hover:shadow-[0_0_24px_rgba(212,175,55,0.45)] transition-shadow cursor-pointer"
                 >
                   <span>Join Dispatch</span>
                   <ArrowRight className="w-4 h-4" />
@@ -206,12 +206,12 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
         </div>
 
         {/* Bottom Copyright & Legal Links */}
-        <div className="pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-sm sm:text-base font-bold text-[#F5EFE6]">
+        <div className="pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-sm font-semibold text-[#F5EFE6]">
           <div>
             © {CURRENT_YEAR} <strong className="text-[#FFF3C4] font-bold">Coffee Beans</strong> By
             Millennium. All rights reserved.
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm sm:text-base font-bold text-[#F5EFE6]">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-[#F5EFE6]">
             {POLICIES.map((policy) => (
               <a
                 key={policy.id}
@@ -226,7 +226,7 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
               </a>
             ))}
           </div>
-          <div className="font-serif italic text-sm sm:text-base font-bold tracking-wide text-[#FFD700]">
+          <div className="font-track text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD700]">
             Single-Origin Indian Robusta • Roasted in Small Batches
           </div>
         </div>

@@ -62,7 +62,7 @@ export default function Navbar({
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="relative font-serif text-base lg:text-lg font-bold tracking-wide text-white hover:text-[#FFF3C4] transition-colors py-1 group"
+              className="relative font-track text-xs lg:text-[13px] font-bold uppercase tracking-[0.2em] text-white hover:text-[#FFF3C4] transition-colors py-1 group"
             >
               {link.label}
               <span className="absolute left-0 -bottom-0.5 h-[1.5px] w-0 bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] transition-all duration-300 group-hover:w-full" />
@@ -94,7 +94,7 @@ export default function Navbar({
             aria-label={`Open shopping bag with ${cartCount} items`}
           >
             <ShoppingBag className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#D4AF37]" />
-            <span className="hidden sm:inline font-serif text-base font-bold tracking-wide text-[#FFF3C4]">
+            <span className="hidden sm:inline font-track text-xs uppercase tracking-[0.2em] text-[#F3E5AB]">
               Bag
             </span>
             <motion.span
@@ -134,7 +134,7 @@ export default function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className="py-2.5 px-3 rounded-xl font-serif text-base font-bold tracking-wide text-white hover:bg-[#D4AF37]/10 hover:text-[#FFF3C4] transition-colors flex items-center justify-between"
+                  className="py-2.5 px-3 rounded-xl font-track text-xs uppercase tracking-[0.24em] text-[#F5EFE6] hover:bg-[#D4AF37]/10 hover:text-[#F3E5AB] transition-colors flex items-center justify-between"
                 >
                   <span>{link.label}</span>
                   <span className="text-[#D4AF37] text-sm">→</span>

@@ -3,8 +3,8 @@
 @theme {
   --font-serif: "Lobster Two", Georgia, serif;
   --font-display: "Lobster Two", Georgia, serif;
-  --font-sans: "Lobster Two", Georgia, serif;
-  --font-track: "Lobster Two", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Montserrat", system-ui, sans-serif;
+  --font-track: "Montserrat", "Plus Jakarta Sans", system-ui, sans-serif;
 
   --color-espresso: #1A0F0A;
   --color-roast: #24150E;
@@ -18,9 +18,8 @@
 @layer base {
   html {
     background-color: #1A0F0A;
-    color: #FFFFFF;
+    color: #F5EFE6;
     font-family: var(--font-sans);
-    font-size: 17px;
     scroll-behavior: auto;
   }
 
@@ -28,8 +27,7 @@
     margin: 0;
     background-color: #1A0F0A;
     color: #FFFFFF;
-    font-weight: 400;
-    letter-spacing: 0.015em;
+    font-weight: 500;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
