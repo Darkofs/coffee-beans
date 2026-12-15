@@ -10,15 +10,11 @@ import Navbar from './components/Navbar';
 import ParallaxBeans from './components/ParallaxBeans';
 import {
   appendOrder,
-  authenticateSavedAccount,
-  createSavedAccount,
   loadCart,
-  loadCurrentUser,
+  loadLastShipping,
   loadOrders,
-  loadSavedAccounts,
   saveCart,
-  saveCurrentUser,
-  upsertSavedAccount,
+  saveLastShipping,
 } from './utils/localStore';
 
 const WhyRobustaSection = lazy(() => import('./components/WhyRobustaSection'));
@@ -26,7 +22,6 @@ const OriginTerroirSection = lazy(() => import('./components/OriginTerroirSectio
 const VarietiesSection = lazy(() => import('./components/VarietiesSection'));
 const Footer = lazy(() => import('./components/Footer'));
 const CartPage = lazy(() => import('./components/CartPage'));
-const AuthModal = lazy(() => import('./components/AuthModal'));
 const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
 const PolicyPage = lazy(() => import('./components/PolicyPage'));
 const ChristmasSnowOverlay = lazy(() => import('./components/ChristmasSnowOverlay'));
@@ -51,16 +46,11 @@ export default function App() {
   const [policySlug, setPolicySlug] = useState(initialRoute.policy);
   const [cartTab, setCartTab] = useState(initialRoute.cartTab); // null | 'bag' | 'orders'
 
-  // Persisted Local Device Memory: Cart, Account, Saved Accounts & All Purchases
+  // Persisted Local Device Memory: Shopping Bag, Saved Purchases & Last Shipping Info
   const [cartItems, setCartItems] = useState(() => loadCart());
-  const [currentUser, setCurrentUser] = useState(() => loadCurrentUser());
-  const [savedAccounts, setSavedAccounts] = useState(() => loadSavedAccounts());
   const [orders, setOrders] = useState(() => loadOrders());
+  const [lastShipping, setLastShipping] = useState(() => loadLastShipping());
 
-  const [isAuthOpen, setIsAuthOpen] = useState(false);
-  const [authMode, setAuthMode] = useState('signin');
-  const [authSessionId, setAuthSessionId] = useState(0);
-  const [hasOpenedAuth, setHasOpenedAuth] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [checkoutSessionId, setCheckoutSessionId] = useState(0);
   const [hasOpenedCheckout, setHasOpenedCheckout] = useState(false);
@@ -78,43 +68,6 @@ export default function App() {
 
   const toggleSnow = useCallback(() => {
     setSnowEnabled((prev) => !prev);
-  }, []);
-
-  const openAuth = useCallback((mode = 'signin') => {
-    setAuthMode(mode === 'signup' ? 'signup' : 'signin');
-    setAuthSessionId((prev) => prev + 1);
-    setHasOpenedAuth(true);
-    setIsAuthOpen(true);
-  }, []);
-
-  const handleSignIn = useCallback((credentials) => {
-    const result = authenticateSavedAccount(credentials);
-    if (!result.ok) return result;
-    saveCurrentUser(result.account);
-    setCurrentUser(result.account);
-    setSavedAccounts(result.accounts);
-    return result;
-  }, []);
-
-  const handleCreateAccount = useCallback((profile) => {
-    const result = createSavedAccount(profile);
-    if (!result.ok) return result;
-    saveCurrentUser(result.account);
-    setCurrentUser(result.account);
-    setSavedAccounts(result.accounts);
-    return result;
-  }, []);
-
-  const handleQuickSignIn = useCallback((account) => {
-    const { account: refreshed, accounts } = upsertSavedAccount(account);
-    saveCurrentUser(refreshed);
-    setCurrentUser(refreshed);
-    setSavedAccounts(accounts);
-  }, []);
-
-  const handleSignOut = useCallback(() => {
-    saveCurrentUser(null);
-    setCurrentUser(null);
   }, []);
 
   const resetScrollTop = useCallback(() => {
@@ -255,16 +208,16 @@ export default function App() {
     return () => clearTimeout(t);
   }, [policySlug, cartTab]);
 
-  // Pause background smooth scroll only while CheckoutModal or AuthModal is open
+  // Pause background smooth scroll only while CheckoutModal is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (isCheckoutOpen || isAuthOpen) {
+    if (isCheckoutOpen) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [isCheckoutOpen, isAuthOpen]);
+  }, [isCheckoutOpen]);
 
   const handleScrollTo = useCallback((selector) => {
     const target = document.querySelector(selector);
@@ -341,77 +294,36 @@ export default function App() {
     setIsCheckoutOpen(true);
   }, []);
 
-  const handleOrderComplete = useCallback(
-    (orderRecord) => {
-      if (orderRecord) {
-        const updatedOrders = appendOrder(orderRecord);
-        setOrders(updatedOrders);
+  const handleOrderComplete = useCallback((orderRecord) => {
+    if (orderRecord) {
+      const updatedOrders = appendOrder(orderRecord);
+      setOrders(updatedOrders);
 
-        // Remember customer shipping info in local device memory
-        if (orderRecord.email || orderRecord.phone) {
-          const { account, accounts } = upsertSavedAccount({
-            name: orderRecord.customerName,
-            email: orderRecord.email,
-            phone: orderRecord.phone,
-            address: orderRecord.address,
-            city: orderRecord.city,
-            pincode: orderRecord.pincode,
-          });
-          setSavedAccounts(accounts);
-          if (currentUser) {
-            saveCurrentUser(account);
-            setCurrentUser(account);
-          }
-        }
-      }
-      setCartItems([]);
-    },
-    [currentUser]
-  );
+      const shippingProfile = {
+        fullName: orderRecord.customerName,
+        email: orderRecord.email,
+        phone: orderRecord.phone,
+        address: orderRecord.address,
+        city: orderRecord.city,
+        pincode: orderRecord.pincode,
+      };
+      saveLastShipping(shippingProfile);
+      setLastShipping(shippingProfile);
+    }
+    setCartItems([]);
+  }, []);
 
   const totalCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
 
-  // Account metrics for AuthModal
-  const userOrdersForStats = currentUser
-    ? orders.filter((o) => {
-        const matchKey = o.userKey && currentUser.key && o.userKey === currentUser.key;
-        const matchEmail =
-          o.email &&
-          currentUser.email &&
-          o.email.trim().toLowerCase() === currentUser.email.trim().toLowerCase();
-        return matchKey || matchEmail;
-      })
-    : orders;
-  const userTotalSpent = userOrdersForStats.reduce((sum, o) => sum + (o.total || 0), 0);
-
-  const sharedModals = (
+  const checkoutModal = (
     <Suspense fallback={null}>
-      {hasOpenedAuth && (
-        <AuthModal
-          key={`${authMode}-${authSessionId}`}
-          isOpen={isAuthOpen}
-          initialMode={authMode}
-          onClose={() => setIsAuthOpen(false)}
-          currentUser={currentUser}
-          savedAccounts={savedAccounts}
-          ordersCount={userOrdersForStats.length}
-          totalSpent={userTotalSpent}
-          onSignIn={handleSignIn}
-          onCreateAccount={handleCreateAccount}
-          onQuickSignIn={handleQuickSignIn}
-          onSignOut={handleSignOut}
-          onOpenOrders={() => openCartPage('orders')}
-          onOpenBag={() => openCartPage('bag')}
-        />
-      )}
-
       {hasOpenedCheckout && (
         <CheckoutModal
-          key={`${currentUser?.key || 'guest'}-${checkoutSessionId}`}
+          key={`checkout-${checkoutSessionId}`}
           isOpen={isCheckoutOpen}
           onClose={() => setIsCheckoutOpen(false)}
           items={cartItems}
-          currentUser={currentUser}
+          lastShipping={lastShipping}
           onOrderComplete={handleOrderComplete}
           onViewOrders={() => openCartPage('orders')}
           onOpenPolicy={openPolicy}
@@ -436,7 +348,7 @@ export default function App() {
             onToggleSnow={toggleSnow}
           />
         </Suspense>
-        {sharedModals}
+        {checkoutModal}
       </>
     );
   }
@@ -453,7 +365,6 @@ export default function App() {
             onTabChange={handleCartTabChange}
             items={cartItems}
             orders={orders}
-            currentUser={currentUser}
             onBack={() => closeFullPage()}
             onShopNow={() => closeFullPage('#shop')}
             onUpdateQty={handleUpdateQty}
@@ -461,13 +372,11 @@ export default function App() {
             onClearCart={handleClearCart}
             onReorder={handleReorder}
             onCheckout={handleCheckout}
-            onOpenAuth={openAuth}
-            onSignOut={handleSignOut}
             snowEnabled={snowEnabled}
             onToggleSnow={toggleSnow}
           />
         </Suspense>
-        {sharedModals}
+        {checkoutModal}
       </>
     );
   }
@@ -489,11 +398,8 @@ export default function App() {
       <Navbar
         cartCount={totalCount}
         ordersCount={orders.length}
-        currentUser={currentUser}
         onOpenCart={() => openCartPage('bag')}
         onOpenOrders={() => openCartPage('orders')}
-        onOpenAuth={openAuth}
-        onSignOut={handleSignOut}
         onScrollTo={handleScrollTo}
         snowEnabled={snowEnabled}
         onToggleSnow={toggleSnow}
@@ -548,8 +454,8 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Shared Modals: Auth & Checkout */}
-      {sharedModals}
+      {/* Razorpay Express Checkout Modal */}
+      {checkoutModal}
     </div>
   );
 }

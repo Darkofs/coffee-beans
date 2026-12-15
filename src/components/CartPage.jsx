@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -7,8 +7,6 @@ import {
   CheckCircle2,
   CreditCard,
   HardDrive,
-  LogIn,
-  LogOut,
   MapPin,
   Minus,
   Package,
@@ -20,8 +18,6 @@ import {
   Sparkles,
   Trash2,
   Truck,
-  User,
-  UserPlus,
 } from 'lucide-react';
 import BrandMark from './BrandMark';
 import CremaScrollBar from './CremaScrollBar';
@@ -30,8 +26,10 @@ import MagneticButton from './MagneticButton';
 const FREE_SHIPPING_THRESHOLD = 1500;
 
 const PAYMENT_LABELS = {
-  upi: 'UPI / GPay',
-  card: 'Card',
+  razorpay: 'Razorpay (UPI / Card / NetBanking)',
+  upi: 'Razorpay UPI',
+  card: 'Razorpay Card',
+  netbanking: 'Razorpay NetBanking',
   cod: 'Pay on Delivery',
 };
 
@@ -54,7 +52,6 @@ export default function CartPage({
   onTabChange,
   items,
   orders = [],
-  currentUser,
   onBack,
   onShopNow,
   onUpdateQty,
@@ -62,12 +59,9 @@ export default function CartPage({
   onClearCart,
   onReorder,
   onCheckout,
-  onOpenAuth,
-  onSignOut,
   snowEnabled,
   onToggleSnow,
 }) {
-  const [showAllDeviceOrders, setShowAllDeviceOrders] = useState(false);
   const activeTab = initialTab;
 
   useEffect(() => {
@@ -92,33 +86,18 @@ export default function CartPage({
   const grandTotal = subtotal + shippingCost;
   const progressPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
 
-  // Filter purchases for signed-in user (with option to view all orders on this device)
-  const userOrders = currentUser
-    ? orders.filter((o) => {
-        const matchKey = o.userKey && currentUser.key && o.userKey === currentUser.key;
-        const matchEmail =
-          o.email &&
-          currentUser.email &&
-          o.email.trim().toLowerCase() === currentUser.email.trim().toLowerCase();
-        return matchKey || matchEmail;
-      })
-    : orders;
-
-  const displayedOrders =
-    currentUser && !showAllDeviceOrders && userOrders.length > 0 ? userOrders : orders;
-
-  const totalOrdersCount = displayedOrders.length;
-  const totalPurchasedPacks = displayedOrders.reduce(
+  const totalOrdersCount = orders.length;
+  const totalPurchasedPacks = orders.reduce(
     (sum, o) => sum + (o.items || []).reduce((s, i) => s + (i.qty || 1), 0),
     0
   );
-  const totalPurchasedAmount = displayedOrders.reduce((sum, o) => sum + (o.total || 0), 0);
+  const totalPurchasedAmount = orders.reduce((sum, o) => sum + (o.total || 0), 0);
 
   return (
     <div className="min-h-screen bg-[#1A0F0A] text-[#F5EFE6] flex flex-col">
       <CremaScrollBar />
 
-      {/* Top Sticky Bar with Back to Store, Account & Sign Out */}
+      {/* Top Sticky Bar with Prominent Back to Store Button */}
       <header className="sticky top-[3px] z-50 glass-espresso py-3 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1520px] mx-auto flex items-center justify-between gap-3">
           <button
@@ -130,7 +109,7 @@ export default function CartPage({
             <BrandMark variant="navbar" />
           </button>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onToggleSnow}
@@ -146,58 +125,13 @@ export default function CartPage({
               <Snowflake className={`w-4 h-4 ${snowEnabled ? 'text-[#D4AF37]' : ''}`} />
             </button>
 
-            {currentUser ? (
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={onOpenAuth}
-                  className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full glass-mocha border-[#D4AF37]/45 text-xs font-bold text-[#FFF3C4] hover:border-[#D4AF37] cursor-pointer"
-                >
-                  <span className="w-6 h-6 rounded-full bg-gold-gradient text-[#1A0F0A] flex items-center justify-center font-serif italic font-bold text-sm shrink-0">
-                    {(currentUser.name || 'C').charAt(0).toUpperCase()}
-                  </span>
-                  <span className="hidden sm:inline max-w-[120px] truncate">
-                    {currentUser.name.split(' ')[0]}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onSignOut}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border border-red-400/35 bg-red-500/10 text-red-200 hover:bg-red-500/20 text-xs font-track font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
-                  title="Sign Out"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Sign Out</span>
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenAuth?.('signin')}
-                  className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full glass-mocha border-[#D4AF37]/45 text-[#FFF3C4] hover:border-[#D4AF37] font-track text-xs font-bold uppercase tracking-[0.14em] cursor-pointer"
-                >
-                  <LogIn className="w-4 h-4 text-[#FFD700]" />
-                  <span className="hidden sm:inline">Sign In</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenAuth?.('signup')}
-                  className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#2E1B12]/90 border border-[#D4AF37]/55 text-[#FFD700] hover:border-[#FFD700] font-track text-xs font-bold uppercase tracking-[0.14em] cursor-pointer"
-                >
-                  <UserPlus className="w-4 h-4" />
-                  <span>Create Account</span>
-                </button>
-              </div>
-            )}
-
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-bold text-xs sm:text-sm uppercase tracking-[0.14em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gold-gradient text-[#1A0F0A] font-bold text-xs sm:text-sm uppercase tracking-[0.14em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] hover:shadow-[0_12px_32px_rgba(212,175,55,0.5)] transition-shadow cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span className="hidden xs:inline sm:inline">Back to Store</span>
+              <span>Back to Store</span>
             </button>
           </div>
         </div>
@@ -206,7 +140,7 @@ export default function CartPage({
       {/* Main Full-Page Cart & Purchases Workspace */}
       <main className="flex-1 py-8 sm:py-12 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1520px] mx-auto space-y-7">
-          {/* Editorial Header + Account Memory Banner + Big Tabs */}
+          {/* Editorial Header + Local Device Memory Banner + Big Tabs */}
           <div className="glass-mocha rounded-3xl p-6 sm:p-9 space-y-6 relative overflow-hidden">
             <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none" />
 
@@ -277,75 +211,24 @@ export default function CartPage({
               </div>
             </div>
 
-            {/* Signed-in / Local Device Memory Strip */}
+            {/* Local Device Memory Notice */}
             <div className="relative z-10 p-4 rounded-2xl bg-[#1A0F0A]/75 border border-[#D4AF37]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start sm:items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#2E1B12] border border-[#D4AF37]/35 flex items-center justify-center text-[#FFD700] shrink-0">
-                  {currentUser ? <User className="w-4 h-4" /> : <HardDrive className="w-4 h-4" />}
+                  <HardDrive className="w-4 h-4" />
                 </div>
                 <div className="text-xs sm:text-sm">
-                  {currentUser ? (
-                    <>
-                      <span className="font-bold text-white">
-                        Signed in as {currentUser.name}
-                      </span>{' '}
-                      {currentUser.email && (
-                        <span className="text-[#FFF3C4]">({currentUser.email})</span>
-                      )}
-                      <span className="block sm:inline sm:ml-2 text-[#F5EFE6]/85">
-                        • Bag, delivery info &amp; purchases automatically remembered on this device.
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="font-bold text-white">Local Device Memory Active:</span>{' '}
-                      <span className="text-[#F5EFE6]">
-                        Your bag and all completed orders are remembered on this device. Sign in to
-                        save your profile &amp; auto-fill checkout.
-                      </span>
-                    </>
-                  )}
+                  <span className="font-bold text-white">Local Device Memory Active:</span>{' '}
+                  <span className="text-[#F5EFE6]">
+                    Your shopping bag, delivery address, and every completed purchase are
+                    automatically remembered on this device.
+                  </span>
                 </div>
               </div>
-
-              {currentUser ? (
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={onOpenAuth}
-                    className="px-3.5 py-2 rounded-full bg-[#2E1B12] border border-[#D4AF37]/40 text-xs font-bold text-[#FFF3C4] hover:border-[#D4AF37] cursor-pointer"
-                  >
-                    Account
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onSignOut}
-                    className="px-3.5 py-2 rounded-full bg-red-500/15 border border-red-400/40 text-xs font-bold text-red-200 hover:bg-red-500/25 cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    <span>Sign Out</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
-                  <button
-                    type="button"
-                    onClick={() => onOpenAuth?.('signin')}
-                    className="px-4 py-2 rounded-full bg-[#2E1B12] border border-[#D4AF37]/50 text-xs font-track font-bold uppercase tracking-[0.14em] text-[#FFF3C4] hover:border-[#D4AF37] cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <LogIn className="w-3.5 h-3.5 text-[#FFD700]" />
-                    <span>Sign In</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenAuth?.('signup')}
-                    className="px-4 py-2 rounded-full bg-gold-gradient text-[#1A0F0A] text-xs font-track font-bold uppercase tracking-[0.14em] cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <UserPlus className="w-3.5 h-3.5" />
-                    <span>Create Account</span>
-                  </button>
-                </div>
-              )}
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2E1B12] border border-[#D4AF37]/35 text-[11px] font-track font-bold uppercase tracking-[0.14em] text-[#FFF3C4] shrink-0 self-start sm:self-auto">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#FFD700]" />
+                <span>Razorpay Secured</span>
+              </span>
             </div>
           </div>
 
@@ -558,7 +441,7 @@ export default function CartPage({
                         onClick={onCheckout}
                         className="w-full py-4 px-6 text-xs sm:text-sm uppercase tracking-[0.2em]"
                       >
-                        <span>Proceed to Checkout</span>
+                        <span>Pay with Razorpay / Checkout</span>
                         <ArrowRight className="w-4 h-4" />
                       </MagneticButton>
 
@@ -573,16 +456,16 @@ export default function CartPage({
 
                     <div className="pt-2 space-y-2.5 text-xs text-[#F5EFE6]/90">
                       <div className="flex items-center gap-2.5">
+                        <CreditCard className="w-4 h-4 text-[#FFD700] shrink-0" />
+                        <span>Razorpay UPI, GPay, PhonePe, Cards, NetBanking &amp; COD</span>
+                      </div>
+                      <div className="flex items-center gap-2.5">
                         <Truck className="w-4 h-4 text-[#FFD700] shrink-0" />
                         <span>Freshly roasted &amp; dispatched within 24–48 hours from Munnar</span>
                       </div>
                       <div className="flex items-center gap-2.5">
                         <ShieldCheck className="w-4 h-4 text-[#FFD700] shrink-0" />
                         <span>100% pure coffee beans &amp; powder — zero added ingredients</span>
-                      </div>
-                      <div className="flex items-center gap-2.5">
-                        <HardDrive className="w-4 h-4 text-[#FFD700] shrink-0" />
-                        <span>Automatically saved in your device memory</span>
                       </div>
                     </div>
                   </div>
@@ -620,21 +503,7 @@ export default function CartPage({
                 </div>
               </div>
 
-              {currentUser && orders.length > userOrders.length && userOrders.length > 0 && (
-                <div className="flex items-center justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setShowAllDeviceOrders((prev) => !prev)}
-                    className="px-4 py-2 rounded-full bg-[#2E1B12] border border-[#D4AF37]/35 text-xs font-bold text-[#FFF3C4] hover:border-[#D4AF37] cursor-pointer"
-                  >
-                    {showAllDeviceOrders
-                      ? `Show Only ${currentUser.name.split(' ')[0]}'s Orders (${userOrders.length})`
-                      : `Show All Device Purchases (${orders.length})`}
-                  </button>
-                </div>
-              )}
-
-              {displayedOrders.length === 0 ? (
+              {orders.length === 0 ? (
                 <div className="glass-mocha rounded-3xl p-10 sm:p-16 text-center space-y-5">
                   <div className="w-20 h-20 mx-auto rounded-full bg-[#1A0F0A] border border-[#D4AF37]/40 flex items-center justify-center text-[#FFD700]">
                     <Package className="w-9 h-9" />
@@ -659,22 +528,27 @@ export default function CartPage({
                 </div>
               ) : (
                 <div className="space-y-5">
-                  {displayedOrders.map((order) => (
+                  {orders.map((order) => (
                     <article
                       key={order.orderId}
                       className="glass-mocha rounded-3xl p-6 sm:p-7 space-y-5"
                     >
                       {/* Order Header */}
                       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#D4AF37]/20">
-                        <div className="space-y-1">
+                        <div className="space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2.5">
                             <span className="font-track text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#FFD700]">
                               Order #{order.orderId}
                             </span>
                             <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-xs font-bold text-emerald-200">
                               <CheckCircle2 className="w-3.5 h-3.5" />
-                              <span>{order.status || 'Confirmed • Micro-Batch Queued'}</span>
+                              <span>{order.paymentStatus || order.status || 'Confirmed'}</span>
                             </span>
+                            {order.paymentId && (
+                              <span className="px-2.5 py-0.5 rounded-full bg-[#1A0F0A]/85 border border-[#D4AF37]/35 text-[11px] font-mono text-[#FFF3C4]">
+                                Razorpay ID: {order.paymentId}
+                              </span>
+                            )}
                           </div>
                           <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#F5EFE6]/85">
                             <span className="inline-flex items-center gap-1.5">
@@ -683,7 +557,9 @@ export default function CartPage({
                             </span>
                             <span className="inline-flex items-center gap-1.5">
                               <CreditCard className="w-3.5 h-3.5 text-[#D4AF37]" />
-                              {PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod || 'UPI'}
+                              {order.paymentChannel
+                                ? `Razorpay • ${order.paymentChannel}`
+                                : PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod || 'Razorpay'}
                             </span>
                             {order.city && (
                               <span className="inline-flex items-center gap-1.5">

@@ -1,17 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  ChevronDown,
-  LogIn,
-  LogOut,
-  Menu,
-  Package,
-  ShoppingBag,
-  Snowflake,
-  User,
-  UserPlus,
-  X,
-} from 'lucide-react';
+import { Menu, Package, ShoppingBag, Snowflake, X } from 'lucide-react';
 import BrandMark from './BrandMark';
 
 const NAV_LINKS = [
@@ -25,19 +14,14 @@ const NAV_LINKS = [
 export default function Navbar({
   cartCount,
   ordersCount = 0,
-  currentUser,
   onOpenCart,
   onOpenOrders,
-  onOpenAuth,
-  onSignOut,
   onScrollTo,
   snowEnabled,
   onToggleSnow,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const accountMenuRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -47,24 +31,6 @@ export default function Navbar({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useEffect(() => {
-    if (!accountMenuOpen) return;
-    const handleClickOutside = (e) => {
-      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target)) {
-        setAccountMenuOpen(false);
-      }
-    };
-    const handleEsc = (e) => {
-      if (e.key === 'Escape') setAccountMenuOpen(false);
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEsc);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEsc);
-    };
-  }, [accountMenuOpen]);
 
   const handleLinkClick = (e, href) => {
     e.preventDefault();
@@ -80,7 +46,7 @@ export default function Navbar({
           : 'bg-gradient-to-b from-[#1A0F0A]/90 via-[#1A0F0A]/45 to-transparent py-3.5 border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
         {/* Left: Highlighted BrandMark */}
         <a
           href="#hero"
@@ -92,13 +58,13 @@ export default function Navbar({
         </a>
 
         {/* Center: Smooth-scroll nav links */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-11" aria-label="Primary Navigation">
+        <nav className="hidden md:flex items-center gap-7 lg:gap-10 xl:gap-12" aria-label="Primary Navigation">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="relative font-track text-xs xl:text-[13px] font-bold uppercase tracking-[0.2em] text-white hover:text-[#FFF3C4] transition-colors py-1 group"
+              className="relative font-track text-xs lg:text-[13px] font-bold uppercase tracking-[0.2em] text-white hover:text-[#FFF3C4] transition-colors py-1 group"
             >
               {link.label}
               <span className="absolute left-0 -bottom-0.5 h-[1.5px] w-0 bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] transition-all duration-300 group-hover:w-full" />
@@ -106,8 +72,8 @@ export default function Navbar({
           ))}
         </nav>
 
-        {/* Right: Snow Toggle, Sign In / Account, Full-Page Bag trigger & mobile menu */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Right: Snow Toggle, Orders shortcut, Full-Page Bag trigger & mobile menu */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={onToggleSnow}
@@ -123,118 +89,22 @@ export default function Navbar({
             <Snowflake className={`w-4 h-4 ${snowEnabled ? 'text-[#D4AF37]' : ''}`} />
           </button>
 
-          {/* Desktop / Tablet Sign In or Signed-In Account Dropdown */}
-          <div className="relative hidden sm:block" ref={accountMenuRef}>
-            {currentUser ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setAccountMenuOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full glass-mocha border-[#D4AF37]/50 text-[#FFF3C4] hover:border-[#D4AF37] transition-all cursor-pointer"
-                  aria-expanded={accountMenuOpen}
-                  aria-label="Customer account menu"
-                >
-                  <span className="w-6 h-6 rounded-full bg-gold-gradient text-[#1A0F0A] flex items-center justify-center font-serif italic font-bold text-sm shrink-0">
-                    {(currentUser.name || 'C').charAt(0).toUpperCase()}
-                  </span>
-                  <span className="font-track text-xs font-bold uppercase tracking-[0.14em] max-w-[96px] truncate">
-                    {currentUser.name.split(' ')[0]}
-                  </span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 text-[#D4AF37] transition-transform ${
-                      accountMenuOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-
-                <AnimatePresence>
-                  {accountMenuOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                      transition={{ duration: 0.18 }}
-                      className="absolute right-0 mt-2.5 w-64 rounded-2xl bg-[#1A0F0A] border border-[#D4AF37]/40 shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-2 z-50"
-                    >
-                      <div className="px-3.5 py-2.5 border-b border-[#D4AF37]/20">
-                        <div className="text-sm font-bold text-white truncate">
-                          {currentUser.name}
-                        </div>
-                        <div className="text-xs text-[#FFF3C4]/80 truncate">
-                          {currentUser.email || currentUser.phone}
-                        </div>
-                      </div>
-                      <div className="py-1.5 space-y-1">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAccountMenuOpen(false);
-                            onOpenOrders?.();
-                          }}
-                          className="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-bold text-[#F5EFE6] hover:bg-[#2E1B12] hover:text-[#FFF3C4] flex items-center justify-between cursor-pointer"
-                        >
-                          <span className="inline-flex items-center gap-2.5">
-                            <Package className="w-4 h-4 text-[#FFD700]" />
-                            <span>My Purchases</span>
-                          </span>
-                          <span className="px-2 py-0.5 rounded-full bg-[#2E1B12] border border-[#D4AF37]/30 text-[11px] text-[#FFD700]">
-                            {ordersCount}
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAccountMenuOpen(false);
-                            onOpenAuth?.();
-                          }}
-                          className="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-bold text-[#F5EFE6] hover:bg-[#2E1B12] hover:text-[#FFF3C4] flex items-center gap-2.5 cursor-pointer"
-                        >
-                          <User className="w-4 h-4 text-[#FFD700]" />
-                          <span>Account Details</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAccountMenuOpen(false);
-                            onSignOut?.();
-                          }}
-                          className="w-full px-3.5 py-2.5 rounded-xl text-left text-xs font-bold text-red-300 hover:bg-red-500/15 flex items-center gap-2.5 cursor-pointer"
-                        >
-                          <LogOut className="w-4 h-4" />
-                          <span>Sign Out</span>
-                        </button>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </>
-            ) : (
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onOpenAuth?.('signin')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full glass-mocha border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#FFF3C4] transition-all cursor-pointer"
-                  aria-label="Sign in to customer account"
-                >
-                  <LogIn className="w-4 h-4 text-[#D4AF37]" />
-                  <span className="font-track text-xs font-bold uppercase tracking-[0.14em]">
-                    Sign In
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenAuth?.('signup')}
-                  className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#2E1B12]/90 border border-[#D4AF37]/55 hover:border-[#FFD700] text-[#FFD700] transition-all cursor-pointer"
-                  aria-label="Create customer account"
-                >
-                  <UserPlus className="w-4 h-4" />
-                  <span className="font-track text-xs font-bold uppercase tracking-[0.14em]">
-                    Create Account
-                  </span>
-                </button>
-              </div>
-            )}
-          </div>
+          {ordersCount > 0 && (
+            <button
+              type="button"
+              onClick={onOpenOrders}
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 sm:py-2.5 rounded-full glass-mocha border-[#D4AF37]/35 hover:border-[#D4AF37] text-[#FFF3C4] transition-all cursor-pointer"
+              aria-label={`View ${ordersCount} saved purchases`}
+            >
+              <Package className="w-4 h-4 text-[#D4AF37]" />
+              <span className="font-track text-xs font-bold uppercase tracking-[0.16em]">
+                Orders
+              </span>
+              <span className="px-1.5 py-0.5 rounded-full bg-[#1A0F0A] border border-[#D4AF37]/40 text-[11px] font-bold text-[#FFD700]">
+                {ordersCount}
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -259,7 +129,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full glass-mocha text-[#F3E5AB] cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full glass-mocha text-[#F3E5AB] cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -275,7 +145,7 @@ export default function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden mx-4 mt-3 rounded-2xl glass-mocha p-5 shadow-2xl space-y-4"
+            className="md:hidden mx-4 mt-3 rounded-2xl glass-mocha p-5 shadow-2xl space-y-3"
           >
             <nav className="flex flex-col gap-2">
               {NAV_LINKS.map((link) => (
@@ -291,95 +161,18 @@ export default function Navbar({
               ))}
             </nav>
 
-            {/* Mobile Account & Purchases Block */}
-            <div className="pt-3 border-t border-[#D4AF37]/25 space-y-2.5">
-              {currentUser ? (
-                <>
-                  <div className="px-3 py-2 rounded-xl bg-[#1A0F0A]/70 border border-[#D4AF37]/25 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="text-sm font-bold text-white truncate">
-                        {currentUser.name}
-                      </div>
-                      <div className="text-xs text-[#FFF3C4]/80 truncate">
-                        {currentUser.email || currentUser.phone}
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        onOpenAuth?.();
-                      }}
-                      className="text-xs font-bold text-[#FFD700] shrink-0 cursor-pointer"
-                    >
-                      Profile
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        onOpenOrders?.();
-                      }}
-                      className="py-2.5 px-3 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/35 text-xs font-bold text-[#FFF3C4] flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <Package className="w-4 h-4 text-[#FFD700]" />
-                      <span>Purchases ({ordersCount})</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        onSignOut?.();
-                      }}
-                      className="py-2.5 px-3 rounded-xl bg-red-500/15 border border-red-400/35 text-xs font-bold text-red-200 flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span>Sign Out</span>
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <div className="space-y-2">
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        onOpenAuth?.('signin');
-                      }}
-                      className="py-2.5 px-3 rounded-xl bg-gold-gradient text-[#1A0F0A] text-xs font-track font-bold uppercase tracking-[0.14em] flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <LogIn className="w-4 h-4" />
-                      <span>Sign In</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileOpen(false);
-                        onOpenAuth?.('signup');
-                      }}
-                      className="py-2.5 px-3 rounded-xl bg-[#2E1B12] border border-[#D4AF37]/50 text-[#FFD700] text-xs font-track font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <UserPlus className="w-4 h-4" />
-                      <span>Create Account</span>
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      onOpenOrders?.();
-                    }}
-                    className="w-full py-2.5 px-3 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/35 text-xs font-bold text-[#FFF3C4] flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <Package className="w-4 h-4 text-[#FFD700]" />
-                    <span>Saved Orders ({ordersCount})</span>
-                  </button>
-                </div>
-              )}
+            <div className="pt-2.5 border-t border-[#D4AF37]/20">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenOrders?.();
+                }}
+                className="w-full py-2.5 px-3 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/35 text-xs font-bold text-[#FFF3C4] flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Package className="w-4 h-4 text-[#FFD700]" />
+                <span>Saved Purchases ({ordersCount})</span>
+              </button>
             </div>
           </motion.div>
         )}
