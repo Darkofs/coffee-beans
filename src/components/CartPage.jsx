@@ -3,10 +3,8 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
-  Building2,
   Calendar,
   CheckCircle2,
-  CreditCard,
   Loader2,
   Lock,
   MapPin,
@@ -16,18 +14,17 @@ import {
   RotateCcw,
   ShieldCheck,
   ShoppingBag,
-  Smartphone,
   Snowflake,
   Sparkles,
   Trash2,
+  XCircle,
 } from 'lucide-react';
-import { getRazorpayConfig, openRazorpayCheckout } from '../utils/razorpay';
+import { openRazorpayCheckout } from '../utils/razorpay';
 import BrandMark from './BrandMark';
 import CremaScrollBar from './CremaScrollBar';
 import MagneticButton from './MagneticButton';
 
 const FREE_SHIPPING_THRESHOLD = 1500;
-const RAZORPAY_BANKS = ['SBI', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'Kotak'];
 
 function formatOrderDate(iso) {
   try {
@@ -60,7 +57,6 @@ export default function CartPage({
   snowEnabled,
   onToggleSnow,
 }) {
-  const rzpConfig = getRazorpayConfig();
   const activeTab = initialTab;
 
   const [formData, setFormData] = useState(() => ({
@@ -72,13 +68,9 @@ export default function CartPage({
     pincode: lastShipping?.pincode || '',
   }));
 
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [paymentError, setPaymentError] = useState('');
-  const [showRazorpayStep, setShowRazorpayStep] = useState(false);
-  const [sandboxChannel, setSandboxChannel] = useState('upi');
-  const [sandboxUpiId, setSandboxUpiId] = useState('');
-  const [sandboxBank, setSandboxBank] = useState(RAZORPAY_BANKS[0]);
-  const [pendingReceiptId, setPendingReceiptId] = useState('');
+  // Payment analysis state machine: 'idle' | 'opening' | 'verifying' | 'cancelled' | 'failed'
+  const [paymentState, setPaymentState] = useState('idle');
+  const [paymentNotice, setPaymentNotice] = useState('');
   const [submittedOrder, setSubmittedOrder] = useState(null);
 
   useEffect(() => {
@@ -98,20 +90,20 @@ export default function CartPage({
   const shippingCost = items.length === 0 || remainingForFreeShipping === 0 ? 0 : 95;
   const grandTotal = subtotal + shippingCost;
   const progressPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+  const isBusy = paymentState === 'opening' || paymentState === 'verifying';
 
   const switchTab = (tab) => {
     setSubmittedOrder(null);
-    setShowRazorpayStep(false);
-    setPaymentError('');
+    setPaymentState('idle');
+    setPaymentNotice('');
     onTabChange?.(tab);
   };
 
-  const finalizeOrder = ({
+  const finalizeConfirmedOrder = ({
     orderId,
-    paymentId = '',
+    paymentId,
     razorpayOrderId = '',
-    paymentChannel = '',
-    paymentStatus = 'Paid via Razorpay',
+    paymentChannel = 'Razorpay Checkout',
   }) => {
     const orderRecord = {
       orderId,
@@ -126,7 +118,7 @@ export default function CartPage({
       paymentChannel,
       paymentId,
       razorpayOrderId,
-      paymentStatus,
+      paymentStatus: 'Payment Confirmed • Razorpay',
       items: items.map((item) => ({ ...item })),
       subtotal,
       shipping: shippingCost,
@@ -134,77 +126,60 @@ export default function CartPage({
       status: 'Confirmed • Micro-Batch Queued',
     };
     setSubmittedOrder(orderRecord);
-    setShowRazorpayStep(false);
-    setIsProcessing(false);
+    setPaymentState('idle');
+    setPaymentNotice('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     onOrderComplete?.(orderRecord);
   };
 
   const handlePaySubmit = async (e) => {
     e.preventDefault();
-    if (items.length === 0) return;
-    setPaymentError('');
+    if (items.length === 0 || isBusy) return;
+
+    setPaymentState('opening');
+    setPaymentNotice('');
+
     const orderId = `CBM-${Math.floor(100000 + Math.random() * 900000)}`;
+    const summary = items.map((i) => `${i.qty}x ${i.name} (${i.weight})`).join(', ');
 
-    if (rzpConfig.isConfigured) {
-      setIsProcessing(true);
-      const summary = items.map((i) => `${i.qty}x ${i.name} (${i.weight})`).join(', ');
-      try {
-        await openRazorpayCheckout({
-          amountInInr: grandTotal,
-          orderReceipt: orderId,
-          customer: formData,
-          itemsSummary: summary,
-          onSuccess: ({ paymentId, razorpayOrderId }) => {
-            finalizeOrder({
-              orderId,
-              paymentId,
-              razorpayOrderId,
-              paymentChannel: 'Razorpay Checkout',
-              paymentStatus: 'Paid via Razorpay',
-            });
-          },
-          onFailure: (message) => {
-            setIsProcessing(false);
-            setPaymentError(message);
-          },
-          onDismiss: () => {
-            setIsProcessing(false);
-          },
-        });
-      } catch (err) {
-        setIsProcessing(false);
-        setPaymentError(err?.message || 'Unable to launch Razorpay Checkout. Please try again.');
-      }
-      return;
-    }
-
-    setPendingReceiptId(orderId);
-    setShowRazorpayStep(true);
-  };
-
-  const handleSandboxAuthorize = () => {
-    setIsProcessing(true);
-    setPaymentError('');
-
-    const channelName =
-      sandboxChannel === 'upi'
-        ? sandboxUpiId.trim()
-          ? `UPI (${sandboxUpiId.trim()})`
-          : 'UPI / GPay'
-        : sandboxChannel === 'card'
-          ? 'Card'
-          : `NetBanking (${sandboxBank})`;
-
-    setTimeout(() => {
-      const token = Math.random().toString(36).slice(2, 12).toUpperCase();
-      finalizeOrder({
-        orderId: pendingReceiptId || `CBM-${Math.floor(100000 + Math.random() * 900000)}`,
-        paymentId: `pay_test_${token}`,
-        paymentChannel: channelName,
-        paymentStatus: 'Paid via Razorpay (Test Mode)',
+    try {
+      await openRazorpayCheckout({
+        amountInInr: grandTotal,
+        orderReceipt: orderId,
+        customer: formData,
+        itemsSummary: summary,
+        onVerifying: () => {
+          setPaymentState('verifying');
+          setPaymentNotice('Analyzing & confirming your payment with Razorpay...');
+        },
+        onSuccess: ({ paymentId, razorpayOrderId, paymentChannel }) => {
+          finalizeConfirmedOrder({
+            orderId,
+            paymentId,
+            razorpayOrderId,
+            paymentChannel,
+          });
+        },
+        onCancelled: (message) => {
+          setPaymentState('cancelled');
+          setPaymentNotice(
+            message ||
+              'Payment Cancelled — You closed Razorpay before completing payment. Your order was not placed and your items are still in your bag.'
+          );
+        },
+        onFailure: (message) => {
+          setPaymentState('failed');
+          setPaymentNotice(
+            message || 'Payment Failed — Your order was not confirmed. Please try again.'
+          );
+        },
       });
-    }, 850);
+    } catch (err) {
+      setPaymentState('failed');
+      setPaymentNotice(
+        err?.message || 'Unable to open Razorpay Checkout. Please check your connection and retry.'
+      );
+    }
   };
 
   return (
@@ -302,29 +277,31 @@ export default function CartPage({
               </div>
             </div>
 
-            {/* ORDER CONFIRMED RECEIPT */}
+            {/* ORDER CONFIRMED RECEIPT (Shown ONLY after Razorpay payment is confirmed) */}
             {submittedOrder ? (
               <div className="py-6 sm:py-8 text-center space-y-4 max-w-lg mx-auto">
-                <div className="w-14 h-14 mx-auto rounded-full bg-[#1A0F0A] border border-[#D4AF37] flex items-center justify-center text-[#FFD700]">
+                <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400 flex items-center justify-center text-emerald-300 shadow-[0_0_28px_rgba(16,185,129,0.28)]">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <span className="font-track text-[11px] font-bold uppercase tracking-[0.24em] text-[#FFD700] block">
+                <span className="font-track text-[11px] font-bold uppercase tracking-[0.24em] text-emerald-300 block">
                   {submittedOrder.paymentStatus}
                 </span>
                 <h2 className="font-serif italic font-bold text-3xl text-white">
-                  Thank You, <span className="text-gold-gradient">{submittedOrder.customerName}</span>
+                  Order Confirmed,{' '}
+                  <span className="text-gold-gradient">{submittedOrder.customerName}</span>
                 </h2>
                 <p className="text-sm text-[#F5EFE6] leading-relaxed">
-                  Order <strong className="text-white">{submittedOrder.orderId}</strong> for{' '}
+                  Your payment of{' '}
                   <strong className="text-[#FFF3C4]">
                     ₹{submittedOrder.total.toLocaleString('en-IN')}
                   </strong>{' '}
-                  is confirmed and saved to your device order history.
+                  is verified. Order <strong className="text-white">{submittedOrder.orderId}</strong>{' '}
+                  is confirmed and saved to your device purchase history.
                 </p>
                 {submittedOrder.paymentId && (
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A0F0A]/85 border border-[#D4AF37]/35 text-xs font-mono text-[#FFF3C4] break-all">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span>Razorpay ID: {submittedOrder.paymentId}</span>
+                    <span>Razorpay Payment ID: {submittedOrder.paymentId}</span>
                   </div>
                 )}
                 <div className="pt-2 flex flex-col sm:flex-row justify-center gap-2.5">
@@ -357,7 +334,7 @@ export default function CartPage({
                       No Saved Orders Yet
                     </h2>
                     <p className="text-xs sm:text-sm text-[#F5EFE6]/85 max-w-sm mx-auto">
-                      Completed purchases are automatically remembered here on your device.
+                      Confirmed purchases are automatically remembered here on your device.
                     </p>
                   </div>
                   <MagneticButton
@@ -470,8 +447,8 @@ export default function CartPage({
                     Your Bag Is Empty
                   </h2>
                   <p className="text-xs sm:text-sm text-[#F5EFE6]/85 max-w-sm mx-auto">
-                    Add Millennium Royal Coffee Beans or Millennium Parchment Coffee Powder to check
-                    out with Razorpay.
+                    Add Millennium Royal Coffee Beans or Millennium Parchment Coffee Powder to pay
+                    securely with Razorpay.
                   </p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-2.5 pt-1">
@@ -668,7 +645,7 @@ export default function CartPage({
                   </div>
                 </div>
 
-                {/* Right Column: Compact Summary & Inline Razorpay Payment */}
+                {/* Right Column: Compact Summary & Live Razorpay Payment */}
                 <div className="lg:col-span-5 lg:sticky lg:top-24 p-4 sm:p-5 rounded-2xl bg-[#1A0F0A]/80 border border-[#D4AF37]/30 space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="font-track text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD700]">
@@ -683,7 +660,9 @@ export default function CartPage({
                   {/* Compact Price Breakdown */}
                   <div className="space-y-2 text-xs sm:text-sm pb-3 border-b border-[#D4AF37]/20">
                     <div className="flex justify-between text-[#F5EFE6]">
-                      <span>Subtotal ({totalQty} {totalQty === 1 ? 'pack' : 'packs'})</span>
+                      <span>
+                        Subtotal ({totalQty} {totalQty === 1 ? 'pack' : 'packs'})
+                      </span>
                       <span className="font-bold text-white">
                         ₹{subtotal.toLocaleString('en-IN')}
                       </span>
@@ -704,181 +683,99 @@ export default function CartPage({
                     </div>
                   </div>
 
-                  {/* Razorpay Badge or Inline Test Selector */}
-                  {!showRazorpayStep ? (
-                    <div className="p-3.5 rounded-xl bg-[#24150E]/90 border border-[#D4AF37]/30 flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-lg bg-[#0C2451] border border-[#3395FF]/50 flex items-center justify-center text-[#66B2FF] font-extrabold text-sm shrink-0">
-                        R
+                  {/* Razorpay Gateway Card */}
+                  <div className="p-3.5 rounded-xl bg-[#24150E]/90 border border-[#D4AF37]/30 flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-[#0C2451] border border-[#3395FF]/50 flex items-center justify-center text-[#66B2FF] font-extrabold text-sm shrink-0">
+                      R
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs sm:text-sm font-bold text-white">
+                        Razorpay Online Payment
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-bold text-white">
-                          Razorpay Online Payment
-                        </div>
-                        <div className="text-[11px] text-[#F5EFE6]/80">
-                          UPI, GPay, PhonePe, Cards &amp; NetBanking
-                        </div>
+                      <div className="text-[11px] text-[#F5EFE6]/80">
+                        UPI, GPay, PhonePe, Cards &amp; NetBanking
                       </div>
                     </div>
-                  ) : (
-                    <div className="p-3.5 rounded-xl bg-[#24150E] border border-[#3395FF]/45 space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <span className="w-5 h-5 rounded bg-[#0C2451] text-[#66B2FF] inline-flex items-center justify-center text-[10px] font-extrabold">
-                            R
-                          </span>
-                          Razorpay Test Mode
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setShowRazorpayStep(false)}
-                          className="text-[11px] text-[#F5EFE6]/75 hover:text-white cursor-pointer"
-                        >
-                          Cancel
-                        </button>
+                  </div>
+
+                  {/* Automatic Payment Analysis Status Alerts */}
+                  {paymentState === 'verifying' && (
+                    <div
+                      role="status"
+                      className="p-3.5 rounded-xl bg-[#0C2451]/55 border border-[#3395FF]/55 text-xs text-[#D6EAFF] flex items-start gap-2.5"
+                    >
+                      <Loader2 className="w-4 h-4 text-[#66B2FF] animate-spin shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-bold text-white">Analyzing Payment Status</div>
+                        <p className="mt-0.5 leading-relaxed">
+                          {paymentNotice || 'Confirming your transaction with Razorpay...'}
+                        </p>
                       </div>
-
-                      <div className="grid grid-cols-3 gap-1.5">
-                        {[
-                          { id: 'upi', label: 'UPI', icon: Smartphone },
-                          { id: 'card', label: 'Card', icon: CreditCard },
-                          { id: 'netbanking', label: 'Bank', icon: Building2 },
-                        ].map((ch) => {
-                          const Icon = ch.icon;
-                          const active = sandboxChannel === ch.id;
-                          return (
-                            <button
-                              key={ch.id}
-                              type="button"
-                              onClick={() => setSandboxChannel(ch.id)}
-                              className={`py-2 px-2 rounded-lg border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer ${
-                                active
-                                  ? 'bg-[#0C2451]/70 border-[#3395FF] text-white'
-                                  : 'bg-[#1A0F0A] border-[#D4AF37]/20 text-[#F5EFE6]'
-                              }`}
-                            >
-                              <Icon className="w-3.5 h-3.5" />
-                              <span>{ch.label}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {sandboxChannel === 'upi' && (
-                        <div className="space-y-2">
-                          <div className="flex flex-wrap gap-1.5">
-                            {['GPay', 'PhonePe', 'Paytm'].map((app) => (
-                              <button
-                                key={app}
-                                type="button"
-                                onClick={() => setSandboxUpiId(`${app.toLowerCase()}@okaxis`)}
-                                className="px-2.5 py-1 rounded-md bg-[#1A0F0A] border border-[#D4AF37]/25 text-[11px] font-semibold text-[#FFF3C4] cursor-pointer"
-                              >
-                                {app}
-                              </button>
-                            ))}
-                          </div>
-                          <input
-                            type="text"
-                            placeholder="UPI ID (e.g. name@okaxis)"
-                            value={sandboxUpiId}
-                            onChange={(e) => setSandboxUpiId(e.target.value)}
-                            className="w-full px-3 py-2 rounded-lg bg-[#1A0F0A] border border-[#D4AF37]/25 text-xs text-white placeholder-[#F5EFE6]/45 focus:outline-none focus:border-[#3395FF]"
-                          />
-                        </div>
-                      )}
-
-                      {sandboxChannel === 'card' && (
-                        <div className="grid grid-cols-2 gap-2">
-                          <input
-                            type="text"
-                            defaultValue="4111 •••• •••• 1111"
-                            className="col-span-2 px-3 py-2 rounded-lg bg-[#1A0F0A] border border-[#D4AF37]/25 text-xs text-white focus:outline-none"
-                          />
-                          <input
-                            type="text"
-                            defaultValue="12 / 29"
-                            className="px-3 py-2 rounded-lg bg-[#1A0F0A] border border-[#D4AF37]/25 text-xs text-white focus:outline-none"
-                          />
-                          <input
-                            type="password"
-                            defaultValue="123"
-                            className="px-3 py-2 rounded-lg bg-[#1A0F0A] border border-[#D4AF37]/25 text-xs text-white focus:outline-none"
-                          />
-                        </div>
-                      )}
-
-                      {sandboxChannel === 'netbanking' && (
-                        <div className="flex flex-wrap gap-1.5">
-                          {RAZORPAY_BANKS.map((bank) => (
-                            <button
-                              key={bank}
-                              type="button"
-                              onClick={() => setSandboxBank(bank)}
-                              className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold cursor-pointer ${
-                                sandboxBank === bank
-                                  ? 'bg-[#0C2451]/70 border-[#3395FF] text-white'
-                                  : 'bg-[#1A0F0A] border-[#D4AF37]/20 text-[#F5EFE6]'
-                              }`}
-                            >
-                              {bank}
-                            </button>
-                          ))}
-                        </div>
-                      )}
                     </div>
                   )}
 
-                  {paymentError && (
-                    <div className="p-3 rounded-xl bg-red-500/15 border border-red-400/40 text-xs text-red-100 flex items-start gap-2">
+                  {paymentState === 'cancelled' && (
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-100 flex items-start gap-2.5"
+                    >
+                      <XCircle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-bold text-amber-200 uppercase tracking-wide text-[11px]">
+                          Payment Cancelled
+                        </div>
+                        <p className="mt-0.5 leading-relaxed">{paymentNotice}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {paymentState === 'failed' && (
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-xl bg-red-500/15 border border-red-400/50 text-xs text-red-100 flex items-start gap-2.5"
+                    >
                       <AlertCircle className="w-4 h-4 text-red-300 shrink-0 mt-0.5" />
-                      <span>{paymentError}</span>
+                      <div>
+                        <div className="font-bold text-red-200 uppercase tracking-wide text-[11px]">
+                          Payment Not Confirmed
+                        </div>
+                        <p className="mt-0.5 leading-relaxed">{paymentNotice}</p>
+                      </div>
                     </div>
                   )}
 
-                  {showRazorpayStep ? (
-                    <MagneticButton
-                      type="button"
-                      variant="gold"
-                      disabled={isProcessing}
-                      onClick={handleSandboxAuthorize}
-                      className="w-full py-3.5 px-5 text-xs uppercase tracking-[0.18em]"
-                    >
-                      {isProcessing ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Authorizing...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Lock className="w-4 h-4" />
-                          <span>Confirm ₹{grandTotal.toLocaleString('en-IN')} Payment</span>
-                        </>
-                      )}
-                    </MagneticButton>
-                  ) : (
-                    <MagneticButton
-                      type="submit"
-                      variant="gold"
-                      wiggle
-                      disabled={isProcessing}
-                      className="w-full py-3.5 px-5 text-xs uppercase tracking-[0.18em]"
-                    >
-                      {isProcessing ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Opening Razorpay...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Lock className="w-4 h-4" />
-                          <span>Pay ₹{grandTotal.toLocaleString('en-IN')} via Razorpay</span>
-                        </>
-                      )}
-                    </MagneticButton>
-                  )}
+                  <MagneticButton
+                    type="submit"
+                    variant="gold"
+                    wiggle
+                    disabled={isBusy}
+                    className="w-full py-3.5 px-5 text-xs uppercase tracking-[0.18em]"
+                  >
+                    {paymentState === 'opening' ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Opening Razorpay...</span>
+                      </>
+                    ) : paymentState === 'verifying' ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Verifying Payment...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Lock className="w-4 h-4" />
+                        <span>
+                          {paymentState === 'cancelled' || paymentState === 'failed'
+                            ? `Retry ₹${grandTotal.toLocaleString('en-IN')} via Razorpay`
+                            : `Pay ₹${grandTotal.toLocaleString('en-IN')} via Razorpay`}
+                        </span>
+                      </>
+                    )}
+                  </MagneticButton>
 
                   <p className="text-[11px] text-center text-[#F5EFE6]/75 leading-relaxed">
-                    By paying, you agree to our{' '}
+                    Order is confirmed only after Razorpay confirms payment. By paying, you agree
+                    to our{' '}
                     <a
                       href="/?policy=terms-of-service"
                       onClick={(e) => {

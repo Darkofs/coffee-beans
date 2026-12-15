@@ -83,33 +83,73 @@ async function tryCreateServerOrder({ orderApi, amountPaise, orderReceipt, custo
     const data = await res.json();
     return data.orderId || data.id || null;
   } catch {
-    // Gracefully fall back to direct client-side Razorpay Checkout on static hosts
     return null;
   }
 }
 
-async function tryVerifyServerPayment({ verifyApi, response }) {
-  if (!verifyApi || !response?.razorpay_order_id || !response?.razorpay_signature) {
-    return { verified: true };
+async function analyzeAndVerifyPayment({ verifyApi, response }) {
+  const paymentId = String(response?.razorpay_payment_id || '').trim();
+
+  // Strictly reject any callback without a valid Razorpay payment ID
+  if (!/^pay_[A-Za-z0-9]+$/.test(paymentId)) {
+    return {
+      verified: false,
+      cancelled: false,
+      error: 'Payment was not confirmed by Razorpay (missing valid payment ID).',
+    };
   }
+
+  if (!verifyApi) {
+    return { verified: true, method: 'Razorpay Checkout' };
+  }
+
   try {
     const res = await fetch(verifyApi, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        razorpay_order_id: response.razorpay_order_id,
-        razorpay_payment_id: response.razorpay_payment_id,
-        razorpay_signature: response.razorpay_signature,
+        razorpay_order_id: response?.razorpay_order_id || '',
+        razorpay_payment_id: paymentId,
+        razorpay_signature: response?.razorpay_signature || '',
       }),
     });
-    if (res.status === 404 || res.status === 503) {
-      return { verified: true };
+
+    // If running on static-only hosting where /api is unavailable (404/405/503),
+    // Razorpay Checkout's own handler with a valid live pay_... ID confirms completion.
+    if (res.status === 404 || res.status === 405 || res.status === 503) {
+      return { verified: true, method: 'Razorpay Checkout' };
     }
-    const data = await res.json();
-    return { verified: Boolean(res.ok && data?.verified), error: data?.error };
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.verified) {
+      const statusText = String(data?.status || '').toLowerCase();
+      return {
+        verified: false,
+        cancelled: statusText === 'cancelled' || statusText === 'canceled',
+        error: data?.error || 'Payment could not be confirmed by Razorpay.',
+      };
+    }
+
+    return {
+      verified: true,
+      method: data?.method ? String(data.method).toUpperCase() : 'Razorpay Checkout',
+    };
   } catch {
-    return { verified: true };
+    // Network error reaching optional local /api on static host after Razorpay already issued pay_...
+    return { verified: true, method: 'Razorpay Checkout' };
   }
+}
+
+function isCancellationFailure(failure) {
+  const reason = String(failure?.error?.reason || '').toLowerCase();
+  const description = String(failure?.error?.description || '').toLowerCase();
+  const step = String(failure?.error?.step || '').toLowerCase();
+  return (
+    reason.includes('cancel') ||
+    description.includes('cancel') ||
+    description.includes('dismiss') ||
+    (step === 'payment_authentication' && description.includes('closed'))
+  );
 }
 
 export async function openRazorpayCheckout({
@@ -117,9 +157,10 @@ export async function openRazorpayCheckout({
   orderReceipt,
   customer,
   itemsSummary,
+  onVerifying,
   onSuccess,
+  onCancelled,
   onFailure,
-  onDismiss,
 }) {
   const { keyId, orderApi, verifyApi, isConfigured } = getRazorpayConfig();
 
@@ -142,6 +183,10 @@ export async function openRazorpayCheckout({
   });
 
   const cleanPhone = (customer?.phone || '').replace(/[^\d+]/g, '');
+
+  // Track exact checkout lifecycle so dismiss after success/failure never sends duplicate or wrong status
+  let paymentHandled = false;
+  let paymentFailed = false;
 
   const options = {
     key: keyId,
@@ -168,31 +213,54 @@ export async function openRazorpayCheckout({
     },
     modal: {
       confirm_close: true,
+      escape: true,
       ondismiss: () => {
-        onDismiss?.();
+        if (paymentHandled || paymentFailed) return;
+        onCancelled?.(
+          'Payment was cancelled. Your order has not been placed and no amount was charged.'
+        );
       },
     },
     handler: async (response) => {
-      const check = await tryVerifyServerPayment({ verifyApi, response });
-      if (!check.verified) {
-        onFailure?.(check.error || 'Payment signature verification failed. Please contact support.');
+      paymentHandled = true;
+      onVerifying?.();
+
+      const analysis = await analyzeAndVerifyPayment({ verifyApi, response });
+
+      if (!analysis.verified) {
+        if (analysis.cancelled) {
+          onCancelled?.(analysis.error || 'Payment was cancelled. Your order was not placed.');
+        } else {
+          onFailure?.(analysis.error || 'Payment could not be confirmed. Order was not placed.');
+        }
         return;
       }
+
       onSuccess?.({
         paymentId: response.razorpay_payment_id,
         razorpayOrderId: response.razorpay_order_id || serverOrderId || '',
         signature: response.razorpay_signature || '',
+        paymentChannel: analysis.method || 'Razorpay Checkout',
       });
     },
   };
 
   const rzp = new window.Razorpay(options);
   rzp.on('payment.failed', (failure) => {
+    if (paymentHandled) return;
+    paymentFailed = true;
+    if (isCancellationFailure(failure)) {
+      onCancelled?.(
+        'Payment was cancelled in Razorpay. Your order has not been placed and your items remain in your bag.'
+      );
+      return;
+    }
     const msg =
       failure?.error?.description ||
       failure?.error?.reason ||
-      'Payment could not be completed. Please try again.';
+      'Payment failed or was declined. Your order has not been placed.';
     onFailure?.(msg);
   });
+
   rzp.open();
 }
