@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Coffee, ShieldCheck, ShoppingBag, Sparkles, Truck } from 'lucide-react';
-import { GRIND_OPTIONS, PRODUCTS } from '../data/coffeeData';
+import { PRODUCTS } from '../data/coffeeData';
 import MagneticButton from './MagneticButton';
 import MaskedReveal from './MaskedReveal';
 
 function ProductCard({ product, onAddToCart }) {
   const [selectedWeightIdx, setSelectedWeightIdx] = useState(0);
-  const [selectedGrindIdx, setSelectedGrindIdx] = useState(0);
   const [justAdded, setJustAdded] = useState(false);
 
   const weightObj = product.weights[selectedWeightIdx];
-  const grindObj = GRIND_OPTIONS[selectedGrindIdx];
 
   const handleAdd = () => {
     onAddToCart({
@@ -21,7 +19,7 @@ function ProductCard({ product, onAddToCart }) {
       image: product.image,
       weight: weightObj.label,
       price: weightObj.price,
-      grind: grindObj.label,
+      grind: product.cartGrind,
     });
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1600);
@@ -183,33 +181,22 @@ function ProductCard({ product, onAddToCart }) {
             </div>
           </div>
 
-          {/* Format Selector: Whole Beans or Coffee Powder */}
+          {/* Dedicated Pure Format: Coffee Beans Only / Coffee Powder Only */}
           <div className="mt-3">
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="font-track text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD700] shrink-0">
                 Format
               </span>
-              <span className="text-xs font-semibold text-[#F5EFE6] truncate text-right">{grindObj.desc}</span>
+              <span className="text-xs font-semibold text-[#F5EFE6] truncate text-right">
+                {product.formatDesc}
+              </span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              {GRIND_OPTIONS.map((g, idx) => {
-                const active = selectedGrindIdx === idx;
-                return (
-                  <button
-                    key={g.id}
-                    type="button"
-                    onClick={() => setSelectedGrindIdx(idx)}
-                    className={`py-2.5 px-3 rounded-xl border text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                      active
-                        ? 'bg-[#D4AF37]/22 border-[#D4AF37] text-white shadow-[0_0_16px_rgba(212,175,55,0.25)]'
-                        : 'bg-[#1A0F0A]/55 border-[#D4AF37]/25 text-white hover:border-[#D4AF37]/55'
-                    }`}
-                  >
-                    {active && <Check className="w-3.5 h-3.5 text-[#FFD700] shrink-0" />}
-                    <span className="text-sm font-bold leading-tight">{g.label}</span>
-                  </button>
-                );
-              })}
+            <div className="w-full py-2.5 px-3.5 rounded-xl border bg-[#D4AF37]/20 border-[#D4AF37] text-[#FFF3C4] flex items-center justify-between gap-2">
+              <span className="text-sm font-bold text-white">{product.formatLabel}</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FFF3C4]">
+                <Check className="w-4 h-4 text-[#FFD700]" />
+                <span>{product.formatBadge}</span>
+              </span>
             </div>
           </div>
         </div>
@@ -269,7 +256,7 @@ export default function VarietiesSection({ onAddToCart }) {
           </MaskedReveal>
           <MaskedReveal delay={0.12}>
             <p className="mt-2.5 text-base sm:text-lg font-medium text-[#F5EFE6]">
-              Available as 100% pure whole coffee beans or freshly milled coffee powder—roasted to order in micro-batches to lock in rich crema oils.
+              Kaapi Royale is offered strictly as 100% pure whole coffee beans, and Robusta Parchment as 100% pure freshly milled coffee powder—zero added ingredients.
             </p>
           </MaskedReveal>
         </div>

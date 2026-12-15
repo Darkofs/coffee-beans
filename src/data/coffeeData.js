@@ -131,7 +131,7 @@ export const PRODUCTS = [
   {
     id: 'kaapi-royale',
     name: 'Kaapi Royale',
-    subtitle: 'Robusta Parchment AB',
+    subtitle: 'Robusta Parchment AB • Coffee Beans',
     tag: "India's Finest Washed Robusta",
     origin: 'Wayanad, Kerala • Screen 17+ Bold',
     roastLevel: 'Medium-Dark Velvet Roast',
@@ -140,11 +140,15 @@ export const PRODUCTS = [
     bodyRating: 95,
     acidityRating: 18,
     image: '/images/kaapi-royale.webp',
+    formatLabel: 'Coffee Beans Only',
+    formatDesc: '100% pure roasted coffee beans',
+    formatBadge: 'Fresh Roasted',
+    cartGrind: 'Coffee Beans',
     profile:
-      'Full-bodied, bold roasted coffee with toasted almond richness, low acidity, and thick golden crema.',
-    tastingNotes: ['Roasted Walnut', 'Velvet Crema', 'Toasted Almond', 'Low Acidity'],
+      '100% pure roasted single-origin Robusta coffee beans—full-bodied, bold, low acidity, and thick golden crema.',
+    tastingNotes: ['100% Pure Coffee Beans', 'Velvet Crema', 'Full Body', 'Low Acidity'],
     brewTips:
-      'Excels as a 100% single-origin espresso or traditional South Indian brass-filter decoction.',
+      'Pure whole coffee beans—grind fresh at home for espresso or traditional South Indian filter.',
     weights: [
       { label: '250g', price: 680, cups: '~28 cups' },
       { label: '500g', price: 1290, cups: '~56 cups' },
@@ -154,8 +158,8 @@ export const PRODUCTS = [
   {
     id: 'robusta-parchment',
     name: 'Robusta Parchment',
-    subtitle: 'Estate Reserve',
-    tag: 'Classic Bold & Earthy Roast',
+    subtitle: 'Estate Reserve • Coffee Powder',
+    tag: 'Classic Bold & Strong Roast',
     origin: 'Travancore & Tamil Nadu • Hand-Picked Lot',
     roastLevel: 'Dark Italian Espresso Roast',
     caffeineRating: '2.7% Maximum Kick',
@@ -163,11 +167,15 @@ export const PRODUCTS = [
     bodyRating: 99,
     acidityRating: 12,
     image: '/images/robusta-parchment.webp',
+    formatLabel: 'Coffee Powder Only',
+    formatDesc: '100% pure freshly milled powder',
+    formatBadge: 'Freshly Milled',
+    cartGrind: 'Coffee Powder',
     profile:
-      'Intense caffeine punch, deep earthy aroma, heavy body, ideal black or blended with Arabica.',
-    tastingNotes: ['Charred Caramel', 'Monsoon Earth', 'Warm Clove', 'Heavy Body'],
+      '100% pure freshly milled Robusta coffee powder—intense caffeine punch, rich coffee aroma, and heavy body.',
+    tastingNotes: ['100% Pure Coffee Powder', 'Heavy Body', 'Rich Crema', 'Zero Additives'],
     brewTips:
-      'Built for pure black energy, Moka Pot extraction, or blending 30:70 with Arabica for café crema.',
+      'Pure freshly ground coffee powder—ready for strong black coffee, Moka Pot, or filter decoction.',
     weights: [
       { label: '250g', price: 590, cups: '~28 cups' },
       { label: '500g', price: 1120, cups: '~56 cups' },
@@ -177,6 +185,6 @@ export const PRODUCTS = [
 ];
 
 export const GRIND_OPTIONS = [
-  { id: 'whole-beans', label: 'Whole Beans', desc: '100% pure roasted coffee beans' },
-  { id: 'coffee-powder', label: 'Coffee Powder', desc: 'Freshly ground coffee powder' },
+  { id: 'coffee-beans', label: 'Coffee Beans Only', desc: '100% pure roasted coffee beans' },
+  { id: 'coffee-powder', label: 'Coffee Powder Only', desc: '100% pure freshly milled powder' },
 ];
