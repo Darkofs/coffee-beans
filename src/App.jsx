@@ -22,7 +22,6 @@ const OriginTerroirSection = lazy(() => import('./components/OriginTerroirSectio
 const VarietiesSection = lazy(() => import('./components/VarietiesSection'));
 const Footer = lazy(() => import('./components/Footer'));
 const CartPage = lazy(() => import('./components/CartPage'));
-const CheckoutPage = lazy(() => import('./components/CheckoutPage'));
 const PolicyPage = lazy(() => import('./components/PolicyPage'));
 const ChristmasSnowOverlay = lazy(() => import('./components/ChristmasSnowOverlay'));
 
@@ -34,8 +33,11 @@ function getInitialRoute() {
   const policy = params.get('policy');
   const view = params.get('view');
   if (policy) return { policy, view: null };
-  if (view === 'cart' || view === 'orders' || view === 'checkout') {
-    return { policy: null, view };
+  if (view === 'cart' || view === 'checkout') {
+    return { policy: null, view: 'cart' };
+  }
+  if (view === 'orders') {
+    return { policy: null, view: 'orders' };
   }
   return { policy: null, view: null };
 }
@@ -329,29 +331,6 @@ export default function App() {
     );
   }
 
-  if (activeView === 'checkout') {
-    return (
-      <>
-        <Suspense fallback={null}>
-          <ChristmasSnowOverlay enabled={snowEnabled} />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[100dvh] bg-[#1A0F0A]" />}>
-          <CheckoutPage
-            items={cartItems}
-            lastShipping={lastShipping}
-            onBackToBag={() => openView('cart')}
-            onBackToStore={() => closeFullPage()}
-            onOrderComplete={handleOrderComplete}
-            onViewOrders={() => openView('orders')}
-            onOpenPolicy={openPolicy}
-            snowEnabled={snowEnabled}
-            onToggleSnow={toggleSnow}
-          />
-        </Suspense>
-      </>
-    );
-  }
-
   if (activeView === 'cart' || activeView === 'orders') {
     return (
       <>
@@ -364,13 +343,15 @@ export default function App() {
             onTabChange={handleCartTabChange}
             items={cartItems}
             orders={orders}
+            lastShipping={lastShipping}
             onBack={() => closeFullPage()}
             onShopNow={() => closeFullPage('#shop')}
             onUpdateQty={handleUpdateQty}
             onRemoveItem={handleRemoveItem}
             onClearCart={handleClearCart}
             onReorder={handleReorder}
-            onCheckout={() => openView('checkout')}
+            onOrderComplete={handleOrderComplete}
+            onOpenPolicy={openPolicy}
             snowEnabled={snowEnabled}
             onToggleSnow={toggleSnow}
           />
