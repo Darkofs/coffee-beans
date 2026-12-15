@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { ArrowRight, Award, Check, Mail, MapPin, Phone } from 'lucide-react';
+import { POLICIES } from '../data/policiesData';
 import BrandMark from './BrandMark';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Footer({ onScrollTo }) {
+export default function Footer({ onScrollTo, onOpenPolicy }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -49,33 +50,55 @@ export default function Footer({ onScrollTo }) {
             </div>
           </div>
 
-          {/* Column 2: Navigation Links */}
-          <div className="lg:col-span-2 space-y-4">
-            <h3 className="font-track text-xs sm:text-sm uppercase tracking-[0.28em] text-[#D4AF37]">
-              Explore
-            </h3>
-            <ul className="space-y-3 text-base text-[#F5EFE6]/80">
-              {[
-                { label: 'Our Robusta', href: '#why-robusta' },
-                { label: 'Origin & Terroir', href: '#origin-terroir' },
-                { label: 'Flagship Varieties', href: '#varieties' },
-                { label: 'Quick-Shop', href: '#shop' },
-              ].map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onScrollTo?.(item.href);
-                    }}
-                    className="hover:text-[#F3E5AB] transition-colors inline-flex items-center gap-2 group"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-[#D4AF37]/50 group-hover:bg-[#D4AF37]" />
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          {/* Column 2: Navigation & Policies */}
+          <div className="lg:col-span-2 space-y-6">
+            <div className="space-y-4">
+              <h3 className="font-track text-xs sm:text-sm uppercase tracking-[0.28em] text-[#D4AF37]">
+                Explore
+              </h3>
+              <ul className="space-y-2.5 text-base text-[#F5EFE6]/80">
+                {[
+                  { label: 'Our Robusta', href: '#why-robusta' },
+                  { label: 'Origin & Terroir', href: '#origin-terroir' },
+                  { label: 'Flagship Varieties', href: '#varieties' },
+                  { label: 'Quick-Shop', href: '#shop' },
+                ].map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onScrollTo?.(item.href);
+                      }}
+                      className="hover:text-[#F3E5AB] transition-colors inline-flex items-center gap-2 group"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-[#D4AF37]/50 group-hover:bg-[#D4AF37]" />
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-3 pt-2 border-t border-[#D4AF37]/15">
+              <h3 className="font-track text-xs uppercase tracking-[0.26em] text-[#D4AF37]">
+                Policies
+              </h3>
+              <ul className="space-y-2 text-sm text-[#F5EFE6]/80">
+                {POLICIES.map((policy) => (
+                  <li key={policy.id}>
+                    <button
+                      type="button"
+                      onClick={() => onOpenPolicy?.(policy.id)}
+                      className="hover:text-[#F3E5AB] transition-colors inline-flex items-center gap-2 cursor-pointer group text-left"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-[#D4AF37]/50 group-hover:bg-[#D4AF37]" />
+                      <span>{policy.title}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Column 3: Contact Info */}
@@ -179,11 +202,23 @@ export default function Footer({ onScrollTo }) {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#F5EFE6]/60">
+        {/* Bottom Copyright & Legal Links */}
+        <div className="pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-sm text-[#F5EFE6]/60">
           <div>
             © {CURRENT_YEAR} <strong className="text-[#F3E5AB]">Coffee Beans</strong> By
             Millennium. All rights reserved.
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#F5EFE6]/75">
+            {POLICIES.map((policy) => (
+              <button
+                key={policy.id}
+                type="button"
+                onClick={() => onOpenPolicy?.(policy.id)}
+                className="hover:text-[#F3E5AB] transition-colors cursor-pointer"
+              >
+                {policy.title}
+              </button>
+            ))}
           </div>
           <div className="font-track text-[10px] uppercase tracking-[0.24em] text-[#D4AF37]/80">
             Single-Origin Indian Robusta • Roasted in Small Batches

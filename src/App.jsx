@@ -15,6 +15,7 @@ const VarietiesSection = lazy(() => import('./components/VarietiesSection'));
 const Footer = lazy(() => import('./components/Footer'));
 const CartDrawer = lazy(() => import('./components/CartDrawer'));
 const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
+const PolicyModal = lazy(() => import('./components/PolicyModal'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,7 +26,14 @@ export default function App() {
   const [hasOpenedCart, setHasOpenedCart] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [hasOpenedCheckout, setHasOpenedCheckout] = useState(false);
+  const [activePolicyId, setActivePolicyId] = useState(null);
+  const [hasOpenedPolicy, setHasOpenedPolicy] = useState(false);
   const [toastItem, setToastItem] = useState(null);
+
+  const openPolicy = useCallback((policyId) => {
+    setHasOpenedPolicy(true);
+    setActivePolicyId(policyId);
+  }, []);
 
   const openCart = useCallback(() => {
     setHasOpenedCart(true);
@@ -148,7 +156,7 @@ export default function App() {
 
       {/* Luxury Espresso Footer */}
       <Suspense fallback={null}>
-        <Footer onScrollTo={handleScrollTo} />
+        <Footer onScrollTo={handleScrollTo} onOpenPolicy={openPolicy} />
       </Suspense>
 
       {/* Add-to-Bag Floating Golden Toast */}
@@ -204,6 +212,18 @@ export default function App() {
             onClose={() => setIsCheckoutOpen(false)}
             items={cartItems}
             onOrderComplete={handleOrderComplete}
+            onOpenPolicy={(policyId) => {
+              setIsCheckoutOpen(false);
+              openPolicy(policyId);
+            }}
+          />
+        )}
+
+        {hasOpenedPolicy && (
+          <PolicyModal
+            activePolicyId={activePolicyId}
+            onSelectPolicy={setActivePolicyId}
+            onClose={() => setActivePolicyId(null)}
           />
         )}
       </Suspense>

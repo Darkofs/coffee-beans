@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, CreditCard, Lock, Smartphone, Truck, X } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 
-export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete }) {
+export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete, onOpenPolicy }) {
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [formData, setFormData] = useState({
     fullName: '',
@@ -226,6 +226,34 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete 
                   <Lock className="w-4 h-4" />
                   <span>Confirm Roast Order — ₹{total.toLocaleString('en-IN')}</span>
                 </MagneticButton>
+
+                <p className="text-center text-xs text-[#F5EFE6]/65 leading-relaxed">
+                  By placing an order, you agree to our{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenPolicy?.('terms-of-service')}
+                    className="text-[#F3E5AB] hover:underline cursor-pointer"
+                  >
+                    Terms of Service
+                  </button>
+                  ,{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenPolicy?.('privacy-policy')}
+                    className="text-[#F3E5AB] hover:underline cursor-pointer"
+                  >
+                    Privacy Policy
+                  </button>
+                  , &amp;{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenPolicy?.('refund-policy')}
+                    className="text-[#F3E5AB] hover:underline cursor-pointer"
+                  >
+                    Refund Policy
+                  </button>
+                  .
+                </p>
 
                 <p className="text-center text-xs text-[#F5EFE6]/65 leading-relaxed">
                   Millennium Store, Meencut Po, Munnar 685565 •{' '}
