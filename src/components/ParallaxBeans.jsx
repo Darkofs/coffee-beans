@@ -5,12 +5,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const BEAN_CONFIGS = [
-  { id: 'b1', top: '14%', left: '6%', size: 58, speed: 0.35, rotate: -28, opacity: 0.32, blur: 0 },
-  { id: 'b2', top: '23%', right: '7%', size: 44, speed: -0.42, rotate: 42, opacity: 0.25, blur: 1 },
-  { id: 'b3', top: '42%', left: '3%', size: 70, speed: 0.52, rotate: 18, opacity: 0.22, blur: 1.5 },
-  { id: 'b4', top: '54%', right: '5%', size: 52, speed: -0.3, rotate: -55, opacity: 0.3, blur: 0 },
-  { id: 'b5', top: '71%', left: '8%', size: 46, speed: 0.45, rotate: 64, opacity: 0.26, blur: 0.5 },
-  { id: 'b6', top: '84%', right: '9%', size: 64, speed: -0.48, rotate: -15, opacity: 0.28, blur: 1 },
+  { id: 'b1', top: '14%', left: '6%', size: 58, speed: 0.35, rotate: -28, opacity: 0.3 },
+  { id: 'b2', top: '23%', right: '7%', size: 44, speed: -0.42, rotate: 42, opacity: 0.2 },
+  { id: 'b3', top: '42%', left: '3%', size: 70, speed: 0.52, rotate: 18, opacity: 0.18 },
+  { id: 'b4', top: '54%', right: '5%', size: 52, speed: -0.3, rotate: -55, opacity: 0.28 },
+  { id: 'b5', top: '71%', left: '8%', size: 46, speed: 0.45, rotate: 64, opacity: 0.22 },
+  { id: 'b6', top: '84%', right: '9%', size: 64, speed: -0.48, rotate: -15, opacity: 0.24 },
 ];
 
 function RoastedBeanSvg({ size, id }) {
@@ -96,12 +96,13 @@ export default function ParallaxBeans() {
           {
             y: 260 * speed,
             rotation: initialRotate + (speed > 0 ? 140 : -140),
+            force3D: true,
             ease: 'none',
             scrollTrigger: {
               trigger: document.body,
               start: 'top top',
               end: 'bottom bottom',
-              scrub: 1.4,
+              scrub: 1.1,
             },
           }
         );
@@ -127,7 +128,6 @@ export default function ParallaxBeans() {
             left: b.left,
             right: b.right,
             opacity: b.opacity,
-            filter: b.blur ? `blur(${b.blur}px)` : undefined,
           }}
           className="absolute will-change-transform hidden sm:block"
         >

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, CreditCard, Lock, Smartphone, Truck, X } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 
-export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete, onOpenPolicy }) {
+export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete }) {
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [formData, setFormData] = useState({
     fullName: '',
@@ -229,29 +229,32 @@ export default function CheckoutModal({ isOpen, onClose, items, onOrderComplete,
 
                 <p className="text-center text-xs text-[#F5EFE6]/65 leading-relaxed">
                   By placing an order, you agree to our{' '}
-                  <button
-                    type="button"
-                    onClick={() => onOpenPolicy?.('terms-of-service')}
-                    className="text-[#F3E5AB] hover:underline cursor-pointer"
+                  <a
+                    href="/?policy=terms-of-service"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#F3E5AB] hover:underline"
                   >
                     Terms of Service
-                  </button>
+                  </a>
                   ,{' '}
-                  <button
-                    type="button"
-                    onClick={() => onOpenPolicy?.('privacy-policy')}
-                    className="text-[#F3E5AB] hover:underline cursor-pointer"
+                  <a
+                    href="/?policy=privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#F3E5AB] hover:underline"
                   >
                     Privacy Policy
-                  </button>
+                  </a>
                   , &amp;{' '}
-                  <button
-                    type="button"
-                    onClick={() => onOpenPolicy?.('refund-policy')}
-                    className="text-[#F3E5AB] hover:underline cursor-pointer"
+                  <a
+                    href="/?policy=refund-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#F3E5AB] hover:underline"
                   >
                     Refund Policy
-                  </button>
+                  </a>
                   .
                 </p>
 

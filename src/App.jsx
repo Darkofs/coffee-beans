@@ -15,25 +15,23 @@ const VarietiesSection = lazy(() => import('./components/VarietiesSection'));
 const Footer = lazy(() => import('./components/Footer'));
 const CartDrawer = lazy(() => import('./components/CartDrawer'));
 const CheckoutModal = lazy(() => import('./components/CheckoutModal'));
-const PolicyModal = lazy(() => import('./components/PolicyModal'));
+const PolicyPage = lazy(() => import('./components/PolicyPage'));
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const lenisRef = useRef(null);
+  const [policySlug] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search).get('policy');
+  });
+
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [hasOpenedCart, setHasOpenedCart] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [hasOpenedCheckout, setHasOpenedCheckout] = useState(false);
-  const [activePolicyId, setActivePolicyId] = useState(null);
-  const [hasOpenedPolicy, setHasOpenedPolicy] = useState(false);
   const [toastItem, setToastItem] = useState(null);
-
-  const openPolicy = useCallback((policyId) => {
-    setHasOpenedPolicy(true);
-    setActivePolicyId(policyId);
-  }, []);
 
   const openCart = useCallback(() => {
     setHasOpenedCart(true);
@@ -42,8 +40,9 @@ export default function App() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.075,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
       smoothWheel: true,
     });
     lenisRef.current = lenis;
@@ -61,30 +60,51 @@ export default function App() {
     window.addEventListener('load', refreshAll);
 
     // Warm below-the-fold chunks right after first paint so scrolling/anchor clicks are instant
-    const prefetchTimer = setTimeout(() => {
-      import('./components/WhyRobustaSection');
-      import('./components/OriginTerroirSection');
-      import('./components/VarietiesSection');
-      import('./components/Footer');
-    }, 150);
+    const prefetchTimer = !policySlug
+      ? setTimeout(() => {
+          import('./components/WhyRobustaSection');
+          import('./components/OriginTerroirSection');
+          import('./components/VarietiesSection');
+          import('./components/Footer');
+        }, 150)
+      : null;
 
     return () => {
       clearTimeout(timer);
-      clearTimeout(prefetchTimer);
+      if (prefetchTimer) clearTimeout(prefetchTimer);
       window.removeEventListener('load', refreshAll);
       gsap.ticker.remove(raf);
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [policySlug]);
+
+  // Pause background smooth scroll when CartDrawer or CheckoutModal is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (isCartOpen || isCheckoutOpen) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [isCartOpen, isCheckoutOpen]);
 
   const handleScrollTo = useCallback((selector) => {
     const target = document.querySelector(selector);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -68, duration: 1.25 });
+      lenisRef.current.scrollTo(target, { offset: -68, duration: 1.15 });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  const handleScrollToTop = useCallback(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { duration: 0.8 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);
 
@@ -127,6 +147,14 @@ export default function App() {
     setCartItems([]);
   };
 
+  if (policySlug) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
+        <PolicyPage initialPolicyId={policySlug} onScrollToTop={handleScrollToTop} />
+      </Suspense>
+    );
+  }
+
   const totalCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
 
   return (
@@ -156,7 +184,7 @@ export default function App() {
 
       {/* Luxury Espresso Footer */}
       <Suspense fallback={null}>
-        <Footer onScrollTo={handleScrollTo} onOpenPolicy={openPolicy} />
+        <Footer onScrollTo={handleScrollTo} />
       </Suspense>
 
       {/* Add-to-Bag Floating Golden Toast */}
@@ -212,18 +240,6 @@ export default function App() {
             onClose={() => setIsCheckoutOpen(false)}
             items={cartItems}
             onOrderComplete={handleOrderComplete}
-            onOpenPolicy={(policyId) => {
-              setIsCheckoutOpen(false);
-              openPolicy(policyId);
-            }}
-          />
-        )}
-
-        {hasOpenedPolicy && (
-          <PolicyModal
-            activePolicyId={activePolicyId}
-            onSelectPolicy={setActivePolicyId}
-            onClose={() => setActivePolicyId(null)}
           />
         )}
       </Suspense>

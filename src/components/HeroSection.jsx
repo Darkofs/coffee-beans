@@ -27,6 +27,7 @@ export default function HeroSection({ onScrollTo }) {
         gsap.to(bgRef.current, {
           scale: 1.14,
           yPercent: 12,
+          force3D: true,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -41,6 +42,7 @@ export default function HeroSection({ onScrollTo }) {
         gsap.to(contentRef.current, {
           yPercent: -14,
           opacity: 0.25,
+          force3D: true,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,

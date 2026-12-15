@@ -5,7 +5,7 @@ import BrandMark from './BrandMark';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Footer({ onScrollTo, onOpenPolicy }) {
+export default function Footer({ onScrollTo }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -87,14 +87,15 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
               <ul className="space-y-2 text-sm text-[#F5EFE6]/80">
                 {POLICIES.map((policy) => (
                   <li key={policy.id}>
-                    <button
-                      type="button"
-                      onClick={() => onOpenPolicy?.(policy.id)}
-                      className="hover:text-[#F3E5AB] transition-colors inline-flex items-center gap-2 cursor-pointer group text-left"
+                    <a
+                      href={`/?policy=${policy.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#F3E5AB] transition-colors inline-flex items-center gap-2 group"
                     >
                       <span className="w-1 h-1 rounded-full bg-[#D4AF37]/50 group-hover:bg-[#D4AF37]" />
                       <span>{policy.title}</span>
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -210,14 +211,15 @@ export default function Footer({ onScrollTo, onOpenPolicy }) {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#F5EFE6]/75">
             {POLICIES.map((policy) => (
-              <button
+              <a
                 key={policy.id}
-                type="button"
-                onClick={() => onOpenPolicy?.(policy.id)}
-                className="hover:text-[#F3E5AB] transition-colors cursor-pointer"
+                href={`/?policy=${policy.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#F3E5AB] transition-colors"
               >
                 {policy.title}
-              </button>
+              </a>
             ))}
           </div>
           <div className="font-track text-[10px] uppercase tracking-[0.24em] text-[#D4AF37]/80">
