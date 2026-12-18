@@ -47,15 +47,7 @@ function getInitialRoute() {
 
 export default function App() {
   const lenisRef = useRef(null);
-  const stageRef = useRef(null);
-  const heroRef = useRef(null);
-  const hopperMouthRef = useRef(null);
-  const [impactCount, setImpactCount] = useState(0);
   const initialRoute = getInitialRoute();
-
-  const handleBeanImpact = useCallback(() => {
-    setImpactCount((c) => c + 1);
-  }, []);
 
   const [policySlug, setPolicySlug] = useState(initialRoute.policy);
   const [activeView, setActiveView] = useState(initialRoute.view); // null | 'cart' | 'orders' | 'checkout'
@@ -396,23 +388,14 @@ export default function App() {
         onToggleSnow={toggleSnow}
       />
 
+      {/* Floating Roasted Coffee Beans Following Scroll Down & Back Up */}
+      <ContinuousBeanLayer />
+
       {/* Main Content */}
       <main>
-        {/* Continuous Hero -> Grinder Hopper Bean Fall Stage */}
-        <div ref={stageRef} className="relative">
-          <ContinuousBeanLayer
-            stageRef={stageRef}
-            heroRef={heroRef}
-            hopperMouthRef={hopperMouthRef}
-            onBeanImpact={handleBeanImpact}
-          />
-          <HeroSection onScrollTo={handleScrollTo} heroRef={heroRef} />
-          <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
-            <WhyRobustaSection hopperMouthRef={hopperMouthRef} impactCount={impactCount} />
-          </Suspense>
-        </div>
-
+        <HeroSection onScrollTo={handleScrollTo} />
         <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
+          <WhyRobustaSection />
           <OriginTerroirSection />
           <VarietiesSection onAddToCart={handleAddToCart} />
         </Suspense>

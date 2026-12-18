@@ -4,178 +4,145 @@ const HERO_BEANS = [
   {
     id: 1,
     src: '/images/beans/bean-1.webp',
-    heroX: 13,
-    heroY: 24,
-    size: 86,
+    heroX: 11,
+    heroY: 22,
+    size: 82,
     initialRot: -24,
-    zLayer: 'front',
     parallaxDepth: 1.15,
-    speedFactor: 1.18,
-    delay: 0.0,
-    tumbleSpeed: 420,
+    tumbleSpeed: 680,
     tumbleDir: 1,
-    hopperOffsetX: -46,
-    hopperOffsetY: -6,
+    swayX: 38,
+    driftY: 18,
   },
   {
     id: 2,
     src: '/images/beans/bean-2.webp',
-    heroX: 28,
-    heroY: 18,
-    size: 64,
+    heroX: 24,
+    heroY: 16,
+    size: 62,
     initialRot: 18,
-    zLayer: 'back',
-    parallaxDepth: 0.65,
-    speedFactor: 0.94,
-    delay: 0.06,
-    tumbleSpeed: 310,
+    parallaxDepth: 0.7,
+    tumbleSpeed: 520,
     tumbleDir: -1,
-    hopperOffsetX: -22,
-    hopperOffsetY: 8,
+    swayX: -32,
+    driftY: 28,
   },
   {
     id: 3,
     src: '/images/beans/bean-3.webp',
-    heroX: 74,
-    heroY: 20,
-    size: 76,
+    heroX: 76,
+    heroY: 18,
+    size: 74,
     initialRot: 36,
-    zLayer: 'front',
     parallaxDepth: 0.95,
-    speedFactor: 1.08,
-    delay: 0.03,
-    tumbleSpeed: 380,
+    tumbleSpeed: 620,
     tumbleDir: 1,
-    hopperOffsetX: 34,
-    hopperOffsetY: -10,
+    swayX: 34,
+    driftY: 22,
   },
   {
     id: 4,
     src: '/images/beans/bean-4.webp',
-    heroX: 88,
-    heroY: 34,
-    size: 94,
+    heroX: 89,
+    heroY: 32,
+    size: 88,
     initialRot: -15,
-    zLayer: 'front',
-    parallaxDepth: 1.25,
-    speedFactor: 1.24,
-    delay: 0.02,
-    tumbleSpeed: 460,
+    parallaxDepth: 1.22,
+    tumbleSpeed: 740,
     tumbleDir: -1,
-    hopperOffsetX: 52,
-    hopperOffsetY: 2,
+    swayX: -40,
+    driftY: 16,
   },
   {
     id: 5,
     src: '/images/beans/bean-2.webp',
-    heroX: 20,
+    heroX: 16,
     heroY: 56,
-    size: 74,
+    size: 70,
     initialRot: 52,
-    zLayer: 'back',
-    parallaxDepth: 0.78,
-    speedFactor: 1.02,
-    delay: 0.08,
-    tumbleSpeed: 340,
+    parallaxDepth: 0.82,
+    tumbleSpeed: 560,
     tumbleDir: 1,
-    hopperOffsetX: -36,
-    hopperOffsetY: 14,
+    swayX: 30,
+    driftY: -14,
   },
   {
     id: 6,
     src: '/images/beans/bean-4.webp',
-    heroX: 80,
-    heroY: 60,
-    size: 82,
+    heroX: 84,
+    heroY: 58,
+    size: 78,
     initialRot: -42,
-    zLayer: 'front',
-    parallaxDepth: 1.08,
-    speedFactor: 1.15,
-    delay: 0.04,
-    tumbleSpeed: 390,
+    parallaxDepth: 1.05,
+    tumbleSpeed: 640,
     tumbleDir: -1,
-    hopperOffsetX: 24,
-    hopperOffsetY: 12,
+    swayX: -34,
+    driftY: -18,
   },
   {
     id: 7,
     src: '/images/beans/bean-1.webp',
-    heroX: 42,
-    heroY: 14,
-    size: 56,
+    heroX: 38,
+    heroY: 13,
+    size: 54,
     initialRot: 12,
-    zLayer: 'back',
-    parallaxDepth: 0.55,
-    speedFactor: 0.88,
-    delay: 0.11,
-    tumbleSpeed: 290,
+    parallaxDepth: 0.58,
+    tumbleSpeed: 480,
     tumbleDir: 1,
-    hopperOffsetX: 2,
-    hopperOffsetY: -12,
+    swayX: -26,
+    driftY: 32,
   },
   {
     id: 8,
     src: '/images/beans/bean-3.webp',
-    heroX: 60,
-    heroY: 46,
-    size: 62,
+    heroX: 64,
+    heroY: 44,
+    size: 58,
     initialRot: -68,
-    zLayer: 'back',
     parallaxDepth: 0.72,
-    speedFactor: 0.96,
-    delay: 0.09,
-    tumbleSpeed: 330,
+    tumbleSpeed: 540,
     tumbleDir: -1,
-    hopperOffsetX: 14,
-    hopperOffsetY: 4,
+    swayX: 28,
+    driftY: 12,
   },
   {
     id: 9,
     src: '/images/beans/bean-1.webp',
-    heroX: 9,
-    heroY: 74,
-    size: 70,
+    heroX: 8,
+    heroY: 76,
+    size: 68,
     initialRot: 28,
-    zLayer: 'front',
     parallaxDepth: 0.92,
-    speedFactor: 1.12,
-    delay: 0.05,
-    tumbleSpeed: 360,
+    tumbleSpeed: 600,
     tumbleDir: 1,
-    hopperOffsetX: -12,
-    hopperOffsetY: 16,
+    swayX: 32,
+    driftY: -22,
   },
   {
     id: 10,
     src: '/images/beans/bean-2.webp',
-    heroX: 91,
-    heroY: 72,
-    size: 68,
+    heroX: 92,
+    heroY: 74,
+    size: 66,
     initialRot: -34,
-    zLayer: 'front',
     parallaxDepth: 0.98,
-    speedFactor: 1.2,
-    delay: 0.07,
-    tumbleSpeed: 410,
+    tumbleSpeed: 660,
     tumbleDir: -1,
-    hopperOffsetX: 44,
-    hopperOffsetY: 16,
+    swayX: -32,
+    driftY: -20,
   },
   {
     id: 11,
     src: '/images/beans/bean-4.webp',
-    heroX: 35,
-    heroY: 66,
-    size: 58,
+    heroX: 30,
+    heroY: 70,
+    size: 56,
     initialRot: 74,
-    zLayer: 'back',
-    parallaxDepth: 0.62,
-    speedFactor: 0.91,
-    delay: 0.13,
-    tumbleSpeed: 280,
+    parallaxDepth: 0.64,
+    tumbleSpeed: 500,
     tumbleDir: 1,
-    hopperOffsetX: -4,
-    hopperOffsetY: 18,
+    swayX: -24,
+    driftY: -10,
   },
 ];
 
@@ -183,24 +150,14 @@ function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
 }
 
-function smoothstep(edge0, edge1, x) {
-  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
-export default function ContinuousBeanLayer({
-  stageRef,
-  heroRef,
-  hopperMouthRef,
-  onBeanImpact,
-}) {
+export default function ContinuousBeanLayer() {
   const beanRefs = useRef([]);
-  const dustCanvasRef = useRef(null);
-  const dustParticlesRef = useRef([]);
-  const impactedSetRef = useRef(new Set());
   const mouseRef = useRef({ x: 0, y: 0, smoothX: 0, smoothY: 0 });
+  const scrollRef = useRef({ smoothY: 0 });
 
   useEffect(() => {
+    scrollRef.current.smoothY = window.scrollY || 0;
+
     const onMouseMove = (e) => {
       mouseRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
       mouseRef.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -209,135 +166,63 @@ export default function ContinuousBeanLayer({
 
     let animId = 0;
 
-    const spawnDust = (x, y) => {
-      for (let i = 0; i < 16; i += 1) {
-        const angle = -Math.PI * (0.15 + Math.random() * 0.7);
-        const speed = 0.8 + Math.random() * 2.4;
-        dustParticlesRef.current.push({
-          x: x + (Math.random() - 0.5) * 28,
-          y: y + (Math.random() - 0.5) * 12,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.6,
-          r: 1.8 + Math.random() * 3.8,
-          life: 0,
-          maxLife: 0.6 + Math.random() * 0.7,
-          gold: Math.random() > 0.3,
-        });
-      }
-    };
-
     const tick = (now) => {
-      const stageEl = stageRef.current;
-      const heroEl = heroRef.current;
-      const mouthEl = hopperMouthRef.current;
+      const vw = window.innerWidth || 1280;
+      const vh = window.innerHeight || 800;
+      const docHeight = Math.max(
+        vh + 1,
+        document.documentElement.scrollHeight || document.body.scrollHeight || vh * 2
+      );
+      const maxScroll = Math.max(1, docHeight - vh);
+      const targetScrollY = window.scrollY || 0;
 
-      if (stageEl && heroEl && mouthEl) {
-        const stageRect = stageEl.getBoundingClientRect();
-        const heroHeight = heroEl.offsetHeight || window.innerHeight;
-        const mouthRect = mouthEl.getBoundingClientRect();
+      // Smoothly track scroll both downward and upward so beans travel with you and return cleanly
+      scrollRef.current.smoothY += (targetScrollY - scrollRef.current.smoothY) * 0.14;
+      const progress = clamp(scrollRef.current.smoothY / maxScroll, 0, 1);
 
-        mouseRef.current.smoothX += (mouseRef.current.x - mouseRef.current.smoothX) * 0.08;
-        mouseRef.current.smoothY += (mouseRef.current.y - mouseRef.current.smoothY) * 0.08;
+      mouseRef.current.smoothX += (mouseRef.current.x - mouseRef.current.smoothX) * 0.08;
+      mouseRef.current.smoothY += (mouseRef.current.y - mouseRef.current.smoothY) * 0.08;
 
-        const mouthCenterX = mouthRect.left - stageRect.left + mouthRect.width * 0.5;
-        const mouthCenterY = mouthRect.top - stageRect.top + mouthRect.height * 0.34;
+      const timeSec = now / 1000;
+      const isMobile = vw < 640;
+      const baseScale = isMobile ? 0.58 : vw < 1024 ? 0.8 : 1;
+      // Gently push center-ish beans slightly toward the sides while scrolling so content stays crisp
+      const scrollEngaged = clamp(scrollRef.current.smoothY / 260, 0, 1);
 
-        const scrollDistance = Math.max(320, heroHeight * 0.88);
-        const rawProgress = clamp(-stageRect.top / scrollDistance, 0, 1.3);
+      HERO_BEANS.forEach((bean, idx) => {
+        const el = beanRefs.current[idx];
+        if (!el) return;
 
-        const timeSec = now / 1000;
-        const stageW = stageRect.width;
-        const isMobile = stageW < 640;
-        const scaleMobile = isMobile ? 0.64 : 1;
+        const homeX = (bean.heroX / 100) * vw;
+        const homeY = (bean.heroY / 100) * vh;
 
-        HERO_BEANS.forEach((bean, idx) => {
-          const el = beanRefs.current[idx];
-          if (!el) return;
+        // Idle organic floating at rest (strongest at top, subtly active while travelling)
+        const floatX = Math.sin(timeSec * (0.85 + idx * 0.09) + idx) * (isMobile ? 6 : 10);
+        const floatY = Math.cos(timeSec * (1.05 + idx * 0.07) + idx * 1.3) * (isMobile ? 8 : 13);
 
-          const beanP = clamp(
-            ((rawProgress - bean.delay) * bean.speedFactor) / (1 - bean.delay * 0.4),
-            0,
-            1
-          );
+        const parallaxX = isMobile ? 0 : mouseRef.current.smoothX * 22 * bean.parallaxDepth;
+        const parallaxY = isMobile ? 0 : mouseRef.current.smoothY * 18 * bean.parallaxDepth;
 
-          const startX = (bean.heroX / 100) * stageW;
-          const startY = (bean.heroY / 100) * heroHeight;
+        // Smooth edge-hugging drift while scrolling down, returning to 0 at top (progress = 0)
+        const sideSign = bean.heroX < 50 ? -1 : 1;
+        const edgeShiftX = sideSign * scrollEngaged * (isMobile ? 22 : 42) * (1 - Math.abs(bean.heroX - 50) / 50);
+        const scrollWaveX = Math.sin(progress * Math.PI * 3 + idx * 0.9) * bean.swayX * scrollEngaged * (isMobile ? 0.45 : 1);
+        const scrollOffsetY = Math.sin(progress * Math.PI * 2 + idx * 0.7) * bean.driftY * scrollEngaged + progress * (bean.driftY * 1.4);
 
-          const targetX = mouthCenterX + bean.hopperOffsetX * (isMobile ? 0.58 : 1);
-          const targetY = mouthCenterY + bean.hopperOffsetY;
+        const curX = homeX + edgeShiftX + scrollWaveX + floatX + parallaxX;
+        const curY = clamp(homeY + scrollOffsetY + floatY + parallaxY, 44, vh - 44);
 
-          const idleStrength = 1 - smoothstep(0, 0.25, beanP);
-          const floatX = Math.sin(timeSec * (0.9 + idx * 0.11) + idx) * 10 * idleStrength;
-          const floatY = Math.cos(timeSec * (1.1 + idx * 0.08) + idx * 1.4) * 14 * idleStrength;
-          const parallaxX = mouseRef.current.smoothX * 26 * bean.parallaxDepth * idleStrength;
-          const parallaxY = mouseRef.current.smoothY * 22 * bean.parallaxDepth * idleStrength;
+        // Smooth reversible 3D tumbling tied directly to scroll progress (unwinds back to initialRot at top)
+        const tumbleAngle = bean.initialRot + progress * bean.tumbleSpeed * bean.tumbleDir;
+        const flipSquash = 0.78 + 0.22 * Math.abs(Math.cos(progress * Math.PI * 4 + idx));
 
-          const funnelCurve = smoothstep(0.16, 0.9, beanP);
-          const arcDriftX =
-            Math.sin(beanP * Math.PI) * (idx % 2 === 0 ? 22 : -22) * (1 - funnelCurve);
-          const curX = startX + (targetX - startX) * funnelCurve + floatX + parallaxX + arcDriftX;
+        const opacity = isMobile
+          ? 0.72 - scrollEngaged * 0.24
+          : 0.92 - scrollEngaged * 0.14;
 
-          const gravityFall = Math.pow(Math.min(beanP / 0.85, 1), 1.42);
-          let bounceY = 0;
-          if (beanP >= 0.85) {
-            const bPhase = (beanP - 0.85) / 0.15;
-            bounceY = -Math.abs(Math.sin(bPhase * Math.PI * 1.65)) * (1 - bPhase) * 34;
-            if (!impactedSetRef.current.has(bean.id)) {
-              impactedSetRef.current.add(bean.id);
-              spawnDust(targetX, targetY);
-              onBeanImpact?.();
-            }
-          } else if (beanP < 0.72 && impactedSetRef.current.has(bean.id)) {
-            impactedSetRef.current.delete(bean.id);
-          }
-
-          const curY = startY + (targetY - startY) * gravityFall + bounceY + floatY + parallaxY;
-
-          const beanScale = scaleMobile * (1 - smoothstep(0.65, 1, beanP) * 0.42);
-          const tumbleAngle = bean.initialRot + beanP * bean.tumbleSpeed * bean.tumbleDir;
-          const flipSquash = 0.76 + 0.24 * Math.abs(Math.cos(beanP * Math.PI * 2.2 + idx));
-
-          const activeZ = bean.zLayer === 'front' || beanP > 0.16 ? 26 : 6;
-          const opacity = 1 - smoothstep(0.95, 1.0, beanP) * 0.28;
-
-          el.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%) rotate(${tumbleAngle}deg) scale(${beanScale}, ${beanScale * flipSquash})`;
-          el.style.zIndex = String(activeZ);
-          el.style.opacity = String(opacity);
-        });
-
-        const dustCanvas = dustCanvasRef.current;
-        if (dustCanvas) {
-          const targetW = Math.max(1, Math.round(stageW));
-          const targetH = Math.max(1, Math.round(stageEl.offsetHeight));
-          if (dustCanvas.width !== targetW || dustCanvas.height !== targetH) {
-            dustCanvas.width = targetW;
-            dustCanvas.height = targetH;
-          }
-          const ctx = dustCanvas.getContext('2d');
-          if (ctx) {
-            ctx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
-            const list = dustParticlesRef.current;
-            for (let i = list.length - 1; i >= 0; i -= 1) {
-              const p = list[i];
-              p.life += 0.016;
-              if (p.life >= p.maxLife) {
-                list.splice(i, 1);
-                continue;
-              }
-              p.x += p.vx;
-              p.y += p.vy;
-              p.vy += 0.025;
-              const alpha = (1 - p.life / p.maxLife) * 0.85;
-              ctx.fillStyle = p.gold
-                ? `rgba(244, 196, 78, ${alpha})`
-                : `rgba(74, 36, 17, ${alpha})`;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        }
-      }
+        el.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%) rotate(${tumbleAngle}deg) scale(${baseScale}, ${baseScale * flipSquash})`;
+        el.style.opacity = String(opacity);
+      });
 
       animId = requestAnimationFrame(tick);
     };
@@ -348,14 +233,13 @@ export default function ContinuousBeanLayer({
       cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', onMouseMove);
     };
-  }, [stageRef, heroRef, hopperMouthRef, onBeanImpact]);
+  }, []);
 
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden z-25" aria-hidden="true">
-      {/* Golden dust puff particles on hopper impact */}
-      <canvas ref={dustCanvasRef} className="pointer-events-none absolute inset-0 z-30" />
-
-      {/* Continuous roasted coffee beans floating from Hero into 3D Grinder Hopper */}
+    <div
+      className="pointer-events-none fixed inset-0 overflow-hidden z-[15]"
+      aria-hidden="true"
+    >
       {HERO_BEANS.map((bean, index) => (
         <div
           key={bean.id}
@@ -367,7 +251,7 @@ export default function ContinuousBeanLayer({
             height: `${bean.size}px`,
             willChange: 'transform',
           }}
-          className="absolute top-0 left-0 select-none drop-shadow-[0_18px_28px_rgba(0,0,0,0.75)]"
+          className="absolute top-0 left-0 select-none drop-shadow-[0_16px_24px_rgba(0,0,0,0.72)]"
         >
           <img
             src={bean.src}

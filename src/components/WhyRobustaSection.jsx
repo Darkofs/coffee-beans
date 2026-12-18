@@ -1,18 +1,15 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Flame, Globe2, Mountain, Sparkles, Zap } from 'lucide-react';
 import { FLAVOR_WHEEL_NOTES, ROBUSTA_PILLARS } from '../data/coffeeData';
 import MaskedReveal from './MaskedReveal';
 
-const GrinderHopper3D = lazy(() => import('./GrinderHopper3D'));
-
 const PILLAR_ICONS = [Globe2, Zap, Sparkles, Mountain];
 
-export default function WhyRobustaSection({ hopperMouthRef, impactCount = 0 }) {
+export default function WhyRobustaSection() {
   const [activePillar, setActivePillar] = useState(0);
   const [selectedFlavor, setSelectedFlavor] = useState('roast');
   const [robustaRatio, setRobustaRatio] = useState(100);
-  const [visualMode, setVisualMode] = useState('hopper'); // 'hopper' | 'gallery'
 
   const current = ROBUSTA_PILLARS[activePillar];
   const activeFlavorObj =
@@ -146,98 +143,53 @@ export default function WhyRobustaSection({ hopperMouthRef, impactCount = 0 }) {
             </div>
           </div>
 
-          {/* Right Column: Interactive 3D Grinder Hopper (Bean Landing Target) + Estate Gallery Toggle */}
-          <div className="lg:col-span-6 flex flex-col items-center">
-            {visualMode === 'hopper' ? (
-              <div className="relative w-full max-w-[460px] flex flex-col items-center justify-center py-2">
-                <div className="relative w-full">
-                  <div
-                    ref={hopperMouthRef}
-                    className="pointer-events-none absolute top-[15%] left-1/2 -translate-x-1/2 h-[22%] w-[52%]"
-                    aria-hidden="true"
-                  />
-                  <Suspense fallback={<div className="w-full max-w-[440px] aspect-[10/11] mx-auto" />}>
-                    <GrinderHopper3D impactTrigger={impactCount} />
-                  </Suspense>
-                </div>
+          {/* Right Column: Visual Frame with Indicator Dots */}
+          <div className="lg:col-span-6">
+            <div className="relative rounded-3xl overflow-hidden border border-[#D4AF37]/30 bg-[#1A0F0A] shadow-[0_24px_70px_rgba(0,0,0,0.75)] aspect-[4/3] lg:aspect-[16/11]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={current.image}
+                  src={current.image}
+                  alt={current.title}
+                  loading="lazy"
+                  decoding="async"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.45, ease: 'easeOut' }}
+                  className="w-full h-full object-cover"
+                />
+              </AnimatePresence>
 
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#1A0F0A]/80 px-4 py-2 text-[11px] font-track font-bold tracking-[0.16em] uppercase text-[#FFF3C4]">
-                    <span className="h-2 w-2 rounded-full bg-[#FFD700] shadow-[0_0_8px_#FFD700]" />
-                    <span>Smoked Glass &amp; Brushed Brass Hopper</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0F0A] via-[#1A0F0A]/20 to-transparent" />
+
+              {/* Bottom caption overlay */}
+              <div className="absolute bottom-0 inset-x-0 p-6 flex items-end justify-between gap-4">
+                <div>
+                  <div className="font-track text-xs font-bold uppercase tracking-[0.26em] text-[#FFD700]">
+                    Millennium Roast Standard
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setVisualMode('gallery')}
-                    className="rounded-full border border-[#D4AF37]/35 bg-[#2E1B12]/70 px-3.5 py-2 text-[11px] font-track font-bold uppercase tracking-[0.14em] text-[#FFD700] hover:border-[#D4AF37] cursor-pointer"
-                  >
-                    View Estate Photos
-                  </button>
+                  <div className="font-serif italic font-bold text-2xl sm:text-3xl text-white mt-0.5">
+                    {current.title}
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <div className="w-full space-y-3">
-                <div className="relative rounded-3xl overflow-hidden border border-[#D4AF37]/30 bg-[#1A0F0A] shadow-[0_24px_70px_rgba(0,0,0,0.75)] aspect-[4/3] lg:aspect-[16/11]">
-                  <div
-                    ref={hopperMouthRef}
-                    className="pointer-events-none absolute top-[15%] left-1/2 -translate-x-1/2 h-[22%] w-[52%]"
-                    aria-hidden="true"
-                  />
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={current.image}
-                      src={current.image}
-                      alt={current.title}
-                      loading="lazy"
-                      decoding="async"
-                      initial={{ opacity: 0, scale: 1.05 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.45, ease: 'easeOut' }}
-                      className="w-full h-full object-cover"
+                <div className="flex gap-2 pb-1">
+                  {ROBUSTA_PILLARS.map((p, idx) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setActivePillar(idx)}
+                      aria-label={`Select pillar ${idx + 1}`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === activePillar
+                          ? 'w-8 bg-[#D4AF37]'
+                          : 'w-2.5 bg-[#F5EFE6]/30 hover:bg-[#F5EFE6]/60'
+                      }`}
                     />
-                  </AnimatePresence>
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A0F0A] via-[#1A0F0A]/20 to-transparent" />
-
-                  <div className="absolute bottom-0 inset-x-0 p-6 flex items-end justify-between gap-4">
-                    <div>
-                      <div className="font-track text-xs font-bold uppercase tracking-[0.26em] text-[#FFD700]">
-                        Millennium Roast Standard
-                      </div>
-                      <div className="font-serif italic font-bold text-2xl sm:text-3xl text-white mt-0.5">
-                        {current.title}
-                      </div>
-                    </div>
-                    <div className="flex gap-2 pb-1">
-                      {ROBUSTA_PILLARS.map((p, idx) => (
-                        <button
-                          key={p.id}
-                          type="button"
-                          onClick={() => setActivePillar(idx)}
-                          aria-label={`Select pillar ${idx + 1}`}
-                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                            idx === activePillar
-                              ? 'w-8 bg-[#D4AF37]'
-                              : 'w-2.5 bg-[#F5EFE6]/30 hover:bg-[#F5EFE6]/60'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setVisualMode('hopper')}
-                    className="rounded-full border border-[#D4AF37]/40 bg-[#2E1B12]/70 px-4 py-2 text-[11px] font-track font-bold uppercase tracking-[0.14em] text-[#FFD700] hover:border-[#D4AF37] cursor-pointer"
-                  >
-                    Switch to 3D Grinder Animation
-                  </button>
+                  ))}
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
       </div>
