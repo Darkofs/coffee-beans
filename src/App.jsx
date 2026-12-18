@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { MessageCircle, ShoppingBag } from 'lucide-react';
 import CremaScrollBar from './components/CremaScrollBar';
+import ContinuousBeanLayer from './components/ContinuousBeanLayer';
 import HeroSection from './components/HeroSection';
 import Navbar from './components/Navbar';
 import ParallaxBeans from './components/ParallaxBeans';
@@ -46,7 +47,15 @@ function getInitialRoute() {
 
 export default function App() {
   const lenisRef = useRef(null);
+  const stageRef = useRef(null);
+  const heroRef = useRef(null);
+  const hopperMouthRef = useRef(null);
+  const [impactCount, setImpactCount] = useState(0);
   const initialRoute = getInitialRoute();
+
+  const handleBeanImpact = useCallback(() => {
+    setImpactCount((c) => c + 1);
+  }, []);
 
   const [policySlug, setPolicySlug] = useState(initialRoute.policy);
   const [activeView, setActiveView] = useState(initialRoute.view); // null | 'cart' | 'orders' | 'checkout'
@@ -389,9 +398,21 @@ export default function App() {
 
       {/* Main Content */}
       <main>
-        <HeroSection onScrollTo={handleScrollTo} />
+        {/* Continuous Hero -> Grinder Hopper Bean Fall Stage */}
+        <div ref={stageRef} className="relative">
+          <ContinuousBeanLayer
+            stageRef={stageRef}
+            heroRef={heroRef}
+            hopperMouthRef={hopperMouthRef}
+            onBeanImpact={handleBeanImpact}
+          />
+          <HeroSection onScrollTo={handleScrollTo} heroRef={heroRef} />
+          <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
+            <WhyRobustaSection hopperMouthRef={hopperMouthRef} impactCount={impactCount} />
+          </Suspense>
+        </div>
+
         <Suspense fallback={<div className="min-h-screen bg-[#1A0F0A]" />}>
-          <WhyRobustaSection />
           <OriginTerroirSection />
           <VarietiesSection onAddToCart={handleAddToCart} />
         </Suspense>

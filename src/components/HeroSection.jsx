@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight, ChevronDown, Sparkles } from 'lucide-react';
@@ -7,10 +7,38 @@ import MagneticButton from './MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function HeroSection({ onScrollTo }) {
+export default function HeroSection({ onScrollTo, heroRef }) {
   const sectionRef = useRef(null);
   const bgRef = useRef(null);
   const contentRef = useRef(null);
+  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const [scrollFade, setScrollFade] = useState(0);
+
+  const setRefs = (node) => {
+    sectionRef.current = node;
+    if (heroRef) {
+      heroRef.current = node;
+    }
+  };
+
+  useEffect(() => {
+    const onMove = (e) => {
+      setMouse({
+        x: (e.clientX / window.innerWidth - 0.5) * 2,
+        y: (e.clientY / window.innerHeight - 0.5) * 2,
+      });
+    };
+    const onScroll = () => {
+      const h = window.innerHeight || 800;
+      setScrollFade(Math.min(1, Math.max(0, window.scrollY / (h * 0.75))));
+    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -60,7 +88,7 @@ export default function HeroSection({ onScrollTo }) {
   return (
     <section
       id="hero"
-      ref={sectionRef}
+      ref={setRefs}
       className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#1A0F0A] pt-22 sm:pt-28 pb-10 px-4 sm:px-8"
     >
       {/* Misty Western Ghats sunrise coffee estate hero photography */}
@@ -81,6 +109,41 @@ export default function HeroSection({ onScrollTo }) {
         {/* Warm golden radial glow behind title */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[340px] rounded-full bg-[#D4AF37]/14 blur-[120px] pointer-events-none animate-steam" />
       </div>
+
+      {/* Floating Kerala coffee leaves with mouse & scroll parallax */}
+      <img
+        src="/images/beans/leaf-1.webp"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="pointer-events-none absolute top-[14%] left-[4%] z-10 w-20 sm:w-32 md:w-36 opacity-85 drop-shadow-[0_24px_30px_rgba(0,0,0,0.8)] transition-transform duration-300 ease-out select-none"
+        style={{
+          transform: `translate3d(${mouse.x * -18}px, ${mouse.y * -14 - scrollFade * 90}px, 0) rotate(-22deg)`,
+        }}
+        draggable={false}
+      />
+      <img
+        src="/images/beans/leaf-2.webp"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="pointer-events-none absolute top-[20%] right-[3%] z-10 w-20 sm:w-36 md:w-40 opacity-80 drop-shadow-[0_24px_30px_rgba(0,0,0,0.8)] transition-transform duration-300 ease-out select-none"
+        style={{
+          transform: `translate3d(${mouse.x * 20}px, ${mouse.y * -18 - scrollFade * 110}px, 0) rotate(28deg)`,
+        }}
+        draggable={false}
+      />
+      <img
+        src="/images/beans/leaf-3.webp"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="pointer-events-none absolute bottom-[16%] left-[10%] hidden md:block z-10 w-28 opacity-75 drop-shadow-[0_20px_28px_rgba(0,0,0,0.8)] transition-transform duration-300 ease-out select-none"
+        style={{
+          transform: `translate3d(${mouse.x * 14}px, ${mouse.y * 16 - scrollFade * 70}px, 0) rotate(42deg)`,
+        }}
+        draggable={false}
+      />
 
       {/* Main Centered Hero Content */}
       <div
