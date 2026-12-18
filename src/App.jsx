@@ -24,6 +24,7 @@ const Footer = lazy(() => import('./components/Footer'));
 const CartPage = lazy(() => import('./components/CartPage'));
 const PolicyPage = lazy(() => import('./components/PolicyPage'));
 const ChristmasSnowOverlay = lazy(() => import('./components/ChristmasSnowOverlay'));
+const SantaSleighFlyover = lazy(() => import('./components/SantaSleighFlyover'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -362,9 +363,10 @@ export default function App() {
 
   return (
     <div className="min-h-[100dvh] bg-[#1A0F0A] text-[#F5EFE6] relative selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
-      {/* Christmas Special Edition Glossy Falling Snow Overlay */}
+      {/* Christmas Special Edition Glossy Falling Snow & Santa Sleigh Flyover */}
       <Suspense fallback={null}>
         <ChristmasSnowOverlay enabled={snowEnabled} />
+        <SantaSleighFlyover enabled={snowEnabled} />
       </Suspense>
 
       {/* Golden Crema Scroll Progress Bar */}
