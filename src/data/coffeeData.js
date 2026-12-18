@@ -150,9 +150,9 @@ export const PRODUCTS = [
     brewTips:
       'Pure whole coffee beans—grind fresh at home for espresso or traditional South Indian filter.',
     weights: [
-      { label: '250g', price: 1, cups: '~28 cups' },
-      { label: '500g', price: 1, cups: '~56 cups' },
-      { label: '1kg', price: 1, cups: '~112 cups' },
+      { label: '250g', price: 450, cups: '~28 cups' },
+      { label: '500g', price: 900, cups: '~56 cups' },
+      { label: '1kg', price: 1800, cups: '~112 cups' },
     ],
   },
   {
@@ -177,9 +177,9 @@ export const PRODUCTS = [
     brewTips:
       'Pure freshly ground coffee powder—ready for strong black coffee, Moka Pot, or filter decoction.',
     weights: [
-      { label: '250g', price: 1, cups: '~28 cups' },
-      { label: '500g', price: 1, cups: '~56 cups' },
-      { label: '1kg', price: 1, cups: '~112 cups' },
+      { label: '250g', price: 500, cups: '~28 cups' },
+      { label: '500g', price: 1000, cups: '~56 cups' },
+      { label: '1kg', price: 2000, cups: '~112 cups' },
     ],
   },
 ];

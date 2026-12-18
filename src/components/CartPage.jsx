@@ -28,7 +28,7 @@ import BrandMark from './BrandMark';
 import CremaScrollBar from './CremaScrollBar';
 import MagneticButton from './MagneticButton';
 
-const FREE_SHIPPING_THRESHOLD = 1;
+const FREE_SHIPPING_THRESHOLD = 1500;
 
 function formatOrderDate(iso) {
   try {
