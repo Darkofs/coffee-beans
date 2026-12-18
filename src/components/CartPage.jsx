@@ -5,9 +5,11 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  Download,
   Loader2,
   Lock,
   MapPin,
+  MessageCircle,
   Minus,
   Package,
   Plus,
@@ -19,7 +21,9 @@ import {
   Trash2,
   XCircle,
 } from 'lucide-react';
+import { downloadOrderInvoicePdf } from '../utils/invoicePdf';
 import { openRazorpayCheckout } from '../utils/razorpay';
+import { buildOrderWhatsAppUrl, WHATSAPP_STORE_LINK } from '../utils/whatsapp';
 import BrandMark from './BrandMark';
 import CremaScrollBar from './CremaScrollBar';
 import MagneticButton from './MagneticButton';
@@ -72,6 +76,8 @@ export default function CartPage({
   const [paymentState, setPaymentState] = useState('idle');
   const [paymentNotice, setPaymentNotice] = useState('');
   const [submittedOrder, setSubmittedOrder] = useState(null);
+  const [waCountdown, setWaCountdown] = useState(0);
+  const [downloadingOrderId, setDownloadingOrderId] = useState(null);
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -84,6 +90,23 @@ export default function CartPage({
     };
   }, [activeTab]);
 
+  // Smooth auto-redirect to WhatsApp with full order details after payment confirmation
+  useEffect(() => {
+    if (!submittedOrder || waCountdown <= 0) return undefined;
+
+    const timer = setTimeout(() => {
+      if (waCountdown === 1) {
+        setWaCountdown(0);
+        const waUrl = buildOrderWhatsAppUrl(submittedOrder);
+        window.location.href = waUrl;
+      } else {
+        setWaCountdown((prev) => prev - 1);
+      }
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [submittedOrder, waCountdown]);
+
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
   const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
   const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
@@ -94,9 +117,20 @@ export default function CartPage({
 
   const switchTab = (tab) => {
     setSubmittedOrder(null);
+    setWaCountdown(0);
     setPaymentState('idle');
     setPaymentNotice('');
     onTabChange?.(tab);
+  };
+
+  const handleDownloadPdf = async (order) => {
+    if (!order || downloadingOrderId) return;
+    setDownloadingOrderId(order.orderId);
+    try {
+      await downloadOrderInvoicePdf(order);
+    } finally {
+      setDownloadingOrderId(null);
+    }
   };
 
   const finalizeConfirmedOrder = ({
@@ -128,8 +162,12 @@ export default function CartPage({
     setSubmittedOrder(orderRecord);
     setPaymentState('idle');
     setPaymentNotice('');
+    setWaCountdown(3);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     onOrderComplete?.(orderRecord);
+
+    // Automatically generate & download the Kraft-Paper Coffee Invoice PDF
+    downloadOrderInvoicePdf(orderRecord).catch(() => {});
   };
 
   const handlePaySubmit = async (e) => {
@@ -186,9 +224,9 @@ export default function CartPage({
     <div className="min-h-[100dvh] bg-[#1A0F0A] text-[#F5EFE6] flex flex-col">
       <CremaScrollBar />
 
-      {/* Compact Sticky Header */}
+      {/* Compact Sticky Header with WhatsApp Chat & Back to Store */}
       <header className="sticky top-[3px] z-50 glass-espresso py-2.5 px-3 sm:px-6">
-        <div className="max-w-5xl mx-auto flex items-center justify-between gap-2.5">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onBack}
@@ -198,14 +236,25 @@ export default function CartPage({
             <BrandMark variant="navbar" />
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <a
+              href={WHATSAPP_STORE_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with Millennium Coffee on WhatsApp"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#25D366]/15 border border-[#25D366]/55 text-[#86EFAC] hover:bg-[#25D366]/25 font-track text-[11px] font-bold uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
+              <span className="hidden xs:inline sm:inline">WhatsApp</span>
+            </a>
+
             <button
               type="button"
               onClick={onToggleSnow}
               title={snowEnabled ? 'Turn Christmas Snow Off' : 'Turn Christmas Snow On'}
               aria-label={snowEnabled ? 'Turn Christmas snow effect off' : 'Turn Christmas snow effect on'}
               aria-pressed={snowEnabled}
-              className={`inline-flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-300 cursor-pointer ${
+              className={`inline-flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-300 cursor-pointer shrink-0 ${
                 snowEnabled
                   ? 'glass-mocha border-[#D4AF37]/60 text-[#F3E5AB]'
                   : 'bg-[#1A0F0A]/70 border-[#D4AF37]/20 text-[#F5EFE6]/50'
@@ -217,7 +266,7 @@ export default function CartPage({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full bg-gold-gradient text-[#1A0F0A] font-bold text-xs uppercase tracking-[0.12em] shadow-[0_6px_18px_rgba(212,175,55,0.28)] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2 rounded-full bg-gold-gradient text-[#1A0F0A] font-bold text-xs uppercase tracking-[0.12em] shadow-[0_6px_18px_rgba(212,175,55,0.28)] cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
               <span>Store</span>
@@ -227,7 +276,7 @@ export default function CartPage({
       </header>
 
       {/* Single Compact, Organized Bag & Payment Section */}
-      <main className="flex-1 py-5 sm:py-8 px-3 sm:px-6 pb-14">
+      <main className="flex-1 py-5 sm:py-8 px-3 sm:px-6 pb-16">
         <div className="max-w-5xl mx-auto">
           <section className="glass-mocha rounded-3xl p-4 sm:p-6 lg:p-7 space-y-5 shadow-[0_20px_60px_rgba(0,0,0,0.55)]">
             {/* Compact Top Title & Tab Bar */}
@@ -253,7 +302,7 @@ export default function CartPage({
                 <button
                   type="button"
                   onClick={() => switchTab('bag')}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-track font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-track font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
                     activeTab === 'bag'
                       ? 'bg-gold-gradient text-[#1A0F0A]'
                       : 'text-[#F5EFE6] hover:text-[#FFF3C4]'
@@ -265,7 +314,7 @@ export default function CartPage({
                 <button
                   type="button"
                   onClick={() => switchTab('orders')}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-track font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-track font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
                     activeTab === 'orders'
                       ? 'bg-gold-gradient text-[#1A0F0A]'
                       : 'text-[#F5EFE6] hover:text-[#FFF3C4]'
@@ -279,51 +328,113 @@ export default function CartPage({
 
             {/* ORDER CONFIRMED RECEIPT (Shown ONLY after Razorpay payment is confirmed) */}
             {submittedOrder ? (
-              <div className="py-6 sm:py-8 text-center space-y-4 max-w-lg mx-auto">
+              <div className="py-5 sm:py-8 text-center space-y-5 max-w-xl mx-auto">
                 <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400 flex items-center justify-center text-emerald-300 shadow-[0_0_28px_rgba(16,185,129,0.28)]">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <span className="font-track text-[11px] font-bold uppercase tracking-[0.24em] text-emerald-300 block">
-                  {submittedOrder.paymentStatus}
-                </span>
-                <h2 className="font-serif italic font-bold text-3xl text-white">
-                  Order Confirmed,{' '}
-                  <span className="text-gold-gradient">{submittedOrder.customerName}</span>
-                </h2>
-                <p className="text-sm text-[#F5EFE6] leading-relaxed">
-                  Your payment of{' '}
-                  <strong className="text-[#FFF3C4]">
-                    ₹{submittedOrder.total.toLocaleString('en-IN')}
-                  </strong>{' '}
-                  is verified. Order <strong className="text-white">{submittedOrder.orderId}</strong>{' '}
-                  is confirmed and saved to your device purchase history.
-                </p>
+
+                <div className="space-y-1.5">
+                  <span className="font-track text-[11px] font-bold uppercase tracking-[0.24em] text-emerald-300 block">
+                    {submittedOrder.paymentStatus}
+                  </span>
+                  <h2 className="font-serif italic font-bold text-3xl sm:text-4xl text-white">
+                    Order Confirmed,{' '}
+                    <span className="text-gold-gradient">{submittedOrder.customerName}</span>
+                  </h2>
+                  <p className="text-sm text-[#F5EFE6] leading-relaxed">
+                    Your payment of{' '}
+                    <strong className="text-[#FFF3C4]">
+                      ₹{submittedOrder.total.toLocaleString('en-IN')}
+                    </strong>{' '}
+                    is verified. Order{' '}
+                    <strong className="text-white">{submittedOrder.orderId}</strong> is confirmed
+                    and your invoice PDF has been prepared automatically.
+                  </p>
+                </div>
+
                 {submittedOrder.paymentId && (
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A0F0A]/85 border border-[#D4AF37]/35 text-xs font-mono text-[#FFF3C4] break-all">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span>Razorpay Payment ID: {submittedOrder.paymentId}</span>
                   </div>
                 )}
-                <div className="pt-2 flex flex-col sm:flex-row justify-center gap-2.5">
-                  <MagneticButton
-                    variant="gold"
-                    onClick={() => switchTab('orders')}
-                    className="w-full sm:w-auto px-6 py-3 text-xs uppercase tracking-[0.16em]"
+
+                {/* WhatsApp Auto-Redirect Banner */}
+                {waCountdown > 0 && (
+                  <div className="p-3.5 rounded-2xl bg-[#25D366]/12 border border-[#25D366]/45 text-xs sm:text-sm text-[#DCFCE7] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-left">
+                    <div className="flex items-center gap-2.5">
+                      <Loader2 className="w-4 h-4 text-[#25D366] animate-spin shrink-0" />
+                      <span>
+                        Opening WhatsApp with your full order &amp; payment details in{' '}
+                        <strong className="text-white">{waCountdown}s</strong>...
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setWaCountdown(0)}
+                      className="text-xs font-bold text-[#86EFAC] hover:underline cursor-pointer shrink-0"
+                    >
+                      Stay on page
+                    </button>
+                  </div>
+                )}
+
+                {/* Primary Actions: Send on WhatsApp + Download PDF Invoice */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <a
+                    href={buildOrderWhatsAppUrl(submittedOrder)}
+                    onClick={() => setWaCountdown(0)}
+                    className="w-full py-3.5 px-5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-[#072613] font-track text-xs font-extrabold uppercase tracking-[0.14em] shadow-[0_8px_24px_rgba(37,211,102,0.3)] flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                   >
-                    <Package className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <span>Send Order on WhatsApp</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    disabled={downloadingOrderId === submittedOrder.orderId}
+                    onClick={() => handleDownloadPdf(submittedOrder)}
+                    className="w-full py-3.5 px-5 rounded-full bg-gold-gradient text-[#1A0F0A] font-track text-xs font-extrabold uppercase tracking-[0.14em] shadow-[0_8px_24px_rgba(212,175,55,0.3)] flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap disabled:opacity-65"
+                  >
+                    {downloadingOrderId === submittedOrder.orderId ? (
+                      <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                    ) : (
+                      <Download className="w-4 h-4 shrink-0" />
+                    )}
+                    <span>Download Invoice PDF</span>
+                  </button>
+                </div>
+
+                {/* Secondary Actions: Direct WA Store Link, Saved Orders, Back to Store */}
+                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                  <a
+                    href={WHATSAPP_STORE_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-full bg-[#1A0F0A]/80 border border-[#25D366]/45 text-xs font-track font-bold uppercase tracking-[0.14em] text-[#86EFAC] hover:border-[#25D366] inline-flex items-center gap-1.5 whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>WhatsApp Chat</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => switchTab('orders')}
+                    className="px-5 py-2.5 rounded-full bg-[#1A0F0A]/80 border border-[#D4AF37]/40 text-xs font-track font-bold uppercase tracking-[0.14em] text-[#FFF3C4] hover:border-[#D4AF37] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  >
+                    <Package className="w-3.5 h-3.5 text-[#FFD700] shrink-0" />
                     <span>View Saved Orders</span>
-                  </MagneticButton>
+                  </button>
                   <button
                     type="button"
                     onClick={onBack}
-                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#1A0F0A]/80 border border-[#D4AF37]/35 text-xs font-track font-bold uppercase tracking-[0.16em] text-[#FFF3C4] cursor-pointer"
+                    className="px-5 py-2.5 rounded-full bg-[#1A0F0A]/80 border border-[#D4AF37]/30 text-xs font-track font-bold uppercase tracking-[0.14em] text-[#F5EFE6] hover:border-[#D4AF37] cursor-pointer whitespace-nowrap"
                   >
                     Back to Store
                   </button>
                 </div>
               </div>
             ) : activeTab === 'orders' ? (
-              /* COMPACT PAST ORDERS TAB */
+              /* COMPACT PAST ORDERS TAB WITH INVOICE PDF & WHATSAPP */
               orders.length === 0 ? (
                 <div className="py-10 text-center space-y-4">
                   <div className="w-14 h-14 mx-auto rounded-full bg-[#1A0F0A] border border-[#D4AF37]/35 flex items-center justify-center text-[#FFD700]">
@@ -364,7 +475,7 @@ export default function CartPage({
                               <span>{order.paymentStatus || 'Confirmed'}</span>
                             </span>
                             {order.paymentId && (
-                              <span className="text-[11px] font-mono text-[#FFF3C4]/85">
+                              <span className="text-[11px] font-mono text-[#FFF3C4]/85 break-all">
                                 {order.paymentId}
                               </span>
                             )}
@@ -416,21 +527,47 @@ export default function CartPage({
                         ))}
                       </div>
 
-                      <div className="pt-2 border-t border-[#D4AF37]/15 flex items-center justify-between gap-2">
+                      <div className="pt-2.5 border-t border-[#D4AF37]/15 flex flex-wrap items-center justify-between gap-2">
                         <span className="text-[11px] text-[#F5EFE6]/75 truncate">
                           {order.paymentChannel ? `Razorpay • ${order.paymentChannel}` : 'Razorpay'}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onReorder?.(order.items || []);
-                            switchTab('bag');
-                          }}
-                          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gold-gradient text-[#1A0F0A] font-track text-[11px] font-bold uppercase tracking-[0.14em] cursor-pointer shrink-0"
-                        >
-                          <RotateCcw className="w-3 h-3" />
-                          <span>Order Again</span>
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            disabled={downloadingOrderId === order.orderId}
+                            onClick={() => handleDownloadPdf(order)}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#24150E] border border-[#D4AF37]/40 text-[#FFF3C4] hover:border-[#D4AF37] font-track text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer whitespace-nowrap"
+                          >
+                            {downloadingOrderId === order.orderId ? (
+                              <Loader2 className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <Download className="w-3 h-3 text-[#FFD700]" />
+                            )}
+                            <span>Invoice PDF</span>
+                          </button>
+
+                          <a
+                            href={buildOrderWhatsAppUrl(order)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/50 text-[#86EFAC] hover:bg-[#25D366]/25 font-track text-[11px] font-bold uppercase tracking-[0.12em] whitespace-nowrap"
+                          >
+                            <MessageCircle className="w-3 h-3 text-[#25D366]" />
+                            <span>WhatsApp</span>
+                          </a>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onReorder?.(order.items || []);
+                              switchTab('bag');
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-gradient text-[#1A0F0A] font-track text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer whitespace-nowrap"
+                          >
+                            <RotateCcw className="w-3 h-3" />
+                            <span>Order Again</span>
+                          </button>
+                        </div>
                       </div>
                     </article>
                   ))}
@@ -464,11 +601,20 @@ export default function CartPage({
                     <button
                       type="button"
                       onClick={() => switchTab('orders')}
-                      className="px-5 py-3 rounded-full bg-[#1A0F0A]/80 border border-[#D4AF37]/40 text-xs font-track font-bold uppercase tracking-[0.14em] text-[#FFF3C4] cursor-pointer"
+                      className="px-5 py-3 rounded-full bg-[#1A0F0A]/80 border border-[#D4AF37]/40 text-xs font-track font-bold uppercase tracking-[0.14em] text-[#FFF3C4] cursor-pointer whitespace-nowrap"
                     >
                       Past Orders ({orders.length})
                     </button>
                   )}
+                  <a
+                    href={WHATSAPP_STORE_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-3 rounded-full bg-[#25D366]/15 border border-[#25D366]/50 text-xs font-track font-bold uppercase tracking-[0.14em] text-[#86EFAC] inline-flex items-center gap-1.5 whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+                    <span>WhatsApp Chat</span>
+                  </a>
                 </div>
               </div>
             ) : (
@@ -541,10 +687,10 @@ export default function CartPage({
                             <button
                               type="button"
                               onClick={() => onRemoveItem(item.key)}
-                              className="text-[#F5EFE6]/60 hover:text-red-400 p-1 cursor-pointer shrink-0"
+                              className="text-[#F5EFE6]/60 hover:text-red-400 p-1.5 cursor-pointer shrink-0"
                               aria-label={`Remove ${item.name}`}
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
 
@@ -553,10 +699,10 @@ export default function CartPage({
                               <button
                                 type="button"
                                 onClick={() => onUpdateQty(item.key, item.qty - 1)}
-                                className="w-7 h-7 flex items-center justify-center text-[#F3E5AB] hover:text-white cursor-pointer"
+                                className="w-8 h-8 flex items-center justify-center text-[#F3E5AB] hover:text-white cursor-pointer"
                                 aria-label="Decrease quantity"
                               >
-                                <Minus className="w-3 h-3" />
+                                <Minus className="w-3.5 h-3.5" />
                               </button>
                               <span className="px-2.5 text-xs font-bold text-white">
                                 {item.qty}
@@ -564,10 +710,10 @@ export default function CartPage({
                               <button
                                 type="button"
                                 onClick={() => onUpdateQty(item.key, item.qty + 1)}
-                                className="w-7 h-7 flex items-center justify-center text-[#F3E5AB] hover:text-white cursor-pointer"
+                                className="w-8 h-8 flex items-center justify-center text-[#F3E5AB] hover:text-white cursor-pointer"
                                 aria-label="Increase quantity"
                               >
-                                <Plus className="w-3 h-3" />
+                                <Plus className="w-3.5 h-3.5" />
                               </button>
                             </div>
 
@@ -599,7 +745,7 @@ export default function CartPage({
                         required
                         type="tel"
                         autoComplete="tel"
-                        placeholder="Mobile (+91)"
+                        placeholder="Mobile / WhatsApp (+91)"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#1A0F0A]/80 border border-[#D4AF37]/25 text-sm text-white placeholder-[#F5EFE6]/45 focus:outline-none focus:border-[#D4AF37]"
@@ -773,9 +919,19 @@ export default function CartPage({
                     )}
                   </MagneticButton>
 
+                  <a
+                    href={WHATSAPP_STORE_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-4 rounded-full bg-[#25D366]/14 border border-[#25D366]/50 hover:bg-[#25D366]/24 text-[#86EFAC] font-track text-xs font-bold uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+                    <span>Need Help? Chat on WhatsApp</span>
+                  </a>
+
                   <p className="text-[11px] text-center text-[#F5EFE6]/75 leading-relaxed">
-                    Order is confirmed only after Razorpay confirms payment. By paying, you agree
-                    to our{' '}
+                    After payment confirmation, your invoice PDF downloads automatically and opens
+                    WhatsApp with your full order details.{' '}
                     <a
                       href="/?policy=terms-of-service"
                       onClick={(e) => {
@@ -808,7 +964,7 @@ export default function CartPage({
                     >
                       Refund Policy
                     </a>
-                    . Support: +91 8089406346
+                    .
                   </p>
                 </div>
               </form>

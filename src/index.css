@@ -87,6 +87,20 @@
   border-bottom: 1px solid rgba(212, 175, 55, 0.22);
 }
 
+@media (max-width: 768px) {
+  .glass-mocha {
+    background: rgba(46, 27, 18, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .glass-espresso {
+    background: rgba(26, 15, 10, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
 .gold-glow-hover {
   transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
 }

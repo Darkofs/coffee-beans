@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { ShoppingBag } from 'lucide-react';
+import { MessageCircle, ShoppingBag } from 'lucide-react';
 import CremaScrollBar from './components/CremaScrollBar';
 import HeroSection from './components/HeroSection';
 import Navbar from './components/Navbar';
 import ParallaxBeans from './components/ParallaxBeans';
+import { WHATSAPP_STORE_LINK } from './utils/whatsapp';
 import {
   appendOrder,
   loadCart,
@@ -400,6 +401,21 @@ export default function App() {
       <Suspense fallback={null}>
         <Footer onScrollTo={handleScrollTo} onOpenPolicy={openPolicy} />
       </Suspense>
+
+      {/* Floating Mobile-Friendly WhatsApp Store Chat Button */}
+      <a
+        href={WHATSAPP_STORE_LINK}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Coffee Beans By Millennium on WhatsApp"
+        className="fixed bottom-4 sm:bottom-6 left-4 sm:left-6 z-[60] inline-flex items-center gap-2 px-3.5 sm:px-4 py-3 rounded-full bg-[#12261A]/90 backdrop-blur-md border border-[#25D366]/65 text-[#DCFCE7] shadow-[0_12px_32px_rgba(0,0,0,0.65),0_0_20px_rgba(37,211,102,0.28)] hover:bg-[#193825] hover:scale-105 active:scale-95 transition-all"
+        style={{ marginBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
+        <MessageCircle className="w-5 h-5 text-[#25D366] shrink-0" />
+        <span className="hidden sm:inline font-track text-xs font-bold uppercase tracking-[0.14em]">
+          WhatsApp
+        </span>
+      </a>
 
       {/* Add-to-Bag Floating Golden Toast (Mobile & Desktop Safe Area) */}
       <AnimatePresence>
